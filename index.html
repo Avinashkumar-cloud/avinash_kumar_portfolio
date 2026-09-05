@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avinash Kumar — Cyber Security Analyst &amp; Network Engineer</title>
+  <meta name="description"
+    content="Portfolio of Avinash Kumar — Cyber Security Analyst & Network Engineer specializing in threat monitoring, network security, penetration testing, and AI/ML automation.">
+
+  <!-- 1. Raleway & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* Base Palette: "Dark Cyber" */
+    :root {
+      --font-main: "Raleway", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+
+      /* Backgrounds */
+      --bg-primary: #0b0f19;
+      /* Very dark blue-black */
+      --bg-secondary: #111827;
+      /* Slightly lighter for cards/sections */
+      --bg-elevated: #1f2937;
+      /* Elevated surfaces (cards, nav) */
+
+      /* Text */
+      --text-primary: #f3f4f6;
+      /* Almost white */
+      --text-secondary: #9ca3af;
+      /* Muted gray */
+      --text-accent: #60a5fa;
+      /* Light blue for highlights */
+
+      /* Accents */
+      --accent-primary: #3b82f6;
+      /* Primary blue */
+      --accent-secondary: #22d3ee;
+      /* Cyan for hover/links */
+      --accent-success: #10b981;
+      /* Green for success/skills */
+      --accent-warning: #f59e0b;
+      /* Amber for warnings/badges */
+      --accent-danger: #ef4444;
+      /* Red for alerts */
+
+      /* Borders / Dividers */
+      --border-color: #374151;
+
+      /* Shadows */
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 2. Responsive base styles */
+    img,
+    svg,
+    video {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 90px 0;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 5.5rem);
+      line-height: 1.05;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+    }
+
+    p {
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-secondary);
+    }
+
+    ::selection {
+      background: var(--accent-secondary);
+      color: #04121a;
+    }
+
+    /* Subtle background grid texture */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(55, 65, 81, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(55, 65, 81, 0.25) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: 0.35;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+    }
+
+    /* 3. Responsive navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 0;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+    }
+
+    .brand .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-success);
+      box-shadow: 0 0 10px var(--accent-success);
+      flex: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-secondary);
+    }
+
+    .nav-cta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--accent-primary);
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-secondary);
+      color: #0b0f19 !important;
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 1.8rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        position: relative;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 16px;
+        border-radius: 12px;
+        background: #111827;
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-card);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 14px;
+        border-bottom: 1px solid rgba(55, 65, 81, 0.4);
+      }
+
+      .nav-links a:last-child {
+        border-bottom: none;
+      }
+    }
+
+    /* 4. Responsive hero section */
+    .hero {
+      min-height: 85vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(1200px 600px at 10% -10%,
+          rgba(59, 130, 246, 0.15),
+          transparent 60%),
+        radial-gradient(1000px 500px at 90% 10%,
+          rgba(34, 211, 238, 0.12),
+          transparent 60%),
+        var(--bg-primary);
+      padding: 100px 0 90px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 60px;
+      width: 100%;
+    }
+
+    .hero-text {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-kicker .bar {
+      width: 26px;
+      height: 2px;
+      background: var(--accent-secondary);
+    }
+
+    .hero h1 {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--text-accent);
+      margin-top: 18px;
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      width: 100%;
+      max-width: 620px;
+      color: var(--text-secondary);
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .profile-card {
+      width: 100%;
+      max-width: 400px;
+      margin-inline: auto;
+    }
+
+    .hero-card-container {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .hero-card-container:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(56, 189, 248, 0.12);
+    }
+
+    /* Photo area */
+    .hero-photo-wrapper {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+      background: #0d1322;
+      cursor: pointer;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .hero-card-container:hover .hero-photo {
+      transform: scale(1.03);
+    }
+
+    .hero-photo-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+        transparent 75%,
+        rgba(17, 24, 39, 0.4) 90%,
+        rgba(17, 24, 39, 0.95) 100%);
+      pointer-events: none;
+    }
+
+    /* Expand button hint */
+    .hero-expand-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      background: rgba(11, 15, 25, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-secondary);
+      letter-spacing: 0.06em;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+      opacity: 0.85;
+    }
+
+    .hero-card-container:hover .hero-expand-badge {
+      opacity: 1;
+      border-color: var(--accent-secondary);
+      transform: scale(1.04);
+      background: rgba(11, 15, 25, 0.95);
+    }
+
+    /* Expandable Photo Modal / Lightbox */
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .photo-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .photo-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 19, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .photo-modal-dialog {
+      position: relative;
+      z-index: 2;
+      max-width: min(540px, 92vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: scale(0.92) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .photo-modal.active .photo-modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .photo-modal-close {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1f2937;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 24px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .photo-modal-close:hover {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-secondary);
+      transform: rotate(90deg);
+    }
+
+    .photo-modal-card {
+      position: relative;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(56, 189, 248, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .photo-modal-img-wrap {
+      width: 100%;
+      max-height: 72vh;
+      overflow: hidden;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-modal-img {
+      max-height: 72vh;
+      width: auto;
+      max-width: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .photo-modal-caption {
+      width: 100%;
+      padding: 16px 22px;
+      background: rgba(17, 24, 39, 0.96);
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .caption-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .caption-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-secondary);
+    }
+
+    /* Modal corner HUD */
+    .modal-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .modal-corner.tl {
+      top: 12px;
+      left: 12px;
+      border-top: 2px solid var(--accent-secondary);
+      border-left: 2px solid var(--accent-secondary);
+    }
+
+    .modal-corner.tr {
+      top: 12px;
+      right: 12px;
+      border-top: 2px solid var(--accent-secondary);
+      border-right: 2px solid var(--accent-secondary);
+    }
+
+    .modal-corner.bl {
+      bottom: 60px;
+      left: 12px;
+      border-bottom: 2px solid var(--accent-secondary);
+      border-left: 2px solid var(--accent-secondary);
+    }
+
+    .modal-corner.br {
+      bottom: 60px;
+      right: 12px;
+      border-bottom: 2px solid var(--accent-secondary);
+      border-right: 2px solid var(--accent-secondary);
+    }
+
+    /* Corner HUD brackets on photo */
+    .hero-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 2;
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-corner.tl {
+      top: 12px;
+      left: 12px;
+      border-top: 2px solid var(--accent-secondary);
+      border-left: 2px solid var(--accent-secondary);
+    }
+
+    .hero-corner.tr {
+      top: 12px;
+      right: 12px;
+      border-top: 2px solid var(--accent-secondary);
+      border-right: 2px solid var(--accent-secondary);
+    }
+
+    .hero-corner.bl {
+      bottom: 12px;
+      left: 12px;
+      border-bottom: 2px solid var(--accent-secondary);
+      border-left: 2px solid var(--accent-secondary);
+    }
+
+    .hero-corner.br {
+      bottom: 12px;
+      right: 12px;
+      border-bottom: 2px solid var(--accent-secondary);
+      border-right: 2px solid var(--accent-secondary);
+    }
+
+    .hero-card-container:hover .hero-corner {
+      border-color: #60a5fa;
+      width: 18px;
+      height: 18px;
+    }
+
+    .hero-photo-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .pulse-dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-success);
+      box-shadow: 0 0 8px var(--accent-success);
+      animation: pulse-dot 2s infinite;
+    }
+
+    /* Interactive terminal panel inside profile-card */
+    .hero-panel {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: none;
+      border-top: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    .hero-panel .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(31, 41, 55, 0.6);
+    }
+
+    .term-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .term-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .term-dots span:nth-child(1) {
+      background: #ef4444;
+    }
+
+    .term-dots span:nth-child(2) {
+      background: #f59e0b;
+    }
+
+    .term-dots span:nth-child(3) {
+      background: #10b981;
+    }
+
+    .term-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      opacity: 0.75;
+    }
+
+    .hero-panel .body {
+      padding: 20px 22px;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .hero-panel .body .line {
+      opacity: 0;
+      animation: reveal 0.4s forwards;
+    }
+
+    .hero-panel .body .l1 {
+      animation-delay: 0.1s;
+    }
+
+    .hero-panel .body .l2 {
+      animation-delay: 0.4s;
+    }
+
+    .hero-panel .body .l3 {
+      animation-delay: 0.7s;
+    }
+
+    .hero-panel .body .l4 {
+      animation-delay: 1.0s;
+    }
+
+    .hero-panel .body .ok {
+      color: var(--accent-success);
+      font-weight: 600;
+    }
+
+    .hero-panel .body .tag {
+      color: var(--accent-secondary);
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: var(--accent-secondary);
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+      vertical-align: -2px;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* Cyber Network Particle Background Canvas */
+    #cyberCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .hero-kicker {
+        justify-content: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-desc {
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 50px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions a,
+      .hero-actions button {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hero-photo-wrapper {
+        height: 330px;
+      }
+    }
+
+    /* 5. Responsive cards and grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .card-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px;
+      }
+    }
+
+    /* Card and UI Components */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      color: var(--text-primary);
+      padding: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.4);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .section-title {
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+    }
+
+    .btn {
+      font-family: var(--font-main);
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent-primary);
+      border: 1.5px solid var(--accent-primary);
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--accent-secondary);
+      border-color: var(--accent-secondary);
+      transform: translateY(-2px);
+    }
+
+    .skill-tag {
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent-primary);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      background: rgba(59, 130, 246, 0.25);
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+
+    .skill-tag.highlight {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-success);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .skill-tag.highlight:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .sec-title {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    /* About section styles */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    .about-grid p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      width: 100%;
+      max-width: 650px;
+    }
+
+    .focus-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .focus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .focus-list div {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .focus-list div:first-child {
+      padding-top: 0;
+    }
+
+    .focus-list div:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .focus-list .k {
+      color: var(--text-secondary);
+    }
+
+    .focus-list .v {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Experience Timeline */
+    .tl {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .tl::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border-color);
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 48px;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -32px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--accent-primary);
+    }
+
+    .tl-item.current::before {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.25);
+    }
+
+    .tl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-bottom: 6px;
+    }
+
+    .tl-role {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-accent);
+      background: rgba(96, 165, 250, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      padding: 3px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .tl-org {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--accent-secondary);
+      margin-bottom: 12px;
+    }
+
+    .tl-org a {
+      color: var(--accent-secondary);
+      border-bottom: 1px dotted var(--accent-secondary);
+    }
+
+    .tl-item ul {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      padding-left: 20px;
+      line-height: 1.7;
+    }
+
+    .tl-item ul li {
+      margin-bottom: 6px;
+    }
+
+    .tl-skills {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Skills Section */
+    .skill-cat {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .skill-cat h3 {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--accent-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .skill-cat h3::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent-secondary);
+      border-radius: 1px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Projects Section */
+    .proj-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .proj-card .ptitle {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .proj-card .pdesc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      flex: 1;
+      line-height: 1.65;
+    }
+
+    .proj-card .ptools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .proj-card .pmetric {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent-success);
+      border-top: 1px solid var(--border-color);
+      padding-top: 14px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Certifications */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .cert-card,
+    .activity-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .activity-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .cert-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-secondary);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cert-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .cert-issuer {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .cert-dates {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-accent);
+      margin-bottom: 8px;
+    }
+
+    .cert-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      word-break: break-all;
+      opacity: 0.8;
+    }
+
+    .cert-verify {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .cert-verify:hover {
+      text-decoration: underline;
+    }
+
+    /* Education */
+    .edu-item {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px 24px;
+      align-items: baseline;
+    }
+
+    .edu-item:first-child {
+      padding-top: 0;
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 600px) {
+      .edu-item {
+        grid-template-columns: 1fr;
+      }
+
+      .edu-meta {
+        text-align: left !important;
+      }
+    }
+
+    .edu-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .edu-org {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--accent-secondary);
+      margin-top: 4px;
+    }
+
+    .edu-meta {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .edu-courses {
+      grid-column: 1 / -1;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 6px;
+      width: 100%;
+      max-width: 750px;
+      line-height: 1.65;
+    }
+
+    /* Languages */
+    .lang-row {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .lang-item .name {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .lang-item .bars {
+      display: flex;
+      gap: 5px;
+    }
+
+    .lang-item .bars i {
+      width: 24px;
+      height: 6px;
+      background: var(--border-color);
+      display: inline-block;
+      border-radius: 2px;
+    }
+
+    .lang-item .bars i.on {
+      background: var(--accent-secondary);
+    }
+
+    .lang-item .level {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Contact Section */
+    .contact-layout h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      color: var(--text-primary);
+    }
+
+    .contact-layout p {
+      color: var(--text-secondary);
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 24px;
+    }
+
+    .contact-list a,
+    .contact-list .contact-static {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 1rem;
+      color: var(--text-primary);
+      transition: padding-left 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-list a:last-child,
+    .contact-list .contact-static:last-child {
+      border-bottom: none;
+    }
+
+    .contact-list a:hover {
+      padding-left: 8px;
+      color: var(--accent-secondary);
+    }
+
+    .contact-list .k {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* QR Codes Section */
+    .qr-container {
+      margin-top: 60px;
+      padding-top: 50px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .qr-intro {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .qr-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-secondary);
+      letter-spacing: 0.1em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .qr-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+      box-shadow: 0 0 8px var(--accent-secondary);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
+    }
+
+    .qr-heading {
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .qr-subheading {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin-inline: auto;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 360px));
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 22px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      text-decoration: none !important;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .qr-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    #qr-linkedin::before {
+      background: linear-gradient(90deg, transparent, #0a66c2, #38bdf8, transparent);
+    }
+
+    #qr-github::before {
+      background: linear-gradient(90deg, transparent, #818cf8, var(--accent-secondary), transparent);
+    }
+
+    .qr-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.15);
+    }
+
+    #qr-linkedin:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    #qr-github:hover {
+      border-color: rgba(129, 140, 248, 0.5);
+    }
+
+    .qr-card:hover::before {
+      opacity: 1;
+    }
+
+    .qr-card-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .qr-brand-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qr-badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .qr-badge-icon.linkedin {
+      background: rgba(10, 102, 194, 0.18);
+      color: #38bdf8;
+      border: 1px solid rgba(10, 102, 194, 0.4);
+    }
+
+    .qr-badge-icon.github {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .qr-platform {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .qr-handle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .qr-arrow {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .qr-card:hover .qr-arrow {
+      color: var(--accent-secondary);
+      transform: translate(3px, -3px);
+    }
+
+    /* High-tech QR Frame HUD */
+    .qr-frame-wrapper {
+      position: relative;
+      padding: 10px;
+      display: inline-block;
+      margin: 6px 0 18px;
+    }
+
+    .qr-code-box {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .qr-card:hover .qr-code-box {
+      transform: scale(1.02);
+    }
+
+    .qr-code-box img {
+      width: 190px;
+      height: 190px;
+      display: block;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    /* Cyber HUD corner accents */
+    .qr-hud-corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--accent-secondary);
+      pointer-events: none;
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+    }
+
+    .qr-hud-corner.tl {
+      top: 0;
+      left: 0;
+      border-top: 2px solid var(--accent-secondary);
+      border-left: 2px solid var(--accent-secondary);
+    }
+
+    .qr-hud-corner.tr {
+      top: 0;
+      right: 0;
+      border-top: 2px solid var(--accent-secondary);
+      border-right: 2px solid var(--accent-secondary);
+    }
+
+    .qr-hud-corner.bl {
+      bottom: 0;
+      left: 0;
+      border-bottom: 2px solid var(--accent-secondary);
+      border-left: 2px solid var(--accent-secondary);
+    }
+
+    .qr-hud-corner.br {
+      bottom: 0;
+      right: 0;
+      border-bottom: 2px solid var(--accent-secondary);
+      border-right: 2px solid var(--accent-secondary);
+    }
+
+    .qr-card:hover .qr-hud-corner {
+      width: 16px;
+      height: 16px;
+      border-color: #60a5fa;
+    }
+
+    .qr-card-action {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .qr-action-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .qr-card:hover .qr-action-btn {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+
+    .qr-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-success);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: none;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-secondary);
+    }
+
+    .footer-sep {
+      color: var(--border-color);
+    }
+
+    @media (max-width: 640px) {
+      .qr-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+      }
+      .qr-code-box img {
+        width: 170px;
+        height: 170px;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+  <canvas id="cyberCanvas"></canvas>
+
+  <!-- 3. Navigation Header -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="#" class="brand"><span class="dot"></span>AVINASH KUMAR</a>
+        <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+          ☰
+        </button>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-cta" href="#contact">Hire Me</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 4. Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-kicker"><span class="bar"></span>SYSTEM STATUS: OPEN TO OPPORTUNITIES</div>
+          <h1>Securing networks.<br>Analyzing <span class="accent">threats</span>.</h1>
+          <div class="hero-role">Cyber Security Analyst &amp; Network Engineer</div>
+          <p class="hero-desc">IT-trained security analyst and trainer with hands-on experience across network
+            engineering, threat monitoring, penetration testing, and cloud security — currently training the next
+            generation of analysts while defending live infrastructure.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">View experience</a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="hero-card-container">
+            <!-- Profile Photo with Cyber HUD (Clickable to Expand) -->
+            <div class="hero-photo-wrapper" id="heroPhotoWrapper" role="button" tabindex="0" aria-label="Click to enlarge profile photo" title="Click to expand photo">
+              <img src="profile.jpg" alt="Avinash Kumar — Cyber Security Analyst &amp; Network Engineer" class="hero-photo" width="400" height="380">
+              <div class="hero-photo-gradient"></div>
+              
+              <!-- Cyber HUD Corner Brackets -->
+              <div class="hero-corner tl"></div>
+              <div class="hero-corner tr"></div>
+              <div class="hero-corner bl"></div>
+              <div class="hero-corner br"></div>
+
+              <!-- Expand Badge Hint -->
+              <div class="hero-expand-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+                <span>EXPAND</span>
+              </div>
+
+              <!-- Live Status Indicator -->
+              <div class="hero-photo-tag">
+                <span class="pulse-dot-green"></span>
+                <span>STATUS: ACTIVE // SOC ANALYST</span>
+              </div>
+            </div>
+
+            <!-- Terminal HUD Panel -->
+            <div class="hero-panel">
+              <div class="bar">
+                <div class="term-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="term-title">terminal: avinash@cybersec</div>
+              </div>
+              <div class="body">
+                <span class="line l1">$ whoami<br><span class="ok">avinash.kumar</span> — cyber_security_analyst</span>
+                <br><br>
+                <span class="line l2">$ current_role<br>Sortiq Solutions Pvt. Ltd. · <span class="tag">Mohali</span> ·
+                  Hybrid</span>
+                <br><br>
+                <span class="line l3">$ tools --active<br>AWS (EC2, S3, RDS), OWASP ZAP, Burp Suite, Kali Linux</span>
+                <br><br>
+                <span class="line l4">$ status<br><span class="ok">● monitoring</span> · <span class="ok">●
+                    training</span> · <span class="ok">● reporting</span><span class="cursor"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">01</span>
+        <h2 class="sec-title section-title">About</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>IT-trained Cybersecurity Analyst and Trainer with a Diploma in Computer Science and Engineering (GPA 8.3)
+            and hands-on experience across IT support, network engineering, cybersecurity, data analytics, AI/ML, and
+            technical documentation.</p>
+          <p>Currently training students in data analytics, cybersecurity, AI/ML, data science, and cloud computing at
+            Sortiq Solutions — while monitoring live network threats and running security assessments in a hybrid
+            analyst role.</p>
+          <p>Adaptable, detail-oriented, and quick to learn, with strong analytical, organizational, and communication
+            skills.</p>
+        </div>
+        <div class="card focus-card">
+          <div class="focus-list">
+            <div><span class="k">LOCATION</span><span class="v">Talwara, Punjab, India</span></div>
+            <div><span class="k">CURRENT ROLE</span><span class="v">Cyber Security Analyst</span></div>
+            <div><span class="k">FOCUS</span><span class="v">Threat Monitoring</span></div>
+            <div><span class="k">FOCUS</span><span class="v">Network Security</span></div>
+            <div><span class="k">FOCUS</span><span class="v">Vulnerability Assessment</span></div>
+            <div><span class="k">FOCUS</span><span class="v">Security Training</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">02</span>
+        <h2 class="sec-title section-title">Experience</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="tl">
+
+        <div class="tl-item current">
+          <div class="tl-top"><span class="tl-role">Cyber Security Analyst</span><span class="tl-date">May 2026 —
+              Present</span></div>
+          <div class="tl-org"><a href="https://sortiqsolutions.com/" target="_blank" rel="noopener">Sortiq Solutions
+              Pvt. Ltd.</a> · Mohali District, India · Hybrid</div>
+          <ul>
+            <li>Promoted from Cybersecurity with AI &amp; ML Intern to Cyber Security Analyst</li>
+            <li>Perform Vulnerability Assessment and Penetration Testing (VAPT) across web applications and network
+              environments to identify and remediate security loopholes</li>
+            <li>Deliver training to students in data analytics, cybersecurity, AI/ML, data science, and cloud computing
+            </li>
+            <li>Monitor and analyze network threats using AI/ML models integrated with computer networks</li>
+            <li>Conduct and document security assessments to identify and mitigate risks, producing comprehensive
+              technical VAPT reports for review</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="skill-tag highlight">VAPT</span>
+            <span class="skill-tag highlight">OWASP ZAP</span>
+            <span class="skill-tag highlight">Burp Suite</span>
+            <span class="skill-tag highlight">AWS (EC2, S3, RDS)</span>
+            <span class="skill-tag">Threat Monitoring</span>
+            <span class="skill-tag">AI/ML Integration</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-top"><span class="tl-role">Cybersecurity with AI &amp; ML Intern</span><span
+              class="tl-date">Jan 2026 — May 2026</span></div>
+          <div class="tl-org"><a href="https://sortiqsolutions.com/" target="_blank" rel="noopener">Sortiq Solutions
+              Pvt. Ltd.</a> · Chandigarh, India · On-site</div>
+          <ul>
+            <li>Monitored network threats using AI/ML models integrated with computer networks</li>
+            <li>Simulated 10+ network topologies in Cisco Packet Tracer, identifying firewall vulnerabilities and
+              creating secure configurations — reduced simulated attack success by 80%</li>
+            <li>Conducted security assessments to identify and mitigate risks</li>
+            <li>Supported web development projects alongside core cybersecurity work</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="skill-tag">Cisco Packet Tracer</span>
+            <span class="skill-tag">Firewall Hardening</span>
+            <span class="skill-tag">Network Defense</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-top"><span class="tl-role">Python Developer Trainee</span><span class="tl-date">Jun 2025 — Aug
+              2026</span></div>
+          <div class="tl-org"><a href="https://ludhiana.techcadd.com/" target="_blank" rel="noopener">TechCadd</a> ·
+            Ludhiana, India</div>
+          <ul>
+            <li>Developed an AI chatbot using Python with model training for network automation</li>
+            <li>Built backend logic for data-intensive web applications using Flask</li>
+            <li>Built "AVi" AI chatbot (Streamlit/Gemini) handling 50+ queries/session for network automation, cutting
+              manual config time by 70%</li>
+            <li>Mastered Python fundamentals applicable to IT automation scripts</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag highlight">NumPy</span>
+            <span class="skill-tag highlight">Pandas</span>
+            <span class="skill-tag highlight">Matplotlib</span>
+            <span class="skill-tag highlight">Seaborn</span>
+            <span class="skill-tag">Streamlit</span>
+            <span class="skill-tag">Gemini API</span>
+            <span class="skill-tag">Flask</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-top"><span class="tl-role">Web Developer (Trainee)</span><span class="tl-date">Jan 2024 — Jun
+              2024</span></div>
+          <div class="tl-org"><a href="https://www.gpctalwara.org.in/" target="_blank" rel="noopener">S.A.S.S.
+              Government Polytechnic</a> · Talwara, India</div>
+          <ul>
+            <li>Created responsive web applications using HTML, CSS, PHP, JavaScript</li>
+            <li>Implemented server-side integration for IT project deployments</li>
+          </ul>
+          <div class="tl-skills">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">PHP</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Skills Grid -->
+  <section id="skills">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">03</span>
+        <h2 class="sec-title section-title">Skills</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="card skill-cat">
+          <h3>NETWORKING &amp; SECURITY</h3>
+          <div class="chip-row">
+            <span class="skill-tag highlight">Cybersecurity Analysis</span>
+            <span class="skill-tag highlight">VAPT</span>
+            <span class="skill-tag">OWASP ZAP</span>
+            <span class="skill-tag">Burp Suite</span>
+            <span class="skill-tag">Cisco Packet Tracer</span>
+            <span class="skill-tag">Firewall Implementation</span>
+            <span class="skill-tag">Network Virtualization</span>
+            <span class="skill-tag">Kali Linux</span>
+            <span class="skill-tag">VMware / Hyper-V</span>
+          </div>
+        </div>
+
+        <div class="card skill-cat">
+          <h3>PROGRAMMING &amp; DATA SCIENCE</h3>
+          <div class="chip-row">
+            <span class="skill-tag highlight">Python</span>
+            <span class="skill-tag highlight">NumPy</span>
+            <span class="skill-tag highlight">Pandas</span>
+            <span class="skill-tag highlight">Matplotlib</span>
+            <span class="skill-tag highlight">Seaborn</span>
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">Artificial Intelligence</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">HTML &amp; CSS</span>
+            <span class="skill-tag">Shell Scripting</span>
+          </div>
+        </div>
+
+        <div class="card skill-cat">
+          <h3>CLOUD &amp; SYSTEMS ADMIN</h3>
+          <div class="chip-row">
+            <span class="skill-tag highlight">AWS Cloud</span>
+            <span class="skill-tag highlight">Amazon EC2</span>
+            <span class="skill-tag highlight">Amazon S3</span>
+            <span class="skill-tag highlight">Amazon RDS</span>
+            <span class="skill-tag">Linux Administration</span>
+            <span class="skill-tag">Windows Administration</span>
+            <span class="skill-tag">VMware / Hyper-V</span>
+            <span class="skill-tag">IT Helpdesk Management</span>
+            <span class="skill-tag">System Troubleshooting</span>
+            <span class="skill-tag">OS Installation</span>
+          </div>
+        </div>
+
+        <div class="card skill-cat">
+          <h3>CORE COMPETENCIES</h3>
+          <div class="chip-row">
+            <span class="skill-tag highlight">Leadership</span>
+            <span class="skill-tag">Critical Thinking</span>
+            <span class="skill-tag">Communication</span>
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Technical Documentation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Projects Cards (card-grid) -->
+  <section id="projects">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">04</span>
+        <h2 class="sec-title section-title">Projects</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="card-grid">
+        <div class="card proj-card">
+          <div class="ptitle">AVi — AI Chatbot</div>
+          <div class="pdesc">A production-ready AI chatbot built with Streamlit and Google Gemini 1.5 Flash API,
+            featuring PDF/video processing, custom styling, animations, and responsive UI for network config automation.
+          </div>
+          <div class="ptools">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">NumPy</span>
+            <span class="skill-tag">Pandas</span>
+            <span class="skill-tag">Matplotlib</span>
+            <span class="skill-tag">Seaborn</span>
+            <span class="skill-tag">Streamlit</span>
+            <span class="skill-tag">Gemini API</span>
+          </div>
+          <div class="pmetric">↓ 70% manual config time · 50+ queries/session</div>
+        </div>
+
+        <div class="card proj-card">
+          <div class="ptitle">Network Topology Simulation</div>
+          <div class="pdesc">Simulated 10+ complex network topologies in Cisco Packet Tracer to identify firewall
+            vulnerabilities, design secure routing, and mitigate enterprise threats.</div>
+          <div class="ptools">
+            <span class="skill-tag">Cisco Packet Tracer</span>
+            <span class="skill-tag">Firewall</span>
+            <span class="skill-tag">ACLs</span>
+          </div>
+          <div class="pmetric">↓ 80% simulated attack success rate</div>
+        </div>
+
+        <div class="card proj-card">
+          <div class="ptitle">Vulnerability Assessment Lab</div>
+          <div class="pdesc">Conducted end-to-end security audits using OWASP ZAP and Burp Suite across web applications
+            to detect OWASP Top 10 risks and produce actionable security reports.</div>
+          <div class="ptools">
+            <span class="skill-tag">OWASP ZAP</span>
+            <span class="skill-tag">Burp Suite</span>
+            <span class="skill-tag">Kali Linux</span>
+          </div>
+          <div class="pmetric">Comprehensive risk reporting &amp; remediation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">05</span>
+        <h2 class="sec-title section-title">Certifications</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="cert-grid">
+
+        <div class="card cert-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">Ethical Hacker</div>
+              <div class="cert-issuer">Cisco Networking Academy</div>
+            </div>
+            <div class="cert-icon">EH</div>
+          </div>
+          <div class="cert-dates">Issued Aug 2026 · Expires Mar 2036</div>
+          <div class="cert-id">ID: 09fcc1e5-980f-42fd-ac7e-8a624beb3be3</div>
+          <a class="cert-verify" href="https://www.netacad.com/recognitions/verify/09fcc1e5-980f-42fd-ac7e-8a624beb3be3"
+            target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+
+        <div class="card cert-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">Network Support &amp; Security</div>
+              <div class="cert-issuer">Cisco Networking Academy</div>
+            </div>
+            <div class="cert-icon">NS</div>
+          </div>
+          <div class="cert-dates">Issued Aug 2026 · Expires Jan 2030</div>
+          <div class="cert-id">ID: b1120aca-a3bb-4c89-a998-62af84c89b10</div>
+          <a class="cert-verify" href="https://www.netacad.com/recognitions/verify/b1120aca-a3bb-4c89-a998-62af84c89b10"
+            target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+
+        <div class="card cert-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">English for IT 1</div>
+              <div class="cert-issuer">OpenEDG</div>
+            </div>
+            <div class="cert-icon">EN</div>
+          </div>
+          <div class="cert-dates">Issued Aug 2026 · Expires Dec 2035</div>
+          <div class="cert-id">ID: ebd235f6-d988-4860-a36e-1dadf6283ca8</div>
+          <a class="cert-verify" href="https://www.netacad.com/recognitions/verify/ebd235f6-d988-4860-a36e-1dadf6283ca8"
+            target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+
+        <div class="card cert-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">Python, HTML, CSS, ATI</div>
+              <div class="cert-issuer">TechCadd Computer Education</div>
+            </div>
+            <div class="cert-icon">PY</div>
+          </div>
+          <div class="cert-dates">Issued Jul 2025</div>
+          <div class="cert-id">ID: 2021405357</div>
+          <a class="cert-verify" href="https://www.techcaddcomputerinstitute.com" target="_blank" rel="noopener">Verify
+            credential →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">06</span>
+        <h2 class="sec-title section-title">Education</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-name">Diploma in Computer Science and Engineering</div>
+          <div class="edu-org"><a href="https://www.gpctalwara.org.in/" target="_blank" rel="noopener">S.A.S.S.
+              Government Polytechnic College</a>, Talwara</div>
+        </div>
+        <div class="edu-meta">Jul 2024 — Jun 2026<br>GPA 8.3 · EQF Level 5</div>
+        <div class="edu-courses">Data Structures &amp; Algorithms, Computer Networks and Security, Computer
+          Architecture, Operating Systems, Java, C, Digital Electronics, Cloud Computing (AWS EC2, S3, RDS), PHP, Python
+          Programming,
+          Artificial Intelligence, IoT, Open Source Technology.</div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-name">Senior Secondary (Non-Medical)</div>
+          <div class="edu-org">PM Shri Senior Secondary School, Datarpur</div>
+        </div>
+        <div class="edu-meta">Apr 2021 — May 2022<br>Grade A · EQF Level 4</div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-name">Matriculation</div>
+          <div class="edu-org">Govt Model High School, Talwara</div>
+        </div>
+        <div class="edu-meta">Apr 2019 — Apr 2020<br>Grade A+ · EQF Level 3</div>
+      </div>
+
+      <div class="lang-row">
+        <div class="lang-item">
+          <div class="name">Punjabi / Hindi</div>
+          <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+          </div>
+          <div class="level">NATIVE PROFICIENCY</div>
+        </div>
+        <div class="lang-item">
+          <div class="name">English</div>
+          <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <div class="level">B2 LISTENING/READING · B1 WRITING</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extracurricular Activities & Leadership Section -->
+  <section id="leadership">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">07</span>
+        <h2 class="sec-title section-title">Extracurricular Activities &amp; Leadership</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="card-grid">
+
+        <div class="card activity-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">Joint Secretary — Student Council</div>
+              <div class="cert-issuer">Student Governance &amp; Campus Leadership</div>
+            </div>
+            <div class="cert-icon">JS</div>
+          </div>
+          <p>Led key student initiatives, organized campus events, and represented student body perspectives directly
+            within college administration.</p>
+          <div class="chip-row">
+            <span class="skill-tag highlight">Leadership</span>
+            <span class="skill-tag">Student Council</span>
+          </div>
+        </div>
+
+        <div class="card activity-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">NSS Volunteer</div>
+              <div class="cert-issuer">National Service Scheme (NSS)</div>
+            </div>
+            <div class="cert-icon">NSS</div>
+          </div>
+          <p>Actively participated in community development, social outreach programs, environmental sanitation drives,
+            and public awareness campaigns.</p>
+          <div class="chip-row">
+            <span class="skill-tag highlight">Community Service</span>
+            <span class="skill-tag">Social Outreach</span>
+          </div>
+        </div>
+
+        <div class="card activity-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">BBMB Independence Day Honors</div>
+              <div class="cert-issuer">Chief Engineer, Bhakra Beas Management Board</div>
+            </div>
+            <div class="cert-icon">BBMB</div>
+          </div>
+          <p>Awarded three Independence Day Celebration Certificates by the Chief Engineer, BBMB, honoring exemplary
+            contribution, civic participation, and discipline.</p>
+          <div class="chip-row">
+            <span class="skill-tag highlight">3× Certificates</span>
+            <span class="skill-tag">Civic Award</span>
+          </div>
+        </div>
+
+        <div class="card activity-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">Blood Donation Certificate</div>
+              <div class="cert-issuer">Voluntary Community Health Drive</div>
+            </div>
+            <div class="cert-icon">BD</div>
+          </div>
+          <p>Certified voluntary blood donor contributing to regional health drives and community emergency medical
+            support.</p>
+          <div class="chip-row">
+            <span class="skill-tag highlight">Blood Donor</span>
+            <span class="skill-tag">Humanitarian</span>
+          </div>
+        </div>
+
+        <div class="card activity-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">College Volleyball Player</div>
+              <div class="cert-issuer">Inter-College Athletics</div>
+            </div>
+            <div class="cert-icon">VB</div>
+          </div>
+          <p>Active college-level player demonstrating athletic teamwork, competitive stamina, and tactical on-court
+            coordination.</p>
+          <div class="chip-row">
+            <span class="skill-tag highlight">Volleyball</span>
+            <span class="skill-tag">Team Athletics</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact Section with contact-layout -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="contact-layout">
+        <div>
+          <h2>Let's talk security.</h2>
+          <p>Open to roles in cybersecurity analysis, network engineering, IT support, and technical administration.
+            Reach out directly or scan the QR codes below.</p>
+        </div>
+        <div class="card contact-list">
+          <a href="mailto:avinashkumar004004@gmail.com">
+            <span>avinashkumar004004@gmail.com</span>
+            <span class="k">EMAIL ↗</span>
+          </a>
+          <a href="tel:+918437237693">
+            <span>+91 8437237693</span>
+            <span class="k">PHONE ↗</span>
+          </a>
+          <div class="contact-static">
+            <span>Talwara, Punjab, India</span>
+            <span class="k">LOCATION</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Codes Section -->
+      <div class="qr-container">
+        <div class="qr-intro">
+          <div class="qr-kicker">
+            <span class="qr-dot"></span>
+            <span>DIRECT ACCESS // SCAN TO CONNECT</span>
+          </div>
+          <h3 class="qr-heading">Scan to Connect &amp; Explore Codebase</h3>
+          <p class="qr-subheading">Point your camera or click any card below to open my official profiles immediately.</p>
+        </div>
+
+        <div class="qr-grid">
+          <!-- LinkedIn QR Card -->
+          <a href="https://www.linkedin.com/in/avinash-kumar-7a394b280/" target="_blank" rel="noopener" class="card qr-card" id="qr-linkedin">
+            <div class="qr-card-header">
+              <div class="qr-brand-info">
+                <div class="qr-badge-icon linkedin">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.64 1.64 0 0 0-1.66 1.64c0 .91.74 1.64 1.66 1.64.91 0 1.65-.73 1.65-1.64A1.64 1.64 0 0 0 7.83 6.2Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="qr-platform">LinkedIn</h4>
+                </div>
+              </div>
+              <span class="qr-arrow">↗</span>
+            </div>
+
+            <div class="qr-frame-wrapper">
+              <div class="qr-hud-corner tl"></div>
+              <div class="qr-hud-corner tr"></div>
+              <div class="qr-hud-corner bl"></div>
+              <div class="qr-hud-corner br"></div>
+              <div class="qr-code-box">
+                <img src="linkedin-qr.png" alt="LinkedIn Profile QR Code — Avinash Kumar" width="220" height="220" loading="lazy">
+              </div>
+            </div>
+
+            <div class="qr-card-action">
+              <span class="qr-action-btn">
+                <span class="qr-indicator"></span>
+                <span>OPEN LINKEDIN PROFILE</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- GitHub QR Card -->
+          <a href="https://github.com/Avinashkumar-cloud" target="_blank" rel="noopener" class="card qr-card" id="qr-github">
+            <div class="qr-card-header">
+              <div class="qr-brand-info">
+                <div class="qr-badge-icon github">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="qr-platform">GitHub</h4>
+                </div>
+              </div>
+              <span class="qr-arrow">↗</span>
+            </div>
+
+            <div class="qr-frame-wrapper">
+              <div class="qr-hud-corner tl"></div>
+              <div class="qr-hud-corner tr"></div>
+              <div class="qr-hud-corner bl"></div>
+              <div class="qr-hud-corner br"></div>
+              <div class="qr-code-box">
+                <img src="github-qr.png" alt="GitHub Profile QR Code — Avinashkumar-cloud" width="220" height="220" loading="lazy">
+              </div>
+            </div>
+
+            <div class="qr-card-action">
+              <span class="qr-action-btn">
+                <span class="qr-indicator"></span>
+                <span>EXPLORE GITHUB REPOSITORIES</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p>© 2026 Avinash Kumar — Cyber Security Analyst &amp; Network Engineer</p>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/avinash-kumar-7a394b280/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <span class="footer-sep">·</span>
+          <a href="https://github.com/Avinashkumar-cloud" target="_blank" rel="noopener">GitHub ↗</a>
+          <span class="footer-sep">·</span>
+          <a href="mailto:avinashkumar004004@gmail.com">Email ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Expandable Photo Lightbox Modal -->
+  <div class="photo-modal" id="photoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalCaptionTitle">
+    <div class="photo-modal-backdrop" id="modalBackdrop"></div>
+    <div class="photo-modal-dialog">
+      <button class="photo-modal-close" id="modalClose" aria-label="Close enlarged photo view">&times;</button>
+      <div class="photo-modal-card">
+        <div class="modal-corner tl"></div>
+        <div class="modal-corner tr"></div>
+        <div class="modal-corner bl"></div>
+        <div class="modal-corner br"></div>
+        <div class="photo-modal-img-wrap">
+          <img src="profile.jpg" alt="Avinash Kumar — Cyber Security Analyst &amp; Network Engineer" class="photo-modal-img">
+        </div>
+        <div class="photo-modal-caption">
+          <div class="caption-title" id="modalCaptionTitle">Avinash Kumar</div>
+          <div class="caption-role">Cyber Security Analyst &amp; Network Engineer · Sortiq Solutions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Navigation Toggle, Animations & Terminal JavaScript -->
+  <script>
+    // --- 1. Navigation Mobile Menu Toggle ---
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // --- 2. Expandable Photo Lightbox Logic ---
+    const heroPhoto = document.getElementById("heroPhotoWrapper");
+    const photoModal = document.getElementById("photoModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+
+    function openModal() {
+      if (!photoModal) return;
+      photoModal.classList.add("active");
+      photoModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      if (!photoModal) return;
+      photoModal.classList.remove("active");
+      photoModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    if (heroPhoto) {
+      heroPhoto.addEventListener("click", openModal);
+      heroPhoto.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal();
+        }
+      });
+    }
+
+    if (modalClose) modalClose.addEventListener("click", closeModal);
+    if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && photoModal && photoModal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+
+    // --- 3. Cyber Network Node Canvas Animation (Moving Background) ---
+    (function initCyberCanvas() {
+      const canvas = document.getElementById("cyberCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width, height;
+      let particles = [];
+      const mouse = { x: null, y: null, radius: 140 };
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const count = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 18000), 70);
+
+      class Node {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.65;
+          this.vy = (Math.random() - 0.5) * 0.65;
+          this.radius = Math.random() * 1.8 + 1.2;
+          this.color = Math.random() > 0.35 ? "#22d3ee" : "#3b82f6";
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+
+          if (mouse.x !== null) {
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mouse.radius) {
+              const force = (mouse.radius - dist) / mouse.radius;
+              this.x -= (dx / dist) * force * 2.2;
+              this.y -= (dy / dist) * force * 2.2;
+            }
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = this.color;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      for (let i = 0; i < count; i++) {
+        particles.push(new Node());
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener("mouseleave", () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              const alpha = (1 - dist / 130) * 0.32;
+              ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+              ctx.lineWidth = 0.75;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+  </script>
+
+</body>
+
+</html>
