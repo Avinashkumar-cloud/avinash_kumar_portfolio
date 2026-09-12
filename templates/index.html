@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ about.name }} — {{ about.role_title }}</title>
+  <meta name="description" content="Portfolio of {{ about.name }} — {{ about.role_title }} specializing in threat monitoring, network security, penetration testing, and AI/ML automation.">
+
+  <!-- Raleway & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Core Theme, Chatbot & Tomasz Gajda Theme Stylesheets -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-tomasz.css') }}">
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+  <canvas id="cyberCanvas"></canvas>
+
+  <!-- 1. Navigation Header -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="#" class="brand"><span class="dot"></span>{{ about.name|upper }}</a>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <!-- Theme Toggle Button (Tomasz Light / Dark Cyber) -->
+          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Tomasz White / Dark Cyber theme" title="Toggle Theme (White / Dark)">
+            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg id="themeIconSun" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+          <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#feedback">Feedback</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-cta" href="#contact">Hire Me</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-kicker"><span class="bar"></span>{{ about.kicker }}</div>
+          <h1>{{ about.tagline_main }}<br>Analyzing <span class="accent">{{ about.tagline_accent }}</span>.</h1>
+          <div class="hero-role">{{ about.role_title }}</div>
+          <p class="hero-desc">{{ about.hero_desc }}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">View experience</a>
+            <a class="btn btn-resume" href="{{ url_for('download_resume') }}" download="Avinash_Kumar_Cybersecurity_Resume.pdf" title="Download Official CV (PDF)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="hero-card-container">
+            <!-- Profile Photo with Cyber HUD (Clickable to Expand) -->
+            <div class="hero-photo-wrapper" id="heroPhotoWrapper" role="button" tabindex="0" aria-label="Click to enlarge profile photo" title="Click to expand photo">
+              <img src="{{ url_for('static', filename='images/profile.jpg') }}?v=2" alt="{{ about.name }} — {{ about.role_title }}" class="hero-photo" width="400" height="380">
+              <div class="hero-photo-gradient"></div>
+
+              <!-- Cyber HUD Corner Brackets -->
+              <div class="hero-corner tl"></div>
+              <div class="hero-corner tr"></div>
+              <div class="hero-corner bl"></div>
+              <div class="hero-corner br"></div>
+
+              <!-- Expand Badge Hint -->
+              <div class="hero-expand-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+                <span>EXPAND</span>
+              </div>
+
+              <!-- Live Status Indicator -->
+              <div class="hero-photo-tag">
+                <span class="pulse-dot-green"></span>
+                <span>STATUS: ACTIVE // SOC ANALYST</span>
+              </div>
+            </div>
+
+            <!-- Terminal HUD Panel -->
+            <div class="hero-panel">
+              <div class="bar">
+                <div class="term-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="term-title">terminal: avinash@cybersec</div>
+              </div>
+              <div class="body">
+                <span class="line l1">$ whoami<br><span class="ok">{{ about.terminal_whoami }}</span></span>
+                <br><br>
+                <span class="line l2">$ current_role<br>{{ about.terminal_role }}</span>
+                <br><br>
+                <span class="line l3">$ tools --active<br>{{ about.terminal_tools }}</span>
+                <br><br>
+                <span class="line l4">$ status<br><span class="ok">● {{ about.terminal_status }}</span><span class="cursor"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">01</span>
+        <h2 class="sec-title section-title">About</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="about-grid">
+        <div>
+          {% if about.bio_paragraph_1 %}<p>{{ about.bio_paragraph_1 }}</p>{% endif %}
+          {% if about.bio_paragraph_2 %}<p>{{ about.bio_paragraph_2 }}</p>{% endif %}
+          {% if about.bio_paragraph_3 %}<p>{{ about.bio_paragraph_3 }}</p>{% endif %}
+        </div>
+        <div class="card focus-card">
+          <div class="focus-list">
+            <div><span class="k">LOCATION</span><span class="v">{{ about.location }}</span></div>
+            <div><span class="k">CURRENT ROLE</span><span class="v">{{ about.current_role }}</span></div>
+            {% for item in about.focus_list %}
+            <div><span class="k">FOCUS</span><span class="v">{{ item }}</span></div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Experience Section -->
+  <section id="experience">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">02</span>
+        <h2 class="sec-title section-title">Experience</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="tl">
+        {% for exp in experiences %}
+        <div class="tl-item {% if exp.current %}current{% endif %}">
+          <div class="tl-top">
+            <span class="tl-role">{{ exp.role }}</span>
+            <span class="tl-date">{{ exp.start_date }} — {{ exp.end_date }}</span>
+          </div>
+          <div class="tl-org">
+            {% if exp.company_url and exp.company_url != '#' %}
+            <a href="{{ exp.company_url }}" target="_blank" rel="noopener">{{ exp.company }}</a>
+            {% else %}
+            <span>{{ exp.company }}</span>
+            {% endif %}
+            {% if exp.location %} · {{ exp.location }}{% endif %}
+          </div>
+          <ul>
+            {% for bullet in exp.bullets %}
+            <li>{{ bullet }}</li>
+            {% endfor %}
+          </ul>
+          {% if exp.skills_list %}
+          <div class="tl-skills">
+            {% for s in exp.skills_list %}
+            <span class="skill-tag {% if s.highlight %}highlight{% endif %}">{{ s.name }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Education Section (Moved right below Experience) -->
+  <section id="education">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">03</span>
+        <h2 class="sec-title section-title">Education</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      {% for edu in educations %}
+      <div class="edu-item">
+        <div>
+          <div class="edu-name">{{ edu.name }}</div>
+          <div class="edu-org">
+            {% if edu.org_url %}
+            <a href="{{ edu.org_url }}" target="_blank" rel="noopener">{{ edu.org }}</a>
+            {% else %}
+            <span>{{ edu.org }}</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="edu-meta">{{ edu.meta_string|safe }}</div>
+        {% if edu.courses %}
+        <div class="edu-courses">{{ edu.courses }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      <div class="lang-row">
+        <div class="lang-item">
+          <div class="name">Punjabi / Hindi</div>
+          <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="level">NATIVE PROFICIENCY</div>
+        </div>
+        <div class="lang-item">
+          <div class="name">English</div>
+          <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <div class="level">B2 LISTENING/READING · B1 WRITING</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">04</span>
+        <h2 class="sec-title section-title">Skills</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="skills-grid">
+        {% for category, skills in skills_by_category.items() %}
+        <div class="card skill-cat">
+          <h3>{{ category }}</h3>
+          <div class="chip-row">
+            {% for skill in skills %}
+            <span class="skill-tag {% if skill.highlight_flag %}highlight{% endif %}">{{ skill.name }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">05</span>
+        <h2 class="sec-title section-title">Projects</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="card-grid">
+        {% for proj in projects %}
+        <div class="card proj-card">
+          <div class="ptitle">{{ proj.title }}</div>
+          <div class="pdesc">{{ proj.description }}</div>
+          {% if proj.tools_list %}
+          <div class="ptools">
+            {% for tool in proj.tools_list %}
+            <span class="skill-tag">{{ tool }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% if proj.metric %}
+          <div class="pmetric">{{ proj.metric }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Certifications Section -->
+  <section id="certifications">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">06</span>
+        <h2 class="sec-title section-title">Certifications</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="cert-grid">
+        {% for cert in certifications %}
+        <div class="card cert-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">{{ cert.title }}</div>
+              <div class="cert-issuer">{{ cert.issuer }}</div>
+            </div>
+            <div class="cert-icon">{{ cert.badge_code }}</div>
+          </div>
+          <div class="cert-dates">{{ cert.date_string }}</div>
+          {% if cert.cert_id %}
+          <div class="cert-id">ID: {{ cert.cert_id }}</div>
+          {% endif %}
+          {% if cert.verify_url and cert.verify_url != '#' %}
+          <a class="cert-verify" href="{{ cert.verify_url }}" target="_blank" rel="noopener">Verify credential →</a>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Leadership & Extracurricular Section -->
+  <section id="leadership">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">07</span>
+        <h2 class="sec-title section-title">Extracurricular Activities &amp; Leadership</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="card-grid">
+        {% for act in leadership_activities %}
+        <div class="card activity-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-title">{{ act.title }}</div>
+              <div class="cert-issuer">{{ act.org }}</div>
+            </div>
+            <div class="cert-icon">{{ act.badge_code }}</div>
+          </div>
+          <p>{{ act.description }}</p>
+          {% if act.tags_list %}
+          <div class="chip-row">
+            {% for tag in act.tags_list %}
+            <span class="skill-tag {% if tag.highlight %}highlight{% endif %}">{{ tag.name }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Feedback & Endorsements Section -->
+  <section id="feedback">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">08</span>
+        <h2 class="sec-title section-title">Feedback &amp; Endorsements</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="feedback-header-row">
+        <div>
+          <p style="margin: 0; color: var(--text-secondary); max-width: 650px;">
+            Read what colleagues, mentors, and collaborators say about Avinash's cybersecurity acumen, network administration, and work ethic.
+          </p>
+        </div>
+        <button class="btn btn-primary" id="openFeedbackModalBtn" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Leave Feedback / Review
+        </button>
+      </div>
+
+      <div class="feedback-grid" id="feedbackGrid">
+        {% if feedbacks %}
+          {% for fb in feedbacks %}
+          <div class="card feedback-card">
+            <div>
+              <div class="feedback-stars" title="{{ fb.rating }} out of 5 stars">
+                {% for i in range(fb.rating) %}★{% endfor %}{% for i in range(5 - fb.rating) %}☆{% endfor %}
+              </div>
+              <p class="feedback-comment">“{{ fb.comment }}”</p>
+            </div>
+            <div class="feedback-footer">
+              <div>
+                <div class="feedback-author-name">{{ fb.author_name }}</div>
+                {% if fb.author_role %}
+                <div class="feedback-author-role">{{ fb.author_role }}</div>
+                {% endif %}
+              </div>
+              {% if fb.created_at %}
+              <div class="feedback-date">{{ fb.created_at.strftime('%b %Y') if fb.created_at.strftime is defined else fb.created_at }}</div>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="card feedback-card" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+            <p style="color: var(--text-secondary);">No reviews yet. Be the first to share your endorsement!</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Contact & Connect Section -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="sec-head"><span class="sec-num">09</span>
+        <h2 class="sec-title section-title">Contact &amp; Connect</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="contact-layout">
+        <div>
+          <h2>Let's talk security.</h2>
+          <p>Open to roles in cybersecurity analysis, network engineering, IT support, and technical administration. Reach out directly via Telegram, email, or scan the QR codes below.</p>
+        </div>
+        <div class="card contact-list">
+          <a href="mailto:{{ contact.email }}">
+            <span>{{ contact.email }}</span>
+            <span class="k">EMAIL ↗</span>
+          </a>
+          <a href="tel:{{ contact.phone|replace(' ', '') }}">
+            <span>{{ contact.phone }}</span>
+            <span class="k">PHONE ↗</span>
+          </a>
+          <div class="contact-static">
+            <span>{{ contact.location }}</span>
+            <span class="k">LOCATION</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telegram Direct Message Card -->
+      <a href="https://t.me/+918437237693" target="_blank" rel="noopener" class="telegram-card" id="telegramDirectCard" title="Chat directly with Avinash on Telegram">
+        <div class="telegram-left">
+          <div class="telegram-icon-box">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+            </svg>
+          </div>
+          <div class="telegram-info">
+            <h4>Direct Message via Telegram</h4>
+            <p>Direct encrypted chat: +91 8437237693 · Fast Response</p>
+          </div>
+        </div>
+        <div class="telegram-action-btn">
+          <span>Open Telegram</span>
+          <span>↗</span>
+        </div>
+      </a>
+
+      <!-- Interactive Send Email Form -->
+      <div class="card contact-form-card">
+        <div class="contact-form-title">Send Direct Email</div>
+        <div class="contact-form-subtitle">Have an inquiry, SOC project, or collaboration opportunity? Leave a direct message below.</div>
+        <form id="contactForm" autocomplete="off">
+          <div class="contact-form-grid">
+            <div>
+              <label for="contactName" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR NAME *</label>
+              <input type="text" id="contactName" class="contact-input" placeholder="e.g. Alex Mercer" required>
+            </div>
+            <div>
+              <label for="contactEmail" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR EMAIL *</label>
+              <input type="email" id="contactEmail" class="contact-input" placeholder="e.g. alex@securitylab.org" required>
+            </div>
+          </div>
+          <div style="margin-bottom: 18px;">
+            <label for="contactSubject" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">SUBJECT *</label>
+            <input type="text" id="contactSubject" class="contact-input" placeholder="e.g. Security Analyst Role Inquiry / VAPT Project" required>
+          </div>
+          <div>
+            <label for="contactMessage" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">MESSAGE *</label>
+            <textarea id="contactMessage" class="contact-textarea" placeholder="Tell me about your team, role requirements, or project details..." required></textarea>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <button type="submit" class="contact-form-submit" id="contactSubmitBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span>Send Message</span>
+            </button>
+            <div id="contactStatus" style="display:none; font-family: var(--font-mono); font-size: 0.88rem;"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- QR Codes Section -->
+      <div class="qr-container">
+        <div class="qr-intro">
+          <div class="qr-kicker">
+            <span class="qr-dot"></span>
+            <span>DIRECT ACCESS // SCAN TO CONNECT</span>
+          </div>
+          <h3 class="qr-heading">Scan to Connect &amp; Explore Codebase</h3>
+          <p class="qr-subheading">Point your camera or click any card below to open my official profiles immediately.</p>
+        </div>
+
+        <div class="qr-grid">
+          <!-- LinkedIn QR Card -->
+          <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener" class="card qr-card" id="qr-linkedin">
+            <div class="qr-card-header">
+              <div class="qr-brand-info">
+                <div class="qr-badge-icon linkedin">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.64 1.64 0 0 0-1.66 1.64c0 .91.74 1.64 1.66 1.64.91 0 1.65-.73 1.65-1.64A1.64 1.64 0 0 0 7.83 6.2Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="qr-platform">LinkedIn</h4>
+                </div>
+              </div>
+              <span class="qr-arrow">↗</span>
+            </div>
+
+            <div class="qr-frame-wrapper">
+              <div class="qr-hud-corner tl"></div>
+              <div class="qr-hud-corner tr"></div>
+              <div class="qr-hud-corner bl"></div>
+              <div class="qr-hud-corner br"></div>
+              <div class="qr-code-box">
+                <img src="{{ url_for('static', filename='images/linkedin-qr.png') }}" alt="LinkedIn Profile QR Code — {{ about.name }}" width="220" height="220" loading="lazy">
+              </div>
+            </div>
+
+            <div class="qr-card-action">
+              <span class="qr-action-btn">
+                <span class="qr-indicator"></span>
+                <span>OPEN LINKEDIN PROFILE</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- GitHub QR Card -->
+          <a href="{{ contact.github_url }}" target="_blank" rel="noopener" class="card qr-card" id="qr-github">
+            <div class="qr-card-header">
+              <div class="qr-brand-info">
+                <div class="qr-badge-icon github">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="qr-platform">GitHub</h4>
+                </div>
+              </div>
+              <span class="qr-arrow">↗</span>
+            </div>
+
+            <div class="qr-frame-wrapper">
+              <div class="qr-hud-corner tl"></div>
+              <div class="qr-hud-corner tr"></div>
+              <div class="qr-hud-corner bl"></div>
+              <div class="qr-hud-corner br"></div>
+              <div class="qr-code-box">
+                <img src="{{ url_for('static', filename='images/github-qr.png') }}" alt="GitHub Profile QR Code — {{ about.name }}" width="220" height="220" loading="lazy">
+              </div>
+            </div>
+
+            <div class="qr-card-action">
+              <span class="qr-action-btn">
+                <span class="qr-indicator"></span>
+                <span>EXPLORE GITHUB REPOSITORIES</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p>© 2026 {{ about.name }} — {{ about.role_title }}</p>
+        <div class="footer-links">
+          <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <span class="footer-sep">·</span>
+          <a href="{{ contact.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>
+          <span class="footer-sep">·</span>
+          <a href="mailto:{{ contact.email }}">Email ↗</a>
+          <span class="footer-sep">·</span>
+          <a href="{{ url_for('admin_dashboard') }}" style="color: var(--text-secondary); opacity: 0.7;">Admin ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Expandable Photo Lightbox Modal -->
+  <div class="photo-modal" id="photoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalCaptionTitle">
+    <div class="photo-modal-backdrop" id="modalBackdrop"></div>
+    <div class="photo-modal-dialog">
+      <button class="photo-modal-close" id="modalClose" aria-label="Close enlarged photo view">&times;</button>
+      <div class="photo-modal-card">
+        <div class="modal-corner tl"></div>
+        <div class="modal-corner tr"></div>
+        <div class="modal-corner bl"></div>
+        <div class="modal-corner br"></div>
+        <div class="photo-modal-img-wrap">
+          <img src="{{ url_for('static', filename='images/profile.jpg') }}?v=2" alt="{{ about.name }} — {{ about.role_title }}" class="photo-modal-img">
+        </div>
+        <div class="photo-modal-caption">
+          <div class="caption-title" id="modalCaptionTitle">{{ about.name }}</div>
+          <div class="caption-role">{{ about.role_title }} · {{ about.current_role }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leave Feedback Lightbox Modal -->
+  <div class="photo-modal" id="feedbackModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+    <div class="photo-modal-backdrop" id="feedbackModalBackdrop"></div>
+    <div class="photo-modal-dialog" style="max-width: 520px; width: 90%;">
+      <button class="photo-modal-close" id="feedbackModalClose" aria-label="Close feedback modal">&times;</button>
+      <div class="photo-modal-card" style="padding: 28px;">
+        <h3 id="feedbackModalTitle" style="margin-top:0; font-size: 1.35rem; color: var(--text-primary); margin-bottom: 6px;">Leave an Endorsement</h3>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 20px;">Share your feedback on Avinash's cybersecurity acumen, network analysis, or collaborative work.</p>
+
+        <form id="feedbackForm" autocomplete="off">
+          <div style="margin-bottom: 14px;">
+            <label for="fbAuthorName" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR NAME *</label>
+            <input type="text" id="fbAuthorName" class="contact-input" placeholder="e.g. Dr. Rajesh Kumar" required>
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label for="fbAuthorRole" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR ROLE / ORGANIZATION</label>
+            <input type="text" id="fbAuthorRole" class="contact-input" placeholder="e.g. Senior Security Lead @ CyberShield">
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">RATING (1 TO 5 STARS) *</label>
+            <div class="star-rating-select" id="starRatingSelect" style="display: flex; gap: 8px; font-size: 1.7rem; cursor: pointer; color: #f59e0b;">
+              <span class="star-btn" data-val="1">★</span>
+              <span class="star-btn" data-val="2">★</span>
+              <span class="star-btn" data-val="3">★</span>
+              <span class="star-btn" data-val="4">★</span>
+              <span class="star-btn" data-val="5">★</span>
+            </div>
+            <input type="hidden" id="fbRating" value="5">
+          </div>
+          <div style="margin-bottom: 18px;">
+            <label for="fbComment" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR FEEDBACK / REVIEW *</label>
+            <textarea id="fbComment" class="contact-textarea" placeholder="Write your comments or recommendation..." rows="4" required></textarea>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <button type="submit" class="contact-form-submit" id="fbSubmitBtn" style="padding: 12px 24px;">Submit Review</button>
+            <div id="fbStatus" style="display:none; font-family: var(--font-mono); font-size: 0.85rem;"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- 🤖 AI ASSISTANT CHATBOT FLOATING WIDGET (AVi) -->
+  <!-- ============================================== -->
+  <button class="chat-launcher-btn" id="chatLauncherBtn" aria-label="Chat with AVi AI Security Assistant" title="Open AI Assistant">
+    <span class="chat-pulse-badge"></span>
+    <svg class="launcher-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <circle cx="9" cy="10" r="1"></circle>
+      <circle cx="15" cy="10" r="1"></circle>
+    </svg>
+  </button>
+
+  <div class="chat-window" id="chatWindow" role="region" aria-label="AVi AI Chat Assistant">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+            <circle cx="12" cy="5" r="2"></circle>
+            <path d="M12 7v4"></path>
+            <line x1="8" y1="16" x2="8.01" y2="16"></line>
+            <line x1="16" y1="16" x2="16.01" y2="16"></line>
+          </svg>
+        </div>
+        <div class="chat-title-group">
+          <h4>AVi // AI Assistant</h4>
+          <div class="chat-status">
+            <span class="chat-status-dot"></span>
+            <span>ONLINE // GEMINI 1.5 FLASH</span>
+          </div>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="chatCloseBtn" aria-label="Close chat window">&times;</button>
+    </div>
+
+    <!-- Quick question suggestions -->
+    <div class="chat-suggestions">
+      <button class="chip-btn" data-query="Tell me about Avinash's cybersecurity experience.">Experience</button>
+      <button class="chip-btn" data-query="What are his core cybersecurity and networking skills?">Skills</button>
+      <button class="chip-btn" data-query="Which projects are related to network security?">Projects</button>
+      <button class="chip-btn" data-query="What certifications does Avinash hold?">Certifications</button>
+      <button class="chip-btn" data-query="What roles is Avinash open to and how can I contact him?">Contact & Roles</button>
+    </div>
+
+    <!-- Messages display area -->
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">
+          <p>Hello! I am <strong>AVi</strong>, Avinash Kumar's AI Portfolio Assistant.</p>
+          <p>Ask me anything about his experience in cybersecurity, VAPT projects, networking labs, or certifications!</p>
+        </div>
+        <span class="msg-time">SYSTEM ACTIVE</span>
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="chat-loading" id="chatLoading">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <span class="loading-text">Analyzing portfolio context...</span>
+    </div>
+
+    <!-- Input form -->
+    <form class="chat-input-area" id="chatForm">
+      <input type="text" class="chat-input-field" id="chatInput" placeholder="Ask about skills, projects, experience..." autocomplete="off" required>
+      <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- JavaScript: Navigation, Modal, Canvas Bug Fix & Chatbot -->
+  <script>
+    // --- 0. Theme Toggle Controller (Tomasz Gajda White / Dark Cyber) ---
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIconSun = document.getElementById("themeIconSun");
+    const themeIconMoon = document.getElementById("themeIconMoon");
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("portfolio-theme", theme);
+      if (theme === "light") {
+        if (themeIconSun) themeIconSun.style.display = "none";
+        if (themeIconMoon) themeIconMoon.style.display = "block";
+      } else {
+        if (themeIconSun) themeIconSun.style.display = "block";
+        if (themeIconMoon) themeIconMoon.style.display = "none";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("portfolio-theme") || "light";
+    applyTheme(savedTheme);
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        const next = current === "light" ? "dark" : "light";
+        applyTheme(next);
+      });
+    }
+
+    // --- 1. Mobile Menu Toggle ---
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("active");
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.textContent = isOpen ? "×" : "☰";
+      });
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.textContent = "☰";
+        });
+      });
+    }
+
+    // --- 2. Expandable Photo Lightbox Logic ---
+    const heroPhoto = document.getElementById("heroPhotoWrapper");
+    const photoModal = document.getElementById("photoModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+
+    function openModal() {
+      if (!photoModal) return;
+      photoModal.classList.add("active");
+      photoModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      if (!photoModal) return;
+      photoModal.classList.remove("active");
+      photoModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    if (heroPhoto) {
+      heroPhoto.addEventListener("click", openModal);
+      heroPhoto.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal();
+        }
+      });
+    }
+
+    if (modalClose) modalClose.addEventListener("click", closeModal);
+    if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && photoModal && photoModal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+
+    // --- 3. Cyber Network Node Canvas Animation (Fixed Bug & Theme Aware) ---
+    (function initCyberCanvas() {
+      const canvas = document.getElementById("cyberCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width, height;
+      let particles = [];
+      const mouse = { x: null, y: null, radius: 140 };
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const count = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 18000), 70);
+
+      class Node {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.65;
+          this.vy = (Math.random() - 0.5) * 0.65;
+          this.radius = Math.random() * 1.8 + 1.2;
+          this.color = Math.random() > 0.35 ? "#22d3ee" : "#3b82f6";
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+
+          if (mouse.x !== null) {
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mouse.radius) {
+              const force = (mouse.radius - dist) / mouse.radius;
+              this.x -= (dx / dist) * force * 2.2;
+              this.y -= (dy / dist) * force * 2.2;
+            }
+          }
+        }
+        draw() {
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = isLight ? (this.color === "#22d3ee" ? "#0284c7" : "#1d4ed8") : this.color;
+          ctx.shadowBlur = isLight ? 4 : 8;
+          ctx.shadowColor = isLight ? "rgba(2, 132, 199, 0.4)" : this.color;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      for (let i = 0; i < count; i++) {
+        particles.push(new Node());
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener("mouseleave", () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              const alpha = (1 - dist / 130) * 0.32;
+              ctx.strokeStyle = isLight 
+                ? "rgba(2, 132, 199, " + (alpha * 0.45) + ")"
+                : "rgba(34, 211, 238, " + alpha + ")";
+              ctx.lineWidth = 0.75;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+
+    // --- 4. AI Assistant Chatbot Client-Side Logic ---
+    (function initChatbot() {
+      const launcherBtn = document.getElementById("chatLauncherBtn");
+      const chatWindow = document.getElementById("chatWindow");
+      const closeBtn = document.getElementById("chatCloseBtn");
+      const chatForm = document.getElementById("chatForm");
+      const chatInput = document.getElementById("chatInput");
+      const chatMessages = document.getElementById("chatMessages");
+      const chatLoading = document.getElementById("chatLoading");
+      const sendBtn = document.getElementById("chatSendBtn");
+      const suggestionBtns = document.querySelectorAll(".chip-btn");
+
+      if (!launcherBtn || !chatWindow) return;
+
+      function toggleChat() {
+        const isActive = chatWindow.classList.toggle("active");
+        if (isActive) {
+          setTimeout(() => chatInput.focus(), 150);
+        }
+      }
+
+      launcherBtn.addEventListener("click", toggleChat);
+      closeBtn.addEventListener("click", () => chatWindow.classList.remove("active"));
+
+      function formatTime() {
+        const d = new Date();
+        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function formatReply(text) {
+        // Simple and safe markdown formatter for paragraphs, lists, bold text
+        let formatted = escapeHtml(text);
+        // Bold: **text** -> <strong>text</strong>
+        formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        // Bullet points: lines starting with * or -
+        const lines = formatted.split("\n");
+        let inList = false;
+        let result = [];
+
+        lines.forEach(line => {
+          const trimmed = line.trim();
+          if (trimmed.startsWith("* ") || trimmed.startsWith("- ")) {
+            if (!inList) {
+              result.push("<ul>");
+              inList = true;
+            }
+            result.push("<li>" + trimmed.substring(2) + "</li>");
+          } else {
+            if (inList) {
+              result.push("</ul>");
+              inList = false;
+            }
+            if (trimmed.length > 0) {
+              result.push("<p>" + trimmed + "</p>");
+            }
+          }
+        });
+        if (inList) result.push("</ul>");
+        return result.join("");
+      }
+
+      function appendMessage(sender, text) {
+        const msgDiv = document.createElement("div");
+        msgDiv.className = "chat-msg " + sender;
+        const bubble = document.createElement("div");
+        bubble.className = "msg-bubble";
+
+        if (sender === "user") {
+          bubble.textContent = text;
+        } else {
+          bubble.innerHTML = formatReply(text);
+        }
+
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "msg-time";
+        timeSpan.textContent = formatTime();
+
+        msgDiv.appendChild(bubble);
+        msgDiv.appendChild(timeSpan);
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      async function handleSendMessage(messageText) {
+        const query = messageText.trim();
+        if (!query) return;
+
+        appendMessage("user", query);
+        chatInput.value = "";
+        chatInput.disabled = true;
+        sendBtn.disabled = true;
+        chatLoading.classList.add("active");
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+          const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: query })
+          });
+
+          const data = await response.json();
+          chatLoading.classList.remove("active");
+
+          if (response.ok && data.reply) {
+            appendMessage("bot", data.reply);
+          } else {
+            appendMessage("bot", data.error || "Sorry, I ran into an issue connecting to the AI brain. Please try again.");
+          }
+        } catch (err) {
+          chatLoading.classList.remove("active");
+          appendMessage("bot", "Network error: Unable to reach the assistant server. Please check your connection.");
+        } finally {
+          chatInput.disabled = false;
+          sendBtn.disabled = false;
+          chatInput.focus();
+        }
+      }
+
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleSendMessage(chatInput.value);
+      });
+
+      suggestionBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const query = btn.getAttribute("data-query");
+          if (query) {
+            handleSendMessage(query);
+          }
+        });
+      });
+    })();
+
+    // --- 5. Interactive Contact Form Submission ---
+    (function initContactForm() {
+      const form = document.getElementById("contactForm");
+      const statusDiv = document.getElementById("contactStatus");
+      const submitBtn = document.getElementById("contactSubmitBtn");
+
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim();
+        const subject = document.getElementById("contactSubject").value.trim();
+        const message = document.getElementById("contactMessage").value.trim();
+
+        if (!name || !email || !subject || !message) return;
+
+        submitBtn.disabled = true;
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.innerHTML = `<span>Sending...</span>`;
+        statusDiv.style.display = "none";
+
+        try {
+          const res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, subject, message })
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            statusDiv.style.display = "block";
+            statusDiv.style.color = "#10b981";
+            statusDiv.textContent = "✓ Message sent successfully! Avinash will get back to you shortly.";
+            form.reset();
+          } else {
+            statusDiv.style.display = "block";
+            statusDiv.style.color = "#ef4444";
+            statusDiv.textContent = "Error: " + (data.error || "Failed to send message.");
+          }
+        } catch (err) {
+          statusDiv.style.display = "block";
+          statusDiv.style.color = "#ef4444";
+          statusDiv.textContent = "Network error: Unable to reach server.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      });
+    })();
+
+    // --- 6. Feedback Modal & Interactive Submission ---
+    (function initFeedback() {
+      const openBtn = document.getElementById("openFeedbackModalBtn");
+      const modal = document.getElementById("feedbackModal");
+      const closeBtn = document.getElementById("feedbackModalClose");
+      const backdrop = document.getElementById("feedbackModalBackdrop");
+      const form = document.getElementById("feedbackForm");
+      const starRatingSelect = document.getElementById("starRatingSelect");
+      const ratingInput = document.getElementById("fbRating");
+      const statusDiv = document.getElementById("fbStatus");
+      const submitBtn = document.getElementById("fbSubmitBtn");
+      const feedbackGrid = document.getElementById("feedbackGrid");
+
+      if (!modal) return;
+
+      function openFbModal() {
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        if (statusDiv) statusDiv.style.display = "none";
+      }
+
+      function closeFbModal() {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      if (openBtn) openBtn.addEventListener("click", openFbModal);
+      if (closeBtn) closeBtn.addEventListener("click", closeFbModal);
+      if (backdrop) backdrop.addEventListener("click", closeFbModal);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("active")) {
+          closeFbModal();
+        }
+      });
+
+      // Interactive Star Rating Selector
+      if (starRatingSelect) {
+        const starBtns = starRatingSelect.querySelectorAll(".star-btn");
+        starBtns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = parseInt(btn.getAttribute("data-val") || "5", 10);
+            ratingInput.value = val;
+            starBtns.forEach(s => {
+              const sVal = parseInt(s.getAttribute("data-val") || "5", 10);
+              if (sVal <= val) {
+                s.textContent = "★";
+                s.classList.remove("inactive");
+              } else {
+                s.textContent = "☆";
+                s.classList.add("inactive");
+              }
+            });
+          });
+        });
+      }
+
+      // Submit Feedback via AJAX
+      if (form) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const author_name = document.getElementById("fbAuthorName").value.trim();
+          const author_role = document.getElementById("fbAuthorRole").value.trim();
+          const rating = parseInt(ratingInput.value || "5", 10);
+          const comment = document.getElementById("fbComment").value.trim();
+
+          if (!author_name || !comment) return;
+
+          submitBtn.disabled = true;
+          const origText = submitBtn.innerHTML;
+          submitBtn.innerHTML = "<span>Submitting...</span>";
+          statusDiv.style.display = "none";
+
+          try {
+            const res = await fetch("/api/feedback", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ author_name, author_role, rating, comment })
+            });
+            const data = await res.json();
+
+            if (res.ok && data.success) {
+              statusDiv.style.display = "block";
+              statusDiv.style.color = "#10b981";
+              statusDiv.textContent = "✓ Thank you! Endorsement published.";
+              form.reset();
+
+              // Dynamically insert new feedback card at top of grid
+              if (feedbackGrid && data.feedback) {
+                const fb = data.feedback;
+                const stars = "★".repeat(fb.rating) + "☆".repeat(5 - fb.rating);
+                const card = document.createElement("div");
+                card.className = "card feedback-card";
+                card.innerHTML = `
+                  <div>
+                    <div class="feedback-stars" title="${fb.rating} out of 5 stars">${stars}</div>
+                    <p class="feedback-comment">“${escapeHtml(fb.comment)}”</p>
+                  </div>
+                  <div class="feedback-footer">
+                    <div>
+                      <div class="feedback-author-name">${escapeHtml(fb.author_name)}</div>
+                      ${fb.author_role ? `<div class="feedback-author-role">${escapeHtml(fb.author_role)}</div>` : ''}
+                    </div>
+                    <div class="feedback-date">Just now</div>
+                  </div>
+                `;
+                // If there's an empty placeholder, remove it
+                const emptyNotice = feedbackGrid.querySelector("div[style*='grid-column']");
+                if (emptyNotice) emptyNotice.remove();
+                feedbackGrid.prepend(card);
+              }
+
+              setTimeout(() => {
+                closeFbModal();
+              }, 1200);
+            } else {
+              statusDiv.style.display = "block";
+              statusDiv.style.color = "#ef4444";
+              statusDiv.textContent = "Error: " + (data.error || "Failed to submit feedback.");
+            }
+          } catch (err) {
+            statusDiv.style.display = "block";
+            statusDiv.style.color = "#ef4444";
+            statusDiv.textContent = "Network error: Unable to submit review.";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origText;
+          }
+        });
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+    })();
+  </script>
+
+</body>
+
+</html>

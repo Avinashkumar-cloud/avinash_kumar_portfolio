@@ -1,44 +1,50 @@
-# Avinash Kumar — Cyber Security Analyst & Network Engineer Portfolio
+# Avinash Kumar — Dynamic Cybersecurity Portfolio & Gemini AI Assistant
 
 [![Status](https://img.shields.io/badge/Status-Active%20%26%20Defending-10b981?style=for-the-badge&logo=shield)](https://github.com/Avinashkumar-cloud)
-[![Role](https://img.shields.io/badge/Role-Cyber%20Security%20Analyst-3b82f6?style=for-the-badge&logo=cisco)](https://github.com/Avinashkumar-cloud)
-[![Tech](https://img.shields.io/badge/Built%20With-HTML5%20%7C%20CSS3%20%7C%20JS-22d3ee?style=for-the-badge&logo=javascript)](https://github.com/Avinashkumar-cloud)
+[![Backend](https://img.shields.io/badge/Backend-Python%20%7C%20Flask%20%7C%20SQLAlchemy-3b82f6?style=for-the-badge&logo=python)](https://github.com/Avinashkumar-cloud)
+[![AI](https://img.shields.io/badge/AI%20Assistant-Google%20Gemini%201.5%20Flash-22d3ee?style=for-the-badge&logo=google)](https://github.com/Avinashkumar-cloud)
+[![Deploy](https://img.shields.io/badge/Deployment-Render%20Free%20Tier-46e3b7?style=for-the-badge&logo=render)](https://render.com)
 [![License](https://img.shields.io/badge/License-MIT-gray?style=for-the-badge)](LICENSE)
 
-> A modern, responsive cybersecurity portfolio featuring a high-tech "Dark Cyber" aesthetic, an interactive network topology particle canvas, a terminal-inspired profile console, and direct QR access.
+> A modern, dynamic cybersecurity portfolio powered by **Python Flask**, **SQLite**, and **Google Gemini Free-Tier AI**. Features a dark cyber aesthetic, real-time particle constellation canvas, terminal profile HUD, expandable photo lightbox, an admin management console (`/admin`), and an intelligent interactive chatbot (`AVi`).
 
 ---
 
 ## 🛡️ Overview
 
-This repository hosts the official personal portfolio website of **Avinash Kumar**, an IT-trained Cybersecurity Analyst & Network Engineer specializing in:
-- **Threat Monitoring & SIEM Analysis**
+This repository hosts the dynamic personal portfolio and AI career assistant of **Avinash Kumar**, a Cybersecurity Analyst & Network Engineer specializing in:
 - **Vulnerability Assessment & Penetration Testing (VAPT)** (OWASP ZAP, Burp Suite, Kali Linux)
+- **Threat Monitoring & SIEM Analysis**
 - **Network Security & Topology Simulation** (Cisco Packet Tracer, Firewalls, ACLs)
-- **Cloud Infrastructure & IT Systems Administration** (AWS EC2, S3, RDS, Linux & Windows)
-- **AI/ML Security Automation** (Python, Streamlit, Gemini API)
+- **Cloud Infrastructure** (AWS EC2, S3, RDS, Linux & Windows Admin)
+- **AI/ML Security Automation** (Python, Gemini API, Streamlit, Flask)
 
 ---
 
 ## ✨ Key Features
 
+- **🤖 AVi — Embedded Gemini AI Security Assistant**:
+  - A responsive floating chat widget positioned at the bottom-right.
+  - Contextually trained on all database records (Experience, Skills, Projects, Certifications, Education).
+  - Handles queries like *"Tell me about Avinash's experience"*, *"What are his top skills?"*, *"Which projects relate to network defense?"*.
+  - Calls `POST /api/chat` using `google-generativeai` with automated zero-crash fallback logic.
+  - Zero client-side API key exposure for strict security.
+
+- **🎛️ Protected Admin Management Console (`/admin`)**:
+  - Password-protected management dashboard (`/admin/login`).
+  - View, add, update, and delete entries for Experience, Skills, Projects, Certifications, Education, Leadership, and Profile details.
+
 - **🌐 Interactive Cyber Network Particle Canvas**:
-  A lightweight HTML5 canvas running a real-time particle constellation simulating network defense nodes that drift and connect with luminous cyan/blue links, responding dynamically to mouse cursor proximity.
-  
-- **💻 Cyber HUD Profile & Terminal Console**:
-  A front-and-center hero profile card pairing a portrait headshot with an animated `$ whoami` terminal HUD displaying real-time system status and active cybersecurity tools.
+  - Real-time HTML5 canvas constellation simulating defensive network nodes with dynamic mouse proximity reactivity.
 
-- **🔍 Expandable High-Resolution Portrait**:
-  Clicking the hero photo opens an enlarged, high-resolution view within a cyber HUD modal lightbox featuring a dark blur backdrop.
+- **🔍 Expandable High-Resolution Portrait Lightbox**:
+  - Clickable hero photo with a cyber HUD lightbox modal and backdrop blur.
 
-- **📱 Quick Scan QR Code Access**:
-  High-tech HUD cards at the bottom of the portfolio featuring scannable QR codes and direct one-click links for **LinkedIn** and **GitHub**.
+- **📱 Scannable QR Codes**:
+  - HUD cards at the bottom linking directly to official **LinkedIn** and **GitHub** profiles.
 
-- **⚡ Zero Dependencies & Blazing Fast**:
-  Built with pure Semantic HTML5, Vanilla CSS3, and modern JavaScript. Requires no compilation, build tools, or heavy frameworks—loads instantly anywhere.
-
-- **📱 100% Responsive Design**:
-  Custom-tailored fluid typography, flexible CSS grids, and media queries that adapt to mobile phones, tablets, laptops, and ultra-wide displays.
+- **🚀 Free-Tier Deployment Ready**:
+  - Designed specifically for **Render Web Service** free tier with zero external database costs (file-based SQLite with automatic database initialization and seeding on first run).
 
 ---
 
@@ -46,69 +52,122 @@ This repository hosts the official personal portfolio website of **Avinash Kumar
 
 ```text
 portfolio/
-├── index.html          # Main single-page portfolio application
-├── profile.jpg         # High-resolution professional portrait headshot
-├── linkedin-qr.png     # QR code linking to LinkedIn profile
-├── github-qr.png       # QR code linking to GitHub profile
-├── .gitignore          # Git ignore rules for system & IDE files
-├── LICENSE             # MIT License
-└── README.md           # Repository documentation & overview
+├── app.py                  # Flask entrypoint, routes, admin auth, & /api/chat endpoint
+├── models.py               # SQLAlchemy models (About, Experience, Skill, Project, etc.)
+├── seed_data.py            # Automatic seed script with complete portfolio data
+├── requirements.txt        # Python dependencies (Flask, SQLAlchemy, Gemini, Gunicorn)
+├── Procfile                # Render process file (web: gunicorn app:app)
+├── .env.example            # Environment variable template
+├── .gitignore              # Git ignore rules for virtualenv, .env, and SQLite files
+├── LICENSE                 # MIT Open Source License
+├── README.md               # Documentation & deployment guide
+├── static/
+│   ├── css/
+│   │   ├── style.css       # Core "Dark Cyber" aesthetic & responsive styling
+│   │   └── chat.css        # AVi AI Assistant floating widget styling
+│   └── images/
+│       ├── profile.jpg     # Professional portrait photo
+│       ├── linkedin-qr.png # Scannable LinkedIn QR code
+│       └── github-qr.png   # Scannable GitHub QR code
+└── templates/
+    ├── index.html          # Dynamic portfolio page with Jinja2 loops & Chat Widget
+    ├── admin.html          # Admin CRUD management dashboard
+    └── login.html          # Admin authentication screen
 ```
 
 ---
 
-## 📑 Portfolio Sections
+## 💻 Local Quickstart
 
-1. **Hero**: Headline, system status badge, call-to-action buttons, and the Cyber HUD profile & terminal.
-2. **01 About**: Professional background, analytical mindset, and core focus areas.
-3. **02 Experience**: Career milestones at Sortiq Solutions Pvt. Ltd., TechCadd, and S.A.S.S.
-4. **03 Skills**: Categorized technical skills across Networking, VAPT, Programming, Cloud, and Systems Administration.
-5. **04 Projects**: Featured initiatives including the AVi AI Chatbot, Cisco Topology Simulations, and Vulnerability Assessment Lab.
-6. **05 Certifications**: Verified credentials from Cisco Networking Academy, OpenEDG, and TechCadd with verification IDs.
-7. **06 Education**: Diploma in Computer Science & Engineering (GPA 8.3) and academic background.
-8. **07 Extracurricular & Leadership**: Student governance, NSS social outreach, and athletic achievements.
-9. **Contact & QR Connect**: Direct channels (Email, Phone, Location) alongside interactive LinkedIn and GitHub QR code cards.
-
----
-
-## 🚀 Quick Start & Local Preview
-
-### Option 1: Direct File Opening
-Double-click [`index.html`](index.html) in your file explorer to open it in any web browser.
-
-### Option 2: Local Python Server
-Run the built-in Python HTTP server from the project directory:
-
+### 1. Clone & Navigate
 ```bash
-python -m http.server 3000
+git clone https://github.com/Avinashkumar-cloud/portfolio.git
+cd portfolio
 ```
-Then navigate to `http://localhost:3000` in your browser.
 
-### Option 3: VS Code Live Server
-If using VS Code, right-click [`index.html`](index.html) and select **"Open with Live Server"**.
+### 2. Install Dependencies
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+Copy `.env.example` to `.env`:
+```bash
+# Windows PowerShell:
+Copy-Item .env.example .env
+
+# macOS / Linux:
+cp .env.example .env
+```
+
+Configure the variables inside `.env`:
+```ini
+SECRET_KEY=your_random_secret_key
+ADMIN_USER=admin
+ADMIN_PASSWORD=admin123
+GEMINI_API_KEY=your_free_api_key_from_google_ai_studio
+PORT=5000
+```
+> *Tip: Obtain a free Gemini API key in 30 seconds from [Google AI Studio](https://aistudio.google.com/). If left blank, AVi will automatically use smart local database fallbacks.*
+
+### 4. Run Application
+```bash
+python app.py
+```
+Open [http://localhost:5000](http://localhost:5000) in your browser!
+- **Portfolio**: `http://localhost:5000/`
+- **Admin Panel**: `http://localhost:5000/admin` (Username: `admin`, Password: `admin123` or your `.env` value)
 
 ---
 
-## 🌐 Deployment to GitHub Pages
+## 🚀 Free Deployment Guide: Render Web Service
 
-To host this portfolio on GitHub Pages for free:
+Deploying this portfolio on [Render](https://render.com/) takes less than 3 minutes on their **Free Web Service** plan.
 
-1. Push this repository to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Avinash Kumar Portfolio"
-   git branch -M main
-   git remote add origin https://github.com/Avinashkumar-cloud/<your-repo-name>.git
-   git push -u origin main
-   ```
-2. In your GitHub repository, navigate to **Settings** → **Pages**.
-3. Under **Branch**, select `main` and root folder `/`, then click **Save**.
-4. Your site will be live at `https://avinashkumar-cloud.github.io/<your-repo-name>/`!
+### Step 1: Push Code to GitHub
+```bash
+git add .
+git commit -m "Convert portfolio to dynamic Flask app with Gemini AI chatbot"
+git branch -M main
+git remote add origin https://github.com/Avinashkumar-cloud/<your-repo-name>.git
+git push -u origin main
+```
+
+### Step 2: Create Web Service on Render
+1. Sign in to [Render](https://render.com/) (free).
+2. Click **New +** → **Web Service**.
+3. Connect your GitHub account and select your `portfolio` repository.
+4. Fill in the settings:
+   - **Name**: `avinash-kumar-portfolio` (or your choice)
+   - **Region**: Choose the closest region (e.g., Singapore or Frankfurt)
+   - **Branch**: `main`
+   - **Runtime**: `Python 3`
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `gunicorn app:app`
+   - **Instance Type**: `Free`
+
+### Step 3: Add Environment Variables in Render Dashboard
+Under **Environment Variables**, click **Add Environment Variable**:
+| Key | Value | Notes |
+|---|---|---|
+| `SECRET_KEY` | *(generate a random string)* | Required for session security |
+| `ADMIN_USER` | `admin` | Your desired admin username |
+| `ADMIN_PASSWORD` | *(your strong password)* | Your desired admin password |
+| `GEMINI_API_KEY` | *(your Google AI Studio key)* | Free from [Google AI Studio](https://aistudio.google.com/) |
+| `FLASK_ENV` | `production` | Production mode |
+
+### Step 4: Deploy & Verify
+Click **Create Web Service**.
+Render will:
+1. Clone your repo.
+2. Run `pip install -r requirements.txt`.
+3. Start `gunicorn app:app`.
+4. Automatically initialize the SQLite database and seed your full portfolio data.
+5. Provide you with a live URL (e.g. `https://avinash-kumar-portfolio.onrender.com`).
 
 ---
 
-## 📬 Connect with Avinash Kumar
+## 📬 Contact & Connect
 
 - **LinkedIn**: [linkedin.com/in/avinash-kumar-7a394b280](https://www.linkedin.com/in/avinash-kumar-7a394b280/)
 - **GitHub**: [github.com/Avinashkumar-cloud](https://github.com/Avinashkumar-cloud)

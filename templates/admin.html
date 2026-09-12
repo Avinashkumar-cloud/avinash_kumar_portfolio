@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console — Avinash Kumar Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .admin-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px 80px;
+    }
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+    .admin-brand {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-admin {
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+    }
+    .btn-view {
+      background: rgba(34, 211, 238, 0.15);
+      border: 1px solid var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+    .btn-view:hover {
+      background: var(--accent-secondary);
+      color: #0b0f19;
+    }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--accent-danger);
+      color: #f87171;
+    }
+    .btn-logout:hover {
+      background: var(--accent-danger);
+      color: #ffffff;
+    }
+    .btn-primary-admin {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+    .btn-primary-admin:hover {
+      background: var(--accent-secondary);
+      color: #0b0f19;
+    }
+    .btn-danger-admin {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      border: 1px solid #ef4444;
+    }
+    .btn-danger-admin:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    /* Tabs Navigation */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--accent-secondary);
+      color: var(--text-primary);
+    }
+
+    /* Tab Panes */
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .admin-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .admin-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(55, 65, 81, 0.6);
+    }
+    .admin-card-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+    .form-textarea {
+      min-height: 90px;
+      resize: vertical;
+      font-family: var(--font-main);
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.2);
+    }
+
+    /* Item Cards in List */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .item-card {
+      background: rgba(31, 41, 55, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .item-info {
+      flex: 1;
+    }
+    .item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .item-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-accent);
+      margin-bottom: 8px;
+    }
+    .item-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .item-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Modal for Add/Edit */
+    .admin-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .admin-modal.active {
+      display: flex;
+    }
+    .admin-modal-content {
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent-secondary);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(34, 211, 238, 0.2);
+    }
+    .admin-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+    .admin-modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .admin-modal-close:hover {
+      color: var(--accent-danger);
+    }
+    .flash-alert {
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+    .flash-success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--accent-success);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <div class="admin-wrapper">
+    <!-- Topbar -->
+    <div class="admin-topbar">
+      <div class="admin-brand">
+        <span class="dot" style="background:var(--accent-secondary); box-shadow:0 0 10px var(--accent-secondary);"></span>
+        <span>SECURITY ADMIN CONSOLE</span>
+      </div>
+      <div class="admin-actions">
+        <a href="{{ url_for('home') }}" class="btn-admin btn-view" target="_blank">View Live Site ↗</a>
+        <a href="{{ url_for('admin_logout') }}" class="btn-admin btn-logout">Logout ⏻</a>
+      </div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-alert flash-success">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Navigation Tabs -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-about')">About &amp; Hero</button>
+      <button class="tab-btn" onclick="switchTab('tab-contact')">Contact &amp; Links</button>
+      <button class="tab-btn" onclick="switchTab('tab-experience')">Experience ({{ experiences|length }})</button>
+      <button class="tab-btn" onclick="switchTab('tab-skills')">Skills ({{ skills|length }})</button>
+      <button class="tab-btn" onclick="switchTab('tab-projects')">Projects ({{ projects|length }})</button>
+      <button class="tab-btn" onclick="switchTab('tab-certifications')">Certifications ({{ certifications|length }})</button>
+      <button class="tab-btn" onclick="switchTab('tab-education')">Education ({{ educations|length }})</button>
+      <button class="tab-btn" onclick="switchTab('tab-leadership')">Leadership ({{ leadership_activities|length }})</button>
+      <button class="tab-btn" onclick="switchTab('tab-feedbacks')">Feedbacks ({{ feedbacks|length }})</button>
+      <button class="tab-btn" onclick="switchTab('tab-messages')">Messages ({{ contact_messages|length }})</button>
+    </div>
+
+    <!-- TAB 1: About & Hero -->
+    <div id="tab-about" class="tab-pane active">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Hero &amp; Profile Details</h3>
+        </div>
+        <form method="POST" action="{{ url_for('admin_update_about') }}">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">FULL NAME</label>
+              <input type="text" name="name" class="form-input" value="{{ about.name }}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">HERO KICKER / BADGE</label>
+              <input type="text" name="kicker" class="form-input" value="{{ about.kicker }}">
+            </div>
+            <div class="form-group">
+              <label class="form-label">TAGLINE MAIN</label>
+              <input type="text" name="tagline_main" class="form-input" value="{{ about.tagline_main }}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">TAGLINE ACCENT WORD</label>
+              <input type="text" name="tagline_accent" class="form-input" value="{{ about.tagline_accent }}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ROLE TITLE</label>
+              <input type="text" name="role_title" class="form-input" value="{{ about.role_title }}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">LOCATION</label>
+              <input type="text" name="location" class="form-input" value="{{ about.location }}">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">HERO INTRO DESCRIPTION</label>
+              <textarea name="hero_desc" class="form-textarea">{{ about.hero_desc }}</textarea>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">ABOUT BIO PARAGRAPH 1</label>
+              <textarea name="bio_paragraph_1" class="form-textarea">{{ about.bio_paragraph_1 }}</textarea>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">ABOUT BIO PARAGRAPH 2</label>
+              <textarea name="bio_paragraph_2" class="form-textarea">{{ about.bio_paragraph_2 }}</textarea>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">ABOUT BIO PARAGRAPH 3</label>
+              <textarea name="bio_paragraph_3" class="form-textarea">{{ about.bio_paragraph_3 }}</textarea>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">FOCUS AREAS (One per line)</label>
+              <textarea name="focus_areas" class="form-textarea" placeholder="Threat Monitoring&#10;Network Security&#10;Vulnerability Assessment">{{ about.focus_areas }}</textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">TERMINAL: WHOAMI OUTPUT</label>
+              <input type="text" name="terminal_whoami" class="form-input" value="{{ about.terminal_whoami }}">
+            </div>
+            <div class="form-group">
+              <label class="form-label">TERMINAL: CURRENT ROLE OUTPUT</label>
+              <input type="text" name="terminal_role" class="form-input" value="{{ about.terminal_role }}">
+            </div>
+            <div class="form-group">
+              <label class="form-label">TERMINAL: ACTIVE TOOLS OUTPUT</label>
+              <input type="text" name="terminal_tools" class="form-input" value="{{ about.terminal_tools }}">
+            </div>
+            <div class="form-group">
+              <label class="form-label">TERMINAL: STATUS OUTPUT</label>
+              <input type="text" name="terminal_status" class="form-input" value="{{ about.terminal_status }}">
+            </div>
+          </div>
+          <button type="submit" class="btn-admin btn-primary-admin" style="margin-top: 10px;">SAVE ABOUT CHANGES 💾</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 2: Contact & Links -->
+    <div id="tab-contact" class="tab-pane">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Contact &amp; External Profile URLs</h3>
+        </div>
+        <form method="POST" action="{{ url_for('admin_update_contact') }}">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">EMAIL ADDRESS</label>
+              <input type="email" name="email" class="form-input" value="{{ contact.email }}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">PHONE NUMBER</label>
+              <input type="text" name="phone" class="form-input" value="{{ contact.phone }}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">LOCATION DISPLAY</label>
+              <input type="text" name="location" class="form-input" value="{{ contact.location }}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">LINKEDIN PROFILE URL</label>
+              <input type="url" name="linkedin_url" class="form-input" value="{{ contact.linkedin_url }}" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">GITHUB PROFILE URL</label>
+              <input type="url" name="github_url" class="form-input" value="{{ contact.github_url }}" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-admin btn-primary-admin" style="margin-top: 10px;">SAVE CONTACT INFO 💾</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 3: Experience -->
+    <div id="tab-experience" class="tab-pane">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Work Experience</h3>
+          <button class="btn-admin btn-primary-admin" onclick="openModal('modalAddExperience')">+ Add Experience</button>
+        </div>
+        <div class="item-list">
+          {% for exp in experiences %}
+          <div class="item-card">
+            <div class="item-info">
+              <div class="item-title">{{ exp.role }} · <span style="color:var(--accent-secondary)">{{ exp.company }}</span></div>
+              <div class="item-meta">{{ exp.start_date }} — {{ exp.end_date }} · {{ exp.location }} {% if exp.current %}(CURRENT){% endif %}</div>
+              <div class="item-desc">
+                <ul style="margin-left: 18px; margin-top: 6px;">
+                  {% for b in exp.bullets %}
+                  <li>{{ b }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+            <div class="item-actions">
+              <form method="POST" action="{{ url_for('admin_delete_item', section='experience', item_id=exp.id) }}" onsubmit="return confirm('Delete this experience entry?');">
+                <button type="submit" class="btn-admin btn-danger-admin">Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Skills -->
+    <div id="tab-skills" class="tab-pane">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Technical Skills</h3>
+          <button class="btn-admin btn-primary-admin" onclick="openModal('modalAddSkill')">+ Add Skill</button>
+        </div>
+        <div class="item-list">
+          {% for skill in skills %}
+          <div class="item-card">
+            <div class="item-info">
+              <div class="item-title">{{ skill.name }} {% if skill.highlight_flag %}<span class="skill-tag highlight" style="font-size:0.7rem; margin-left:8px;">HIGHLIGHT</span>{% endif %}</div>
+              <div class="item-meta">{{ skill.category }}</div>
+            </div>
+            <div class="item-actions">
+              <form method="POST" action="{{ url_for('admin_delete_item', section='skill', item_id=skill.id) }}" onsubmit="return confirm('Delete this skill?');">
+                <button type="submit" class="btn-admin btn-danger-admin">Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: Projects -->
+    <div id="tab-projects" class="tab-pane">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Featured Projects</h3>
+          <button class="btn-admin btn-primary-admin" onclick="openModal('modalAddProject')">+ Add Project</button>
+        </div>
+        <div class="item-list">
+          {% for proj in projects %}
+          <div class="item-card">
+            <div class="item-info">
+              <div class="item-title">{{ proj.title }}</div>
+              <div class="item-meta">Tools: {{ proj.tools }} | Metric: {{ proj.metric }}</div>
+              <div class="item-desc">{{ proj.description }}</div>
+            </div>
+            <div class="item-actions">
+              <form method="POST" action="{{ url_for('admin_delete_item', section='project', item_id=proj.id) }}" onsubmit="return confirm('Delete this project?');">
+                <button type="submit" class="btn-admin btn-danger-admin">Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: Certifications -->
+    <div id="tab-certifications" class="tab-pane">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Certifications &amp; Credentials</h3>
+          <button class="btn-admin btn-primary-admin" onclick="openModal('modalAddCertification')">+ Add Certification</button>
+        </div>
+        <div class="item-list">
+          {% for cert in certifications %}
+          <div class="item-card">
+            <div class="item-info">
+              <div class="item-title">{{ cert.title }} [{{ cert.badge_code }}] · <span style="color:var(--accent-secondary)">{{ cert.issuer }}</span></div>
+              <div class="item-meta">{{ cert.date_string }} · ID: {{ cert.cert_id }}</div>
+            </div>
+            <div class="item-actions">
+              <form method="POST" action="{{ url_for('admin_delete_item', section='certification', item_id=cert.id) }}" onsubmit="return confirm('Delete this certification?');">
+                <button type="submit" class="btn-admin btn-danger-admin">Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: Education -->
+    <div id="tab-education" class="tab-pane">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Education &amp; Academic Qualifications</h3>
+          <button class="btn-admin btn-primary-admin" onclick="openModal('modalAddEducation')">+ Add Education</button>
+        </div>
+        <div class="item-list">
+          {% for edu in educations %}
+          <div class="item-card">
+            <div class="item-info">
+              <div class="item-title">{{ edu.name }} · <span style="color:var(--accent-secondary)">{{ edu.org }}</span></div>
+              <div class="item-meta">{{ edu.start_date }} — {{ edu.end_date }} · {{ edu.gpa }} {{ edu.grade }}</div>
+              {% if edu.courses %}<div class="item-desc">{{ edu.courses }}</div>{% endif %}
+            </div>
+            <div class="item-actions">
+              <form method="POST" action="{{ url_for('admin_delete_item', section='education', item_id=edu.id) }}" onsubmit="return confirm('Delete this education entry?');">
+                <button type="submit" class="btn-admin btn-danger-admin">Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 8: Leadership -->
+    <div id="tab-leadership" class="tab-pane">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Leadership &amp; Extracurricular Activities</h3>
+          <button class="btn-admin btn-primary-admin" onclick="openModal('modalAddLeadership')">+ Add Activity</button>
+        </div>
+        <div class="item-list">
+          {% for act in leadership_activities %}
+          <div class="item-card">
+            <div class="item-info">
+              <div class="item-title">{{ act.title }} [{{ act.badge_code }}] · <span style="color:var(--accent-secondary)">{{ act.org }}</span></div>
+              <div class="item-desc">{{ act.description }}</div>
+              <div class="item-meta" style="margin-top:6px;">Tags: {{ act.tags }}</div>
+            </div>
+            <div class="item-actions">
+              <form method="POST" action="{{ url_for('admin_delete_item', section='leadership', item_id=act.id) }}" onsubmit="return confirm('Delete this activity?');">
+                <button type="submit" class="btn-admin btn-danger-admin">Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 9: Feedback & Endorsements -->
+    <div id="tab-feedbacks" class="tab-pane">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>User Feedback &amp; Endorsements ({{ feedbacks|length }})</h3>
+        </div>
+        <div class="item-list">
+          {% if feedbacks %}
+            {% for fb in feedbacks %}
+            <div class="item-card">
+              <div class="item-info">
+                <div class="item-title">
+                  {{ fb.author_name }} 
+                  {% if fb.author_role %}<span style="color:var(--accent-secondary)">· {{ fb.author_role }}</span>{% endif %}
+                  <span style="color: #f59e0b; margin-left: 10px;">{{ "★" * fb.rating }}{{ "☆" * (5 - fb.rating) }} ({{ fb.rating }}/5)</span>
+                </div>
+                <div class="item-desc" style="font-style: italic; margin-top: 6px;">“{{ fb.comment }}”</div>
+                <div class="item-meta" style="margin-top:6px;">Submitted: {{ fb.created_at.strftime('%Y-%m-%d %H:%M') if fb.created_at.strftime is defined else (fb.created_at if fb.created_at else 'N/A') }}</div>
+              </div>
+              <div class="item-actions">
+                <form method="POST" action="{{ url_for('admin_delete_feedback', item_id=fb.id) }}" onsubmit="return confirm('Delete this endorsement?');">
+                  <button type="submit" class="btn-admin btn-danger-admin">Delete</button>
+                </form>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <p style="color:var(--text-secondary); text-align:center; padding:20px;">No feedback entries yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 10: Contact Messages -->
+    <div id="tab-messages" class="tab-pane">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Received Inquiries &amp; Messages ({{ contact_messages|length }})</h3>
+        </div>
+        <div class="item-list">
+          {% if contact_messages %}
+            {% for msg in contact_messages %}
+            <div class="item-card">
+              <div class="item-info">
+                <div class="item-title">
+                  {{ msg.name }} · <a href="mailto:{{ msg.email }}" style="color:var(--accent-secondary)">{{ msg.email }}</a>
+                </div>
+                <div style="font-weight: 600; color: var(--text-primary); margin-top: 4px;">Subject: {{ msg.subject }}</div>
+                <div class="item-desc" style="white-space: pre-line; margin-top: 6px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 6px;">{{ msg.message }}</div>
+                <div class="item-meta" style="margin-top:6px;">Received: {{ msg.created_at.strftime('%Y-%m-%d %H:%M') if msg.created_at.strftime is defined else (msg.created_at if msg.created_at else 'N/A') }}</div>
+              </div>
+              <div class="item-actions">
+                <form method="POST" action="{{ url_for('admin_delete_message', item_id=msg.id) }}" onsubmit="return confirm('Delete this message?');">
+                  <button type="submit" class="btn-admin btn-danger-admin">Delete</button>
+                </form>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <p style="color:var(--text-secondary); text-align:center; padding:20px;">No contact inquiries received yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= MODALS FOR ADDING ITEMS ================= -->
+
+  <!-- Add Experience Modal -->
+  <div class="admin-modal" id="modalAddExperience">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3>Add Work Experience</h3>
+        <button class="admin-modal-close" onclick="closeModal('modalAddExperience')">&times;</button>
+      </div>
+      <form method="POST" action="{{ url_for('admin_add_item', section='experience') }}">
+        <div class="form-group">
+          <label class="form-label">ROLE TITLE</label>
+          <input type="text" name="role" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">COMPANY NAME</label>
+          <input type="text" name="company" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">COMPANY URL</label>
+          <input type="url" name="company_url" class="form-input" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">LOCATION &amp; WORK TYPE</label>
+          <input type="text" name="location" class="form-input" placeholder="Mohali, India · Hybrid">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">START DATE</label>
+            <input type="text" name="start_date" class="form-input" placeholder="May 2026" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">END DATE</label>
+            <input type="text" name="end_date" class="form-input" placeholder="Present" value="Present">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">IS CURRENT ROLE?</label>
+          <select name="current" class="form-select">
+            <option value="true">Yes</option>
+            <option value="false" selected>No</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">RESPONSIBILITY BULLETS (One bullet per line)</label>
+          <textarea name="description" class="form-textarea" placeholder="Perform VAPT...&#10;Deliver student training..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">SKILL TAGS (Comma-separated, prepend * to highlight)</label>
+          <input type="text" name="skills" class="form-input" placeholder="*VAPT, *OWASP ZAP, Threat Monitoring">
+        </div>
+        <button type="submit" class="btn-admin btn-primary-admin">ADD EXPERIENCE ENTRY</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Skill Modal -->
+  <div class="admin-modal" id="modalAddSkill">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3>Add Technical Skill</h3>
+        <button class="admin-modal-close" onclick="closeModal('modalAddSkill')">&times;</button>
+      </div>
+      <form method="POST" action="{{ url_for('admin_add_item', section='skill') }}">
+        <div class="form-group">
+          <label class="form-label">SKILL NAME</label>
+          <input type="text" name="name" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">CATEGORY</label>
+          <select name="category" class="form-select" required>
+            <option value="NETWORKING &amp; SECURITY">NETWORKING &amp; SECURITY</option>
+            <option value="PROGRAMMING &amp; DATA SCIENCE">PROGRAMMING &amp; DATA SCIENCE</option>
+            <option value="CLOUD &amp; SYSTEMS ADMIN">CLOUD &amp; SYSTEMS ADMIN</option>
+            <option value="CORE COMPETENCIES">CORE COMPETENCIES</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">HIGHLIGHT BADGE?</label>
+          <select name="highlight_flag" class="form-select">
+            <option value="false" selected>Normal Skill</option>
+            <option value="true">Highlighted Pill</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-admin btn-primary-admin">ADD SKILL</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Project Modal -->
+  <div class="admin-modal" id="modalAddProject">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3>Add Project</h3>
+        <button class="admin-modal-close" onclick="closeModal('modalAddProject')">&times;</button>
+      </div>
+      <form method="POST" action="{{ url_for('admin_add_item', section='project') }}">
+        <div class="form-group">
+          <label class="form-label">PROJECT TITLE</label>
+          <input type="text" name="title" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">PROJECT DESCRIPTION</label>
+          <textarea name="description" class="form-textarea" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">TECHNOLOGIES &amp; TOOLS (Comma-separated)</label>
+          <input type="text" name="tools" class="form-input" placeholder="Python, Streamlit, Gemini API">
+        </div>
+        <div class="form-group">
+          <label class="form-label">KEY METRIC / RESULT</label>
+          <input type="text" name="metric" class="form-input" placeholder="↓ 70% manual config time">
+        </div>
+        <button type="submit" class="btn-admin btn-primary-admin">ADD PROJECT</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Certification Modal -->
+  <div class="admin-modal" id="modalAddCertification">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3>Add Certification</h3>
+        <button class="admin-modal-close" onclick="closeModal('modalAddCertification')">&times;</button>
+      </div>
+      <form method="POST" action="{{ url_for('admin_add_item', section='certification') }}">
+        <div class="form-group">
+          <label class="form-label">CREDENTIAL TITLE</label>
+          <input type="text" name="title" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ISSUING ORGANIZATION</label>
+          <input type="text" name="issuer" class="form-input" required>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">BADGE CODE (2-4 letters)</label>
+            <input type="text" name="badge_code" class="form-input" placeholder="EH" value="CERT">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ISSUE DATE</label>
+            <input type="text" name="issue_date" class="form-input" placeholder="Aug 2026" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">EXPIRY DATE (Optional)</label>
+          <input type="text" name="expiry_date" class="form-input" placeholder="Mar 2036">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CREDENTIAL ID</label>
+          <input type="text" name="cert_id" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">VERIFY URL</label>
+          <input type="url" name="verify_url" class="form-input" placeholder="https://...">
+        </div>
+        <button type="submit" class="btn-admin btn-primary-admin">ADD CERTIFICATION</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Education Modal -->
+  <div class="admin-modal" id="modalAddEducation">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3>Add Education Qualification</h3>
+        <button class="admin-modal-close" onclick="closeModal('modalAddEducation')">&times;</button>
+      </div>
+      <form method="POST" action="{{ url_for('admin_add_item', section='education') }}">
+        <div class="form-group">
+          <label class="form-label">DEGREE / CERTIFICATE NAME</label>
+          <input type="text" name="name" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">INSTITUTION NAME</label>
+          <input type="text" name="org" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">INSTITUTION URL</label>
+          <input type="url" name="org_url" class="form-input">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">START DATE</label>
+            <input type="text" name="start_date" class="form-input" placeholder="Jul 2024" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">END DATE</label>
+            <input type="text" name="end_date" class="form-input" placeholder="Jun 2026" required>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">GPA (e.g. GPA 8.3)</label>
+            <input type="text" name="gpa" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">GRADE / LEVEL (e.g. EQF Level 5)</label>
+            <input type="text" name="grade" class="form-input">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">RELEVANT COURSES</label>
+          <textarea name="courses" class="form-textarea" placeholder="Data Structures, Network Security..."></textarea>
+        </div>
+        <button type="submit" class="btn-admin btn-primary-admin">ADD EDUCATION</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Leadership Modal -->
+  <div class="admin-modal" id="modalAddLeadership">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3>Add Leadership Activity</h3>
+        <button class="admin-modal-close" onclick="closeModal('modalAddLeadership')">&times;</button>
+      </div>
+      <form method="POST" action="{{ url_for('admin_add_item', section='leadership') }}">
+        <div class="form-group">
+          <label class="form-label">TITLE / ROLE</label>
+          <input type="text" name="title" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ORGANIZATION</label>
+          <input type="text" name="org" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">BADGE CODE (2-4 letters)</label>
+          <input type="text" name="badge_code" class="form-input" placeholder="JS" value="ACT">
+        </div>
+        <div class="form-group">
+          <label class="form-label">DESCRIPTION</label>
+          <textarea name="description" class="form-textarea" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">TAGS (Comma-separated, prepend * to highlight)</label>
+          <input type="text" name="tags" class="form-input" placeholder="*Leadership, Student Council">
+        </div>
+        <button type="submit" class="btn-admin btn-primary-admin">ADD ACTIVITY</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    window.onclick = function(event) {
+      if (event.target.classList.contains('admin-modal')) {
+        event.target.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>

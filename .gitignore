@@ -1,3 +1,21 @@
+# Environment & Secrets
+.env
+.env.local
+
+# Database
+*.sqlite
+*.db
+instance/
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+ENV/
+
 # Operating System Files
 .DS_Store
 Thumbs.db
@@ -13,7 +31,6 @@ desktop.ini
 node_modules/
 dist/
 build/
-.npm/
 
 # Logs
 *.log
