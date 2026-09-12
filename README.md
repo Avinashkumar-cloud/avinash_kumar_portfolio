@@ -51,12 +51,13 @@ This repository hosts the dynamic personal portfolio and AI career assistant of 
 ## 📂 Project Structure
 
 ```text
-portfolio/
+avinash_kumar/
 ├── app.py                  # Flask entrypoint, routes, admin auth, & /api/chat endpoint
 ├── models.py               # SQLAlchemy models (About, Experience, Skill, Project, etc.)
 ├── seed_data.py            # Automatic seed script with complete portfolio data
 ├── requirements.txt        # Python dependencies (Flask, SQLAlchemy, Gemini, Gunicorn)
 ├── Procfile                # Render process file (web: gunicorn app:app)
+├── render.yaml             # Render Blueprint deployment configuration
 ├── .env.example            # Environment variable template
 ├── .gitignore              # Git ignore rules for virtualenv, .env, and SQLite files
 ├── LICENSE                 # MIT Open Source License
@@ -81,8 +82,8 @@ portfolio/
 
 ### 1. Clone & Navigate
 ```bash
-git clone https://github.com/Avinashkumar-cloud/portfolio.git
-cd portfolio
+git clone https://github.com/Avinashkumar-cloud/portfolio.git avinash_kumar
+cd avinash_kumar
 ```
 
 ### 2. Install Dependencies
