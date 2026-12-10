@@ -24,16 +24,19 @@
   --border-light: rgba(18, 19, 22, 0.11);
   --border-dark: rgba(245, 244, 240, 0.12);
 
-  --font-display: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif-italic: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-heading);
+  --font-serif-italic: var(--font-serif);
+  --font-sans: var(--font-body);
 
   /* Fluid Typographic Scale */
   --type-hero: clamp(2.75rem, 6.4vw, 5.75rem);
   --type-h2: clamp(2.2rem, 4.8vw, 4.25rem);
   --type-h3: clamp(1.35rem, 2.2vw, 1.95rem);
-  --type-lead: clamp(1.02rem, 1.3vw, 1.22rem);
+  --type-lead: clamp(0.95rem, 1.15vw, 1.05rem);
   --type-body: 1rem;
   --type-mono-xs: 0.72rem;
 
@@ -57,20 +60,21 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: var(--type-body);
+  font-weight: 400;
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   background: var(--bg-paper);
   color: var(--ink-dark);
-  line-height: 1.7;
+  line-height: 1.6;
   overflow-x: clip;
 }
 
 .type-editorial-italic {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.01em;
   padding-right: 0.04em;
 }
@@ -410,7 +414,8 @@ button {
 .nav-menu a {
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.72;
   transition: opacity 0.2s ease;
@@ -445,7 +450,8 @@ button {
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 9px 16px;
   border-radius: 999px;
@@ -580,7 +586,8 @@ button {
   gap: 10px;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  letter-spacing: 0.10em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-light-muted);
   border: 1px solid var(--border-dark);
@@ -600,32 +607,35 @@ button {
 
 .hero-eyebrow {
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-light-muted);
   margin-bottom: 16px;
 }
 
 .hero-headline {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: var(--type-hero);
-  font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: -0.038em;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   margin-bottom: 26px;
 }
 
 .hero-headline .line-muted {
-  color: rgba(245, 244, 240, 0.56);
-  font-weight: 500;
+  color: rgba(245, 244, 240, 0.68);
+  font-weight: 400;
 }
 
 .hero-lead {
-  font-size: var(--type-lead);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--ink-light-muted);
   max-width: 58ch;
-  line-height: 1.68;
+  line-height: 1.6;
   margin-bottom: 36px;
 }
 
@@ -641,9 +651,9 @@ button {
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 15px 26px;
   border-radius: 999px;
@@ -744,8 +754,9 @@ button {
 
 .hero-meta-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-light-muted);
 }
@@ -780,7 +791,8 @@ button {
   gap: 12px;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-dark-muted);
   margin-bottom: 18px;
@@ -798,19 +810,21 @@ button {
 }
 
 .section-heading-lg {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: var(--type-h2);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.12;
   letter-spacing: -0.03em;
   max-width: 19ch;
 }
 
 .section-sublead {
-  font-size: var(--type-lead);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--ink-dark-muted);
   max-width: 54ch;
-  line-height: 1.65;
+  line-height: 1.6;
   margin-top: 16px;
 }
 
@@ -852,9 +866,10 @@ button {
   background: transparent;
   border: 1px solid var(--border-light);
   color: var(--ink-dark-muted);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
   padding: 9px 16px;
   border-radius: 999px;
   transition: all 0.25s var(--ease-out-expo);
@@ -983,10 +998,10 @@ button {
 }
 
 .work-title {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: clamp(1.35rem, 2.2vw, 1.95rem);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--ink-dark);
 }
@@ -996,8 +1011,10 @@ button {
 }
 
 .work-desc {
+  font-family: var(--font-body);
   color: var(--ink-dark-muted);
   font-size: 0.96rem;
+  font-weight: 400;
   line-height: 1.6;
 }
 
@@ -1009,7 +1026,8 @@ button {
 
 .stack-chip {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
+  font-weight: 400;
   padding: 4px 10px;
   border-radius: 6px;
   background: var(--bg-paper-elevated);
@@ -1031,9 +1049,9 @@ button {
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   padding: 9px 16px;
   border-radius: 999px;
   background: var(--ink-dark);
@@ -1052,6 +1070,8 @@ button {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--ink-dark);
   padding: 8px 13px;
   border-radius: 999px;
@@ -1085,21 +1105,23 @@ button {
 }
 
 .about-pullquote {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: clamp(1.5rem, 2.7vw, 2.35rem);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   margin-bottom: 28px;
 }
 
 .about-prose {
+  font-family: var(--font-body);
   display: flex;
   flex-direction: column;
   gap: 16px;
   color: var(--ink-dark-muted);
-  font-size: 1.02rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .about-ledger {
@@ -1124,8 +1146,9 @@ button {
 
 .ledger-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-dark-muted);
   margin-bottom: 6px;
@@ -1186,10 +1209,11 @@ button {
 }
 
 .timeline-role {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   margin-bottom: 4px;
 }
 
@@ -1276,10 +1300,11 @@ button {
 }
 
 .cap-title {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .cap-index {
