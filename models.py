@@ -108,10 +108,14 @@ class Skill(db.Model):
 class Project(db.Model):
     __tablename__ = 'project'
     id = db.Column(db.Integer, primary_key=True)
+    slug = db.Column(db.String(120), default="")
     title = db.Column(db.String(150), nullable=False)
     description = db.Column(db.Text, nullable=False)
     tools = db.Column(db.String(255), default="")  # comma-separated
     metric = db.Column(db.String(200), default="")
+    category = db.Column(db.String(120), default="Cybersecurity")
+    year = db.Column(db.String(20), default="2026")
+    project_type = db.Column(db.String(80), default="Personal Project")
     github_url = db.Column(db.String(255), default="")
     live_url = db.Column(db.String(255), default="")
     order = db.Column(db.Integer, default=0)
@@ -122,12 +126,24 @@ class Project(db.Model):
             return []
         return [t.strip() for t in self.tools.split(",") if t.strip()]
 
+    @property
+    def categories_list(self):
+        if not self.category:
+            return []
+        return [c.strip() for c in self.category.split(",") if c.strip()]
+
     def to_dict(self):
         return {
+            "id": self.id,
+            "slug": self.slug,
             "title": self.title,
             "description": self.description,
             "tools": self.tools_list,
             "metric": self.metric,
+            "category": self.category,
+            "categories": self.categories_list,
+            "year": self.year,
+            "project_type": self.project_type,
             "github_url": self.github_url,
             "live_url": self.live_url
         }

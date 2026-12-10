@@ -13,6 +13,7 @@ from models import (
     Education, LeadershipActivity, ContactInfo, Feedback, ContactMessage
 )
 from seed_data import seed_portfolio_data
+from case_studies import get_case_study
 
 # Initialize Flask App
 app = Flask(__name__)
@@ -35,10 +36,16 @@ with app.app_context():
     inspector = inspect(db.engine)
     if 'project' in inspector.get_table_names():
         existing_cols = {col['name'] for col in inspector.get_columns('project')}
-        if 'github_url' not in existing_cols:
-            db.session.execute(text("ALTER TABLE project ADD COLUMN github_url VARCHAR(255) DEFAULT ''"))
-        if 'live_url' not in existing_cols:
-            db.session.execute(text("ALTER TABLE project ADD COLUMN live_url VARCHAR(255) DEFAULT ''"))
+        for col_name, col_def in [
+            ('slug', "VARCHAR(120) DEFAULT ''"),
+            ('category', "VARCHAR(120) DEFAULT 'Cybersecurity'"),
+            ('year', "VARCHAR(20) DEFAULT '2026'"),
+            ('project_type', "VARCHAR(80) DEFAULT 'Personal Project'"),
+            ('github_url', "VARCHAR(255) DEFAULT ''"),
+            ('live_url', "VARCHAR(255) DEFAULT ''"),
+        ]:
+            if col_name not in existing_cols:
+                db.session.execute(text(f"ALTER TABLE project ADD COLUMN {col_name} {col_def}"))
         db.session.commit()
     seed_portfolio_data()
 
@@ -97,6 +104,50 @@ def home():
         educations=educations,
         leadership_activities=leadership_activities,
         feedbacks=feedbacks
+    )
+
+
+# ==========================================
+# PROJECT CASE STUDY DETAIL ROUTE
+# ==========================================
+@app.route('/project/<slug>')
+def project_detail(slug):
+    about = About.query.first()
+    projects = Project.query.order_by(Project.order.asc(), Project.id.asc()).all()
+    project = next((p for p in projects if p.slug == slug), None)
+    if not project:
+        flash("Project case study not found.", "error")
+        return redirect(url_for('home') + '#work')
+
+    case_study = get_case_study(slug) or {
+        "slug": slug,
+        "classification": project.project_type or "Personal Project",
+        "role": "Developer & Engineer",
+        "timeline": project.year or "2026",
+        "tagline": project.description,
+        "intro": project.description,
+        "problem": "Designed to address practical engineering and security workflow challenges.",
+        "objectives": [f"Built using {project.tools}."],
+        "architecture_steps": [
+            {"step": "01", "title": "Implementation", "detail": project.description}
+        ],
+        "implementation": f"Implemented with {project.tools}.",
+        "challenges_solutions": [
+            {"challenge": "Delivering reliable execution and clear UX.", "solution": "Modular architecture and iterative testing."}
+        ],
+        "outcomes": [project.metric or "Published and documented on GitHub."],
+        "asset_note": "Project details synchronized from portfolio database."
+    }
+
+    idx = projects.index(project)
+    next_project = projects[(idx + 1) % len(projects)] if projects else project
+
+    return render_template(
+        'project_detail.html',
+        about=about,
+        project=project,
+        case_study=case_study,
+        next_project=next_project
     )
 
 
@@ -244,11 +295,17 @@ def admin_add_item(section):
             highlight_flag=hl
         )
     elif section == 'project':
+        title_val = (form.get('title') or '').strip()
+        slug_val = re.sub(r'[^a-z0-9]+', '-', title_val.lower()).strip('-')
         item = Project(
-            title=form.get('title'),
+            slug=slug_val,
+            title=title_val,
             description=form.get('description'),
             tools=form.get('tools', ''),
             metric=form.get('metric', ''),
+            category=form.get('category', 'Cybersecurity'),
+            year=form.get('year', '2026'),
+            project_type=form.get('project_type', 'Personal Project'),
             github_url=form.get('github_url', '').strip(),
             live_url=form.get('live_url', '').strip()
         )

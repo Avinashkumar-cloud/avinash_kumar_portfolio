@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ project.title }} — Case Study | {{ about.name }}</title>
+  <meta name="description" content="{{ project.description }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editorial.css') }}">
+  <style>
+    .cs-hero {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding: clamp(110px, 14vh, 150px) 0 72px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .cs-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-light-muted);
+      margin-bottom: 28px;
+    }
+    .cs-back:hover { color: var(--ink-light); }
+    .cs-meta-grid {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .cs-body {
+      padding: clamp(64px, 8vw, 112px) 0;
+      background: var(--bg-paper);
+      color: var(--ink-dark);
+    }
+    .cs-section {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px 56px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .cs-section-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dark-muted);
+    }
+    .cs-prose {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--ink-dark);
+    }
+    .cs-list {
+      margin-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 1.02rem;
+      line-height: 1.65;
+    }
+    .cs-arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .cs-arch-card {
+      background: var(--bg-paper-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .cs-arch-step {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-cobalt);
+      margin-bottom: 8px;
+    }
+    .cs-asset-box {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cs-next-bar {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding: 56px 0;
+      border-top: 1px solid var(--border-dark);
+    }
+    @media (max-width: 900px) {
+      .cs-section, .cs-arch-grid, .cs-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header is-scrolled">
+    <div class="container">
+      <nav class="nav-bar">
+        <a href="{{ url_for('home') }}" class="nav-brand">
+          <span class="nav-brand-dot"></span>
+          <span>{{ about.name|upper }}</span>
+        </a>
+        <div class="nav-actions">
+          <a href="{{ url_for('home') }}#work" class="nav-resume-btn">All Projects ↗</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cs-hero has-bg-art">
+    {% set cover_map = {
+      'certiva-visual-labs': 'images/projects/certiva-labs-art.jpg',
+      'secura-os': 'images/projects/secura-os.jpg',
+      'healthlake-payer-etl': 'images/projects/healthlake-art.jpg',
+      'datamind-ai': 'images/projects/ai-prism-art.jpg',
+      'network-topology-simulation': 'images/projects/network-topology-art.jpg'
+    } %}
+    <div class="bg-art-layer" aria-hidden="true">
+      {% if cover_map.get(project.slug) %}
+      <img src="{{ url_for('static', filename=cover_map.get(project.slug)) }}" alt="" class="bg-art-img" loading="eager" width="1600" height="900">
+      {% endif %}
+      <div class="bg-overlay-hero"></div>
+      <div class="bg-art-grain"></div>
+    </div>
+    <div class="container">
+      <a href="{{ url_for('home') }}#work" class="cs-back">← Back to Selected Work</a>
+      <div class="hero-status-pill" style="margin-bottom:20px;">
+        <span class="hero-status-dot"></span>
+        <span>{{ case_study.classification }} · {{ case_study.timeline }}</span>
+      </div>
+      <h1 class="hero-headline" style="font-size:clamp(2.3rem,5vw,4.5rem);margin-bottom:20px;">{{ project.title }}</h1>
+      <p class="hero-lead">{{ case_study.tagline }}</p>
+
+      <div class="hero-cta-row">
+        {% if project.live_url %}
+        <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn-editorial btn-editorial-primary">Open Live Demo ↗</a>
+        {% endif %}
+        {% if project.github_url %}
+        <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn-editorial btn-editorial-ghost">View GitHub Repository ↗</a>
+        {% endif %}
+      </div>
+
+      <div class="cs-meta-grid">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Role</span>
+          <span class="hero-meta-value">{{ case_study.role }}</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Category</span>
+          <span class="hero-meta-value">{{ project.category }}</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Classification</span>
+          <span class="hero-meta-value">{{ case_study.classification }}</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Key Metric</span>
+          <span class="hero-meta-value">{{ project.metric }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="cs-body">
+    <div class="container">
+      <section class="cs-section">
+        <div class="cs-section-label">01 / Introduction &amp; Problem</div>
+        <div style="display:grid;gap:18px;">
+          <p class="cs-prose">{{ case_study.intro }}</p>
+          <p class="cs-prose" style="color:var(--ink-dark-muted);">{{ case_study.problem }}</p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <div class="cs-section-label">02 / Engineering Objectives</div>
+        <ul class="cs-list">
+          {% for obj in case_study.objectives %}
+          <li>{{ obj }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="cs-section">
+        <div class="cs-section-label">03 / Architecture &amp; Workflow</div>
+        <div class="cs-arch-grid">
+          {% for step in case_study.architecture_steps %}
+          <div class="cs-arch-card">
+            <div class="cs-arch-step">STAGE {{ step.step }}</div>
+            <h3 style="font-family:var(--font-display);font-size:1.15rem;margin-bottom:8px;">{{ step.title }}</h3>
+            <p style="font-size:0.93rem;color:var(--ink-dark-muted);line-height:1.6;">{{ step.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <div class="cs-section-label">04 / Implementation &amp; Stack</div>
+        <div style="display:grid;gap:18px;">
+          <p class="cs-prose">{{ case_study.implementation }}</p>
+          <div class="work-stack">
+            {% for tool in project.tools_list %}
+            <span class="stack-chip">{{ tool }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <div class="cs-section-label">05 / Challenges &amp; Solutions</div>
+        <div style="display:grid;gap:16px;">
+          {% for item in case_study.challenges_solutions %}
+          <div class="cs-arch-card">
+            <div style="font-weight:600;margin-bottom:6px;">Challenge: {{ item.challenge }}</div>
+            <div style="color:var(--ink-dark-muted);">Solution: {{ item.solution }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <div class="cs-section-label">06 / Verified Outcomes</div>
+        <ul class="cs-list">
+          {% for out in case_study.outcomes %}
+          <li>{{ out }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="cs-section" style="border-bottom:none;">
+        <div class="cs-section-label">07 / Visual Asset Note</div>
+        <div class="cs-asset-box">
+          <div style="font-family:var(--font-mono);font-size:12px;color:#34D399;">ASSET TRANSPARENCY</div>
+          <p style="color:rgba(245,244,240,0.85);font-size:0.96rem;">{{ case_study.asset_note }}</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="cs-next-bar">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="hero-meta-label">Continue Exploring</div>
+        <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;">Next: {{ next_project.title }}</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="{{ url_for('project_detail', slug=next_project.slug) }}" class="btn-editorial btn-editorial-primary">View Next Case Study →</a>
+        <a href="{{ url_for('home') }}#work" class="btn-editorial btn-editorial-ghost">All Projects</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

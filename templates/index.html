@@ -1,1259 +1,734 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ about.name }} — {{ about.role_title }}</title>
-  <meta name="description" content="Portfolio of {{ about.name }} — {{ about.role_title }} specializing in threat monitoring, network security, penetration testing, and AI/ML automation.">
+  <title>{{ about.name }} — Cyber Security Analyst, Network Engineer &amp; Technology Developer</title>
+  <meta name="description" content="Portfolio of {{ about.name }} — Cyber Security Analyst, Network Engineer, and AI &amp; Technology Developer.">
 
-  <!-- Raleway & JetBrains Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Core Theme, Chatbot & Tomasz Gajda Theme Stylesheets -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editorial.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-tomasz.css') }}">
 </head>
 
 <body>
+  <!-- Brief Editorial Preloader -->
+  <div class="preloader" id="editorialPreloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-dot"></span>
+      <span>AVINASH KUMAR // PORTFOLIO</span>
+    </div>
+  </div>
 
-  <div class="grid-bg"></div>
-  <canvas id="cyberCanvas"></canvas>
+  <!-- Subtle Desktop Cursor Ring -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- 1. Navigation Header -->
-  <header>
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
     <div class="container">
-      <nav class="navbar">
-        <a href="#" class="brand"><span class="dot"></span>{{ about.name|upper }}</a>
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <!-- Theme Toggle Button (Tomasz Light / Dark Cyber) -->
-          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Tomasz White / Dark Cyber theme" title="Toggle Theme (White / Dark)">
-            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-            <svg id="themeIconSun" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          </button>
-          <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-        </div>
-        <ul class="nav-links">
+      <nav class="navbar nav-bar" aria-label="Primary navigation">
+        <a href="#top" class="nav-brand">
+          <span class="nav-brand-dot"></span>
+          <span>{{ about.name|upper }}</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="#work">Work</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#certifications">Certifications</a></li>
-          <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#feedback">Feedback</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#leadership">Training</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a class="nav-cta" href="#contact">Hire Me</a></li>
         </ul>
+
+        <div class="nav-actions">
+          <a href="{{ url_for('download_resume') }}" download="Avinash_Kumar_Cybersecurity_Resume.pdf" class="nav-resume-btn">
+            <span>Resume PDF</span>
+            <span>↓</span>
+          </a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        </div>
       </nav>
     </div>
   </header>
 
-  <!-- 2. Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <div class="hero-kicker"><span class="bar"></span>{{ about.kicker }}</div>
-          <h1>{{ about.tagline_main }}<br>Analyzing <span class="accent">{{ about.tagline_accent }}</span>.</h1>
-          <div class="hero-role">{{ about.role_title }}</div>
-          <p class="hero-desc">{{ about.hero_desc }}</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#experience">View experience</a>
-            <a class="btn btn-resume" href="{{ url_for('download_resume') }}" download="Avinash_Kumar_Cybersecurity_Resume.pdf" title="Download Official CV (PDF)">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download Resume</span>
-            </a>
-            <a class="btn btn-secondary" href="#contact">Get in touch</a>
-          </div>
-        </div>
-
-        <div class="profile-card">
-          <div class="hero-card-container">
-            <!-- Profile Photo with Cyber HUD (Clickable to Expand) -->
-            <div class="hero-photo-wrapper" id="heroPhotoWrapper" role="button" tabindex="0" aria-label="Click to enlarge profile photo" title="Click to expand photo">
-              <img src="{{ url_for('static', filename='images/profile.jpg') }}?v=2" alt="{{ about.name }} — {{ about.role_title }}" class="hero-photo" width="400" height="380">
-              <div class="hero-photo-gradient"></div>
-
-              <!-- Cyber HUD Corner Brackets -->
-              <div class="hero-corner tl"></div>
-              <div class="hero-corner tr"></div>
-              <div class="hero-corner bl"></div>
-              <div class="hero-corner br"></div>
-
-              <!-- Expand Badge Hint -->
-              <div class="hero-expand-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                </svg>
-                <span>EXPAND</span>
-              </div>
-
-              <!-- Live Status Indicator -->
-              <div class="hero-photo-tag">
-                <span class="pulse-dot-green"></span>
-                <span>STATUS: ACTIVE // SOC ANALYST</span>
-              </div>
-            </div>
-
-            <!-- Terminal HUD Panel -->
-            <div class="hero-panel">
-              <div class="bar">
-                <div class="term-dots">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="term-title">terminal: avinash@cybersec</div>
-              </div>
-              <div class="body">
-                <span class="line l1">$ whoami<br><span class="ok">{{ about.terminal_whoami }}</span></span>
-                <br><br>
-                <span class="line l2">$ current_role<br>{{ about.terminal_role }}</span>
-                <br><br>
-                <span class="line l3">$ tools --active<br>{{ about.terminal_tools }}</span>
-                <br><br>
-                <span class="line l4">$ status<br><span class="ok">● {{ about.terminal_status }}</span><span class="cursor"></span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <span class="nav-brand"><span class="nav-brand-dot"></span>{{ about.name|upper }}</span>
+      <button class="mobile-drawer-close" id="mobileCloseBtn" aria-label="Close navigation menu">&times;</button>
     </div>
-  </section>
-
-  <!-- 3. About Section -->
-  <section id="about">
-    <div class="container">
-      <div class="sec-head"><span class="sec-num">01</span>
-        <h2 class="sec-title section-title">About</h2>
-        <div class="sec-line"></div>
-      </div>
-      <div class="about-grid">
-        <div>
-          {% if about.bio_paragraph_1 %}<p>{{ about.bio_paragraph_1 }}</p>{% endif %}
-          {% if about.bio_paragraph_2 %}<p>{{ about.bio_paragraph_2 }}</p>{% endif %}
-          {% if about.bio_paragraph_3 %}<p>{{ about.bio_paragraph_3 }}</p>{% endif %}
-        </div>
-        <div class="card focus-card">
-          <div class="focus-list">
-            <div><span class="k">LOCATION</span><span class="v">{{ about.location }}</span></div>
-            <div><span class="k">CURRENT ROLE</span><span class="v">{{ about.current_role }}</span></div>
-            {% for item in about.focus_list %}
-            <div><span class="k">FOCUS</span><span class="v">{{ item }}</span></div>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
+    <ul class="mobile-drawer-links">
+      <li><a href="#work">01 / Selected Work</a></li>
+      <li><a href="#about">02 / About</a></li>
+      <li><a href="#experience">03 / Experience</a></li>
+      <li><a href="#capabilities">04 / Capabilities</a></li>
+      <li><a href="#credentials">05 / Credentials</a></li>
+      <li><a href="#leadership">06 / Leadership &amp; Training</a></li>
+      <li><a href="#contact">07 / Contact</a></li>
+    </ul>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="{{ url_for('download_resume') }}" download="Avinash_Kumar_Cybersecurity_Resume.pdf" class="btn-editorial btn-editorial-primary">Download Resume ↓</a>
     </div>
-  </section>
+  </div>
 
-  <!-- 4. Experience Section -->
-  <section id="experience">
-    <div class="container">
-      <div class="sec-head"><span class="sec-num">02</span>
-        <h2 class="sec-title section-title">Experience</h2>
-        <div class="sec-line"></div>
-      </div>
-      <div class="tl">
-        {% for exp in experiences %}
-        <div class="tl-item {% if exp.current %}current{% endif %}">
-          <div class="tl-top">
-            <span class="tl-role">{{ exp.role }}</span>
-            <span class="tl-date">{{ exp.start_date }} — {{ exp.end_date }}</span>
-          </div>
-          <div class="tl-org">
-            {% if exp.company_url and exp.company_url != '#' %}
-            <a href="{{ exp.company_url }}" target="_blank" rel="noopener">{{ exp.company }}</a>
-            {% else %}
-            <span>{{ exp.company }}</span>
-            {% endif %}
-            {% if exp.location %} · {{ exp.location }}{% endif %}
-          </div>
-          <ul>
-            {% for bullet in exp.bullets %}
-            <li>{{ bullet }}</li>
-            {% endfor %}
-          </ul>
-          {% if exp.skills_list %}
-          <div class="tl-skills">
-            {% for s in exp.skills_list %}
-            <span class="skill-tag {% if s.highlight %}highlight{% endif %}">{{ s.name }}</span>
-            {% endfor %}
-          </div>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
+  <!-- =====================================================================
+       SECTION 01 — CINEMATIC INTRODUCTION (HERO)
+       ===================================================================== -->
+  <section class="hero-stage has-bg-art" id="top">
+    <div class="bg-art-layer" aria-hidden="true">
+      <img src="{{ url_for('static', filename='images/backgrounds/hero-obsidian.jpg') }}" alt="" class="bg-art-img" data-parallax loading="eager" fetchpriority="high" width="1920" height="1080">
+      <div class="bg-overlay-hero"></div>
+      <div class="bg-art-grain"></div>
     </div>
-  </section>
+    <div class="hero-grid-bg" aria-hidden="true"></div>
 
-  <!-- 5. Education Section (Moved right below Experience) -->
-  <section id="education">
     <div class="container">
-      <div class="sec-head"><span class="sec-num">03</span>
-        <h2 class="sec-title section-title">Education</h2>
-        <div class="sec-line"></div>
-      </div>
-
-      {% for edu in educations %}
-      <div class="edu-item">
-        <div>
-          <div class="edu-name">{{ edu.name }}</div>
-          <div class="edu-org">
-            {% if edu.org_url %}
-            <a href="{{ edu.org_url }}" target="_blank" rel="noopener">{{ edu.org }}</a>
-            {% else %}
-            <span>{{ edu.org }}</span>
-            {% endif %}
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <div class="hero-status-pill">
+            <span class="hero-status-dot"></span>
+            <span>{{ about.kicker }}</span>
           </div>
-        </div>
-        <div class="edu-meta">{{ edu.meta_string|safe }}</div>
-        {% if edu.courses %}
-        <div class="edu-courses">{{ edu.courses }}</div>
-        {% endif %}
-      </div>
-      {% endfor %}
-
-      <div class="lang-row">
-        <div class="lang-item">
-          <div class="name">Punjabi / Hindi</div>
-          <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-          <div class="level">NATIVE PROFICIENCY</div>
-        </div>
-        <div class="lang-item">
-          <div class="name">English</div>
-          <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-          <div class="level">B2 LISTENING/READING · B1 WRITING</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Skills Section -->
-  <section id="skills">
-    <div class="container">
-      <div class="sec-head"><span class="sec-num">04</span>
-        <h2 class="sec-title section-title">Skills</h2>
-        <div class="sec-line"></div>
-      </div>
-      <div class="skills-grid">
-        {% for category, skills in skills_by_category.items() %}
-        <div class="card skill-cat">
-          <h3>{{ category }}</h3>
-          <div class="chip-row">
-            {% for skill in skills %}
-            <span class="skill-tag {% if skill.highlight_flag %}highlight{% endif %}">{{ skill.name }}</span>
-            {% endfor %}
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Projects Section -->
-  <section id="projects">
-    <div class="container">
-      <div class="sec-head"><span class="sec-num">05</span>
-        <h2 class="sec-title section-title">Projects</h2>
-        <div class="sec-line"></div>
-      </div>
-      <div class="card-grid">
-        {% for proj in projects %}
-        <div class="card proj-card">
-          <div class="ptitle">{{ proj.title }}</div>
-          <div class="pdesc">{{ proj.description }}</div>
-          {% if proj.tools_list %}
-          <div class="ptools">
-            {% for tool in proj.tools_list %}
-            <span class="skill-tag">{{ tool }}</span>
-            {% endfor %}
-          </div>
-          {% endif %}
-          {% if proj.metric %}
-          <div class="pmetric">{{ proj.metric }}</div>
-          {% endif %}
-          {% if proj.github_url or proj.live_url %}
-          <div class="proj-links">
-            {% if proj.github_url %}
-            <a href="{{ proj.github_url }}" target="_blank" rel="noopener" class="proj-link proj-link-github">GitHub Repo ↗</a>
-            {% endif %}
-            {% if proj.live_url %}
-            <a href="{{ proj.live_url }}" target="_blank" rel="noopener" class="proj-link proj-link-live">Live Demo ↗</a>
-            {% endif %}
-          </div>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Certifications Section -->
-  <section id="certifications">
-    <div class="container">
-      <div class="sec-head"><span class="sec-num">06</span>
-        <h2 class="sec-title section-title">Certifications</h2>
-        <div class="sec-line"></div>
-      </div>
-      <div class="cert-grid">
-        {% for cert in certifications %}
-        <div class="card cert-card">
-          <div class="cert-top">
-            <div>
-              <div class="cert-title">{{ cert.title }}</div>
-              <div class="cert-issuer">{{ cert.issuer }}</div>
-            </div>
-            <div class="cert-icon">{{ cert.badge_code }}</div>
-          </div>
-          <div class="cert-dates">{{ cert.date_string }}</div>
-          {% if cert.cert_id %}
-          <div class="cert-id">ID: {{ cert.cert_id }}</div>
-          {% endif %}
-          {% if cert.verify_url and cert.verify_url != '#' %}
-          <a class="cert-verify" href="{{ cert.verify_url }}" target="_blank" rel="noopener">Verify credential →</a>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Leadership & Extracurricular Section -->
-  <section id="leadership">
-    <div class="container">
-      <div class="sec-head"><span class="sec-num">07</span>
-        <h2 class="sec-title section-title">Extracurricular Activities &amp; Leadership</h2>
-        <div class="sec-line"></div>
-      </div>
-      <div class="card-grid">
-        {% for act in leadership_activities %}
-        <div class="card activity-card">
-          <div class="cert-top">
-            <div>
-              <div class="cert-title">{{ act.title }}</div>
-              <div class="cert-issuer">{{ act.org }}</div>
-            </div>
-            <div class="cert-icon">{{ act.badge_code }}</div>
-          </div>
-          <p>{{ act.description }}</p>
-          {% if act.tags_list %}
-          <div class="chip-row">
-            {% for tag in act.tags_list %}
-            <span class="skill-tag {% if tag.highlight %}highlight{% endif %}">{{ tag.name }}</span>
-            {% endfor %}
-          </div>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. Feedback & Endorsements Section -->
-  <section id="feedback">
-    <div class="container">
-      <div class="sec-head"><span class="sec-num">08</span>
-        <h2 class="sec-title section-title">Feedback &amp; Endorsements</h2>
-        <div class="sec-line"></div>
-      </div>
-
-      <div class="feedback-header-row">
-        <div>
-          <p style="margin: 0; color: var(--text-secondary); max-width: 650px;">
-            Read what colleagues, mentors, and collaborators say about Avinash's cybersecurity acumen, network administration, and work ethic.
+          <div class="hero-eyebrow">{{ about.name|upper }} — {{ about.location|upper }}</div>
+          <h1 class="hero-headline">
+            <span class="hero-line"><span class="hero-line-inner">Building <em class="type-editorial-italic">secure</em> systems.</span></span>
+            <span class="hero-line"><span class="hero-line-inner line-muted">Engineering intelligent solutions.</span></span>
+          </h1>
+          <p class="hero-lead">
+            Cyber Security Analyst, Network Engineer, and Technology Developer.
+            Currently defending infrastructure and training future analysts at Sortiq Solutions while building security labs, data platforms, and AI tools.
           </p>
+          <div class="hero-cta-row">
+            <a href="#work" class="btn-editorial btn-editorial-primary">Explore My Work ↓</a>
+            <a href="#contact" class="btn-editorial btn-editorial-ghost">Contact →</a>
+            <a href="{{ url_for('download_resume') }}" download="Avinash_Kumar_Cybersecurity_Resume.pdf" class="btn-editorial btn-editorial-ghost">Download CV ↓</a>
+          </div>
         </div>
-        <button class="btn btn-primary" id="openFeedbackModalBtn" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-          </svg>
-          Leave Feedback / Review
-        </button>
+
+        <div class="hero-portrait-col">
+          <div class="portrait-frame" id="portraitTrigger" role="button" tabindex="0" aria-label="Expand portrait photograph">
+            <img src="{{ url_for('static', filename='images/profile.jpg') }}?v=3" alt="{{ about.name }} — Cyber Security Analyst &amp; Network Engineer" width="440" height="500" loading="eager" fetchpriority="high">
+            <div class="portrait-caption">
+              <span>AVINASH KUMAR</span>
+              <span>ANALYST · TRAINER</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="feedback-grid" id="feedbackGrid">
-        {% if feedbacks %}
-          {% for fb in feedbacks %}
-          <div class="card feedback-card">
-            <div>
-              <div class="feedback-stars" title="{{ fb.rating }} out of 5 stars">
-                {% for i in range(fb.rating) %}★{% endfor %}{% for i in range(5 - fb.rating) %}☆{% endfor %}
-              </div>
-              <p class="feedback-comment">“{{ fb.comment }}”</p>
+      <div class="hero-meta-strip">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Current Role</span>
+          <span class="hero-meta-value">{{ about.current_role }} · Sortiq Solutions</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Primary Disciplines</span>
+          <span class="hero-meta-value">Cybersecurity · Networks · AI &amp; Data</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Base Location</span>
+          <span class="hero-meta-value">{{ about.location }}</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Selected Work</span>
+          <span class="hero-meta-value">{{ projects|length }} Documented Case Studies</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 02 — INTERACTIVE PROJECT SHOWCASE (AERUK-INSPIRED GALLERY)
+       ===================================================================== -->
+  <section class="section-band section-paper" id="work">
+    <div class="container">
+      <div class="work-header reveal">
+        <div>
+          <div class="section-kicker">01 / Selected Work</div>
+          <h2 class="section-heading-lg">Selected <em class="type-editorial-italic">Work.</em></h2>
+          <p class="section-sublead">Built through experimentation, engineering and problem-solving — spanning live web platforms, security operating systems, data pipelines, and network simulation labs.</p>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:20px;">
+          <div class="work-count-badge" id="workCountBadge">{{ '%02d'|format(projects|length) }} PROJECTS</div>
+          <span class="section-num-display" aria-hidden="true">01</span>
+        </div>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+        <button class="filter-pill is-active" data-filter="all" role="tab">All Projects</button>
+        <button class="filter-pill" data-filter="Cybersecurity" role="tab">Cybersecurity</button>
+        <button class="filter-pill" data-filter="Network Engineering" role="tab">Network Engineering</button>
+        <button class="filter-pill" data-filter="Artificial Intelligence" role="tab">Artificial Intelligence</button>
+        <button class="filter-pill" data-filter="Data Engineering" role="tab">Data Engineering</button>
+        <button class="filter-pill" data-filter="Software Development" role="tab">Software Development</button>
+        <button class="filter-pill" data-filter="Cloud & Infrastructure" role="tab">Cloud &amp; Infrastructure</button>
+      </div>
+
+      <div class="work-gallery">
+        {% set cover_map = {
+          'certiva-visual-labs': 'images/projects/certiva-labs-art.jpg',
+          'secura-os': 'images/projects/secura-os.jpg',
+          'healthlake-payer-etl': 'images/projects/healthlake-art.jpg',
+          'datamind-ai': 'images/projects/ai-prism-art.jpg',
+          'network-topology-simulation': 'images/projects/network-topology-art.jpg'
+        } %}
+        {% for proj in projects %}
+        {% set layout_mode = 'lead' if loop.index == 1 else ('wide-left' if loop.index == 2 else ('tall-right' if loop.index == 3 else ('third' if loop.index in [4, 5, 6] else 'half'))) %}
+        {% set cover_img = cover_map.get(proj.slug) %}
+        <article class="work-item reveal" data-layout="{{ layout_mode }}" data-categories="{{ proj.category }}">
+          <a href="{{ url_for('project_detail', slug=proj.slug) if proj.slug else '#' }}" class="work-cover" aria-label="View {{ proj.title }} case study">
+            {% if cover_img %}
+            <img src="{{ url_for('static', filename=cover_img) }}" alt="{{ proj.title }} — {{ proj.project_type }}" class="work-cover-img" loading="lazy" width="1200" height="750">
+            {% elif proj.slug == 'certiva-practice-terminal' %}
+            <svg class="work-cover-img" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="800" height="500" fill="#0B1114"/>
+              <rect x="70" y="75" width="660" height="350" rx="10" fill="#10181D" stroke="rgba(52,211,153,0.28)" stroke-width="1.5"/>
+              <line x1="70" y1="122" x2="730" y2="122" stroke="rgba(245,244,240,0.12)"/>
+              <circle cx="102" cy="99" r="5" fill="#EF4444"/><circle cx="120" cy="99" r="5" fill="#F59E0B"/><circle cx="138" cy="99" r="5" fill="#10B981"/>
+              <text x="100" y="168" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="15">$ python3 analyze.py --runtime=sandbox</text>
+              <text x="100" y="202" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="14">$ nmap -sV 10.0.4.0/24  |  tshark -r capture.pcap</text>
+              <text x="100" y="236" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="14">SELECT event_id, severity FROM audit_logs;</text>
+              <rect x="100" y="275" width="600" height="110" rx="6" fill="rgba(52,211,153,0.06)" stroke="rgba(52,211,153,0.22)"/>
+              <path d="M125 355 L210 320 L300 340 L410 295 L530 330 L670 288" fill="none" stroke="#34D399" stroke-width="2.2"/>
+            </svg>
+            {% elif proj.slug == 'iso-27001-compliance' %}
+            <svg class="work-cover-img" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="800" height="500" fill="#0B1410"/>
+              <rect x="90" y="90" width="620" height="320" rx="12" fill="rgba(255,255,255,0.025)" stroke="rgba(5,150,105,0.35)"/>
+              <rect x="125" y="135" width="170" height="95" rx="8" fill="rgba(5,150,105,0.14)" stroke="rgba(52,211,153,0.4)"/>
+              <rect x="315" y="135" width="170" height="95" rx="8" fill="rgba(29,78,216,0.12)" stroke="rgba(96,165,250,0.35)"/>
+              <rect x="505" y="135" width="170" height="95" rx="8" fill="rgba(5,150,105,0.14)" stroke="rgba(52,211,153,0.4)"/>
+              <rect x="125" y="255" width="550" height="110" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(245,244,240,0.12)"/>
+              <text x="145" y="190" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="14">ANNEX A.5 // ORG</text>
+              <text x="335" y="190" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="14">ANNEX A.8 // TECH</text>
+              <text x="525" y="190" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="14">ISMS // AUDIT</text>
+              <line x1="155" y1="295" x2="590" y2="295" stroke="rgba(52,211,153,0.5)" stroke-width="6" stroke-linecap="round"/>
+              <line x1="155" y1="328" x2="470" y2="328" stroke="rgba(96,165,250,0.45)" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            {% elif proj.slug == 'avi-ai-chatbot' %}
+            <svg class="work-cover-img" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="800" height="500" fill="#0D1322"/>
+              <circle cx="570" cy="240" r="145" fill="none" stroke="rgba(59,130,246,0.28)" stroke-width="1.5"/>
+              <circle cx="570" cy="240" r="95" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <rect x="90" y="120" width="320" height="64" rx="10" fill="rgba(59,130,246,0.15)" stroke="rgba(96,165,250,0.4)"/>
+              <rect x="130" y="210" width="340" height="72" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(245,244,240,0.16)"/>
+              <rect x="90" y="310" width="300" height="64" rx="10" fill="rgba(16,185,129,0.12)" stroke="rgba(52,211,153,0.35)"/>
+              <text x="112" y="158" fill="#BFDBFE" font-family="JetBrains Mono, monospace" font-size="13">PROMPT // CONFIGURE VLAN ACL</text>
+              <text x="152" y="252" fill="#E5E7EB" font-family="JetBrains Mono, monospace" font-size="13">GEMINI + PANDAS PIPELINE</text>
+            </svg>
+            {% else %}
+            <svg class="work-cover-img" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="800" height="500" fill="#16110D"/>
+              <rect x="90" y="95" width="620" height="310" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(245,158,11,0.35)"/>
+              <circle cx="230" cy="250" r="75" fill="none" stroke="rgba(245,158,11,0.45)" stroke-width="2"/>
+              <line x1="345" y1="185" x2="640" y2="185" stroke="rgba(245,158,11,0.45)" stroke-width="3"/>
+              <line x1="345" y1="230" x2="580" y2="230" stroke="rgba(245,244,240,0.25)" stroke-width="3"/>
+              <line x1="345" y1="275" x2="610" y2="275" stroke="rgba(52,211,153,0.4)" stroke-width="3"/>
+              <text x="178" y="256" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="15">OWASP ZAP</text>
+              <text x="345" y="335" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="13">BURP SUITE // VAPT REMEDIATION</text>
+            </svg>
+            {% endif %}
+            <div class="work-cover-scrim"></div>
+            <span class="work-cover-label">{{ proj.project_type }}</span>
+            <span class="work-cover-year">{{ proj.year }}</span>
+          </a>
+
+          <div class="work-info">
+            <div class="work-meta-row">
+              <span>{{ '%02d'|format(loop.index) }} / {{ proj.categories_list[0] if proj.categories_list else 'Engineering' }}</span>
+              <span>{{ proj.metric }}</span>
             </div>
-            <div class="feedback-footer">
-              <div>
-                <div class="feedback-author-name">{{ fb.author_name }}</div>
-                {% if fb.author_role %}
-                <div class="feedback-author-role">{{ fb.author_role }}</div>
-                {% endif %}
-              </div>
-              {% if fb.created_at %}
-              <div class="feedback-date">{{ fb.created_at.strftime('%b %Y') if fb.created_at.strftime is defined else fb.created_at }}</div>
+            <h3 class="work-title">{{ proj.title }}</h3>
+            <p class="work-desc">{{ proj.description }}</p>
+            <div class="work-stack">
+              {% for tool in proj.tools_list[:5] %}
+              <span class="stack-chip">{{ tool }}</span>
+              {% endfor %}
+            </div>
+            <div class="work-actions">
+              {% if proj.slug %}
+              <a href="{{ url_for('project_detail', slug=proj.slug) }}" class="work-btn-case">View Case Study →</a>
+              {% endif %}
+              {% if proj.github_url %}
+              <a href="{{ proj.github_url }}" target="_blank" rel="noopener" class="work-link-ext">GitHub ↗</a>
+              {% endif %}
+              {% if proj.live_url %}
+              <a href="{{ proj.live_url }}" target="_blank" rel="noopener" class="work-link-ext work-link-live">Live Demo ↗</a>
               {% endif %}
             </div>
           </div>
-          {% endfor %}
-        {% else %}
-          <div class="card feedback-card" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
-            <p style="color: var(--text-secondary);">No reviews yet. Be the first to share your endorsement!</p>
-          </div>
-        {% endif %}
+        </article>
+        {% endfor %}
       </div>
     </div>
   </section>
 
-  <!-- 11. Contact & Connect Section -->
-  <section id="contact" style="border-bottom:none;">
+  <!-- =====================================================================
+       SECTION 04 — ABOUT ME (EDITORIAL BIOGRAPHY)
+       ===================================================================== -->
+  <section class="section-band section-paper" id="about" style="border-top: 1px solid var(--border-light);">
     <div class="container">
-      <div class="sec-head"><span class="sec-num">09</span>
-        <h2 class="sec-title section-title">Contact &amp; Connect</h2>
-        <div class="sec-line"></div>
+      <div class="section-kicker reveal">02 / About</div>
+      <div class="about-editorial">
+        <div class="reveal">
+          <p class="about-pullquote">
+            "I'm Avinash Kumar, a technology professional working across cybersecurity, network engineering and intelligent software systems."
+          </p>
+          <div class="about-prose">
+            <p>{{ about.bio_paragraph_1 }}</p>
+            <p>{{ about.bio_paragraph_2 }}</p>
+            <p>{{ about.bio_paragraph_3 }}</p>
+          </div>
+        </div>
+
+        <aside class="about-ledger reveal">
+          <div class="ledger-row">
+            <div class="ledger-label">Current Position</div>
+            <div class="ledger-value">{{ about.current_role }} — Sortiq Solutions Pvt. Ltd.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Education</div>
+            <div class="ledger-value">Diploma in Computer Science &amp; Engineering (GPA 8.3)</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Location</div>
+            <div class="ledger-value">{{ about.location }}</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Core Focus Areas</div>
+            <div class="focus-pills">
+              {% for area in about.focus_list %}
+              <span class="stack-chip">{{ area }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </aside>
       </div>
-      <div class="contact-layout">
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 05 — EXPERIENCE TIMELINE
+       ===================================================================== -->
+  <section class="section-band section-obsidian has-bg-art" id="experience">
+    <div class="bg-art-layer" aria-hidden="true">
+      <img src="{{ url_for('static', filename='images/backgrounds/fiber-optic.jpg') }}" alt="" class="bg-art-img" data-parallax loading="lazy" width="1920" height="500">
+      <div class="bg-overlay-timeline"></div>
+      <div class="bg-art-grain"></div>
+    </div>
+    <div class="container">
+      <div class="reveal section-header-row">
         <div>
-          <h2>Let's talk security.</h2>
-          <p>Open to roles in cybersecurity analysis, network engineering, IT support, and technical administration. Reach out directly via Telegram, email, or scan the QR codes below.</p>
+          <div class="section-kicker">03 / Experience Timeline</div>
+          <h2 class="section-heading-lg">Career &amp; <em class="type-editorial-italic">Practical</em> Trajectory.</h2>
         </div>
-        <div class="card contact-list">
-          <a href="mailto:{{ contact.email }}">
-            <span>{{ contact.email }}</span>
-            <span class="k">EMAIL ↗</span>
-          </a>
-          <a href="tel:{{ contact.phone|replace(' ', '') }}">
-            <span>{{ contact.phone }}</span>
-            <span class="k">PHONE ↗</span>
-          </a>
-          <div class="contact-static">
-            <span>{{ contact.location }}</span>
-            <span class="k">LOCATION</span>
-          </div>
-        </div>
+        <span class="section-num-display" aria-hidden="true">03</span>
       </div>
 
-      <!-- Telegram Direct Message Card -->
-      <a href="https://t.me/+918437237693" target="_blank" rel="noopener" class="telegram-card" id="telegramDirectCard" title="Chat directly with Avinash on Telegram">
-        <div class="telegram-left">
-          <div class="telegram-icon-box">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
-            </svg>
-          </div>
-          <div class="telegram-info">
-            <h4>Direct Message via Telegram</h4>
-            <p>Direct encrypted chat: +91 8437237693 · Fast Response</p>
-          </div>
-        </div>
-        <div class="telegram-action-btn">
-          <span>Open Telegram</span>
-          <span>↗</span>
-        </div>
-      </a>
-
-      <!-- Interactive Send Email Form -->
-      <div class="card contact-form-card">
-        <div class="contact-form-title">Send Direct Email</div>
-        <div class="contact-form-subtitle">Have an inquiry, SOC project, or collaboration opportunity? Leave a direct message below.</div>
-        <form id="contactForm" autocomplete="off">
-          <div class="contact-form-grid">
-            <div>
-              <label for="contactName" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR NAME *</label>
-              <input type="text" id="contactName" class="contact-input" placeholder="e.g. Alex Mercer" required>
-            </div>
-            <div>
-              <label for="contactEmail" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR EMAIL *</label>
-              <input type="email" id="contactEmail" class="contact-input" placeholder="e.g. alex@securitylab.org" required>
-            </div>
-          </div>
-          <div style="margin-bottom: 18px;">
-            <label for="contactSubject" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">SUBJECT *</label>
-            <input type="text" id="contactSubject" class="contact-input" placeholder="e.g. Security Analyst Role Inquiry / VAPT Project" required>
+      <div class="timeline-list">
+        {% for exp in experiences %}
+        <article class="timeline-row reveal">
+          <div class="timeline-period">
+            <span>{{ exp.start_date }} — {{ exp.end_date }}</span>
+            <span>{{ exp.location }}</span>
+            {% if exp.current %}
+            <span class="timeline-badge-live">● Active Role</span>
+            {% endif %}
           </div>
           <div>
-            <label for="contactMessage" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">MESSAGE *</label>
-            <textarea id="contactMessage" class="contact-textarea" placeholder="Tell me about your team, role requirements, or project details..." required></textarea>
+            <h3 class="timeline-role">{{ exp.role }}</h3>
+            <div class="timeline-company">
+              {% if exp.company_url %}
+              <a href="{{ exp.company_url }}" target="_blank" rel="noopener">{{ exp.company }} ↗</a>
+              {% else %}
+              {{ exp.company }}
+              {% endif %}
+            </div>
+            <ul class="timeline-bullets">
+              {% for bullet in exp.bullets %}
+              <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+            {% if exp.skills_list %}
+            <div class="timeline-tags">
+              {% for sk in exp.skills_list %}
+              <span class="timeline-tag">{{ sk.name }}</span>
+              {% endfor %}
+            </div>
+            {% endif %}
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-            <button type="submit" class="contact-form-submit" id="contactSubmitBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-              </svg>
-              <span>Send Message</span>
-            </button>
-            <div id="contactStatus" style="display:none; font-family: var(--font-mono); font-size: 0.88rem;"></div>
-          </div>
-        </form>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 06 — TECHNICAL CAPABILITIES
+       ===================================================================== -->
+  <section class="section-band section-paper" id="capabilities">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">04 / Technical Capabilities</div>
+        <h2 class="section-heading-lg">Systems, Security &amp; Engineering Stack.</h2>
+        <p class="section-sublead">Structured across defensive security, network architecture, Python data systems, and cloud infrastructure.</p>
       </div>
 
-      <!-- QR Codes Section -->
-      <div class="qr-container">
-        <div class="qr-intro">
-          <div class="qr-kicker">
-            <span class="qr-dot"></span>
-            <span>DIRECT ACCESS // SCAN TO CONNECT</span>
+      <div class="cap-grid">
+        <div class="cap-card reveal">
+          <div class="cap-head">
+            <h3 class="cap-title">Cybersecurity</h3>
+            <span class="cap-index">01</span>
           </div>
-          <h3 class="qr-heading">Scan to Connect &amp; Explore Codebase</h3>
-          <p class="qr-subheading">Point your camera or click any card below to open my official profiles immediately.</p>
+          <div class="cap-items">
+            <span class="cap-pill">Security Analysis</span>
+            <span class="cap-pill">VAPT</span>
+            <span class="cap-pill">OWASP ZAP</span>
+            <span class="cap-pill">Burp Suite</span>
+            <span class="cap-pill">Kali Linux</span>
+            <span class="cap-pill">Network Security</span>
+            <span class="cap-pill">Security Assessment</span>
+          </div>
         </div>
 
-        <div class="qr-grid">
-          <!-- LinkedIn QR Card -->
-          <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener" class="card qr-card" id="qr-linkedin">
-            <div class="qr-card-header">
-              <div class="qr-brand-info">
-                <div class="qr-badge-icon linkedin">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.64 1.64 0 0 0-1.66 1.64c0 .91.74 1.64 1.66 1.64.91 0 1.65-.73 1.65-1.64A1.64 1.64 0 0 0 7.83 6.2Z"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="qr-platform">LinkedIn</h4>
-                </div>
-              </div>
-              <span class="qr-arrow">↗</span>
-            </div>
+        <div class="cap-card reveal">
+          <div class="cap-head">
+            <h3 class="cap-title">Network Engineering</h3>
+            <span class="cap-index">02</span>
+          </div>
+          <div class="cap-items">
+            <span class="cap-pill">Cisco Packet Tracer</span>
+            <span class="cap-pill">Network Topologies</span>
+            <span class="cap-pill">Routing &amp; Switching</span>
+            <span class="cap-pill">Firewall Configuration</span>
+            <span class="cap-pill">Network Virtualization</span>
+            <span class="cap-pill">Linux Administration</span>
+          </div>
+        </div>
 
-            <div class="qr-frame-wrapper">
-              <div class="qr-hud-corner tl"></div>
-              <div class="qr-hud-corner tr"></div>
-              <div class="qr-hud-corner bl"></div>
-              <div class="qr-hud-corner br"></div>
-              <div class="qr-code-box">
-                <img src="{{ url_for('static', filename='images/linkedin-qr.png') }}" alt="LinkedIn Profile QR Code — {{ about.name }}" width="220" height="220" loading="lazy">
-              </div>
-            </div>
+        <div class="cap-card reveal">
+          <div class="cap-head">
+            <h3 class="cap-title">Programming &amp; Data</h3>
+            <span class="cap-index">03</span>
+          </div>
+          <div class="cap-items">
+            <span class="cap-pill">Python</span>
+            <span class="cap-pill">SQL</span>
+            <span class="cap-pill">NumPy</span>
+            <span class="cap-pill">Pandas</span>
+            <span class="cap-pill">Matplotlib</span>
+            <span class="cap-pill">Streamlit</span>
+            <span class="cap-pill">Machine Learning</span>
+          </div>
+        </div>
 
-            <div class="qr-card-action">
-              <span class="qr-action-btn">
-                <span class="qr-indicator"></span>
-                <span>OPEN LINKEDIN PROFILE</span>
-              </span>
-            </div>
-          </a>
-
-          <!-- GitHub QR Card -->
-          <a href="{{ contact.github_url }}" target="_blank" rel="noopener" class="card qr-card" id="qr-github">
-            <div class="qr-card-header">
-              <div class="qr-brand-info">
-                <div class="qr-badge-icon github">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="qr-platform">GitHub</h4>
-                </div>
-              </div>
-              <span class="qr-arrow">↗</span>
-            </div>
-
-            <div class="qr-frame-wrapper">
-              <div class="qr-hud-corner tl"></div>
-              <div class="qr-hud-corner tr"></div>
-              <div class="qr-hud-corner bl"></div>
-              <div class="qr-hud-corner br"></div>
-              <div class="qr-code-box">
-                <img src="{{ url_for('static', filename='images/github-qr.png') }}" alt="GitHub Profile QR Code — {{ about.name }}" width="220" height="220" loading="lazy">
-              </div>
-            </div>
-
-            <div class="qr-card-action">
-              <span class="qr-action-btn">
-                <span class="qr-indicator"></span>
-                <span>EXPLORE GITHUB REPOSITORIES</span>
-              </span>
-            </div>
-          </a>
+        <div class="cap-card reveal">
+          <div class="cap-head">
+            <h3 class="cap-title">Cloud &amp; Infrastructure</h3>
+            <span class="cap-index">04</span>
+          </div>
+          <div class="cap-items">
+            <span class="cap-pill">AWS EC2</span>
+            <span class="cap-pill">AWS S3</span>
+            <span class="cap-pill">AWS RDS</span>
+            <span class="cap-pill">VMware</span>
+            <span class="cap-pill">Linux</span>
+            <span class="cap-pill">Windows Administration</span>
+            <span class="cap-pill">Docker</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
+  <!-- =====================================================================
+       SECTION 07 — CERTIFICATIONS & EDUCATION
+       ===================================================================== -->
+  <section class="section-band section-paper" id="credentials" style="border-top: 1px solid var(--border-light);">
     <div class="container">
-      <div class="footer-content">
-        <p>© 2026 {{ about.name }} — {{ about.role_title }}</p>
+      <div class="reveal">
+        <div class="section-kicker">05 / Verified Credentials</div>
+        <h2 class="section-heading-lg">Certifications &amp; Academic Foundation.</h2>
+      </div>
+
+      <div class="cred-split">
+        <div class="cert-ledger reveal">
+          {% for cert in certifications %}
+          <div class="cert-row">
+            <div>
+              <h3 class="cert-row-title">{{ cert.title }}</h3>
+              <div class="cert-row-meta">{{ cert.issuer }} · {{ cert.date_string }}</div>
+              {% if cert.cert_id %}
+              <div class="cert-row-meta" style="margin-top:4px;opacity:0.75;">ID: {{ cert.cert_id }}</div>
+              {% endif %}
+            </div>
+            {% if cert.verify_url and cert.verify_url != '#' %}
+            <a href="{{ cert.verify_url }}" target="_blank" rel="noopener" class="cert-verify-btn">Verify ↗</a>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="edu-stack reveal">
+          {% for edu in educations %}
+          <div class="edu-card">
+            <div class="edu-period">{{ edu.start_date }} — {{ edu.end_date }}{% if edu.gpa %} · {{ edu.gpa }}{% endif %}</div>
+            <h3 class="edu-degree">{{ edu.name }}</h3>
+            <div class="edu-org">
+              {% if edu.org_url %}
+              <a href="{{ edu.org_url }}" target="_blank" rel="noopener">{{ edu.org }} ↗</a>
+              {% else %}
+              {{ edu.org }}
+              {% endif %}
+            </div>
+            {% if edu.grade %}
+            <div class="edu-period" style="margin-top:8px;margin-bottom:0;">{{ edu.grade }}</div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 08 — LEADERSHIP, TRAINING & ENDORSEMENTS
+       ===================================================================== -->
+  <section class="section-band section-obsidian" id="leadership">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">06 / Leadership &amp; Training</div>
+        <h2 class="section-heading-lg">Teaching, Community &amp; Civic Leadership.</h2>
+        <p class="section-sublead">Delivering hands-on training in cybersecurity, AI/ML, data analytics, and cloud computing alongside verified campus and civic leadership.</p>
+      </div>
+
+      <div class="leadership-grid">
+        <div class="lead-card reveal">
+          <span class="lead-code">TECHNICAL TRAINING</span>
+          <h3 class="lead-title">Cybersecurity, AI/ML &amp; Cloud Trainer</h3>
+          <div class="lead-org">Sortiq Solutions Pvt. Ltd.</div>
+          <p class="lead-desc">Training students in cybersecurity fundamentals, data analytics, AI/ML workflows, data science, and cloud computing concepts.</p>
+        </div>
+
+        {% for act in leadership_activities %}
+        <div class="lead-card reveal">
+          <span class="lead-code">{{ act.badge_code }}</span>
+          <h3 class="lead-title">{{ act.title }}</h3>
+          <div class="lead-org">{{ act.org }}</div>
+          <p class="lead-desc">{{ act.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Endorsements / Feedback -->
+      <div class="feedback-strip reveal" id="feedback">
+        <div class="feedback-head">
+          <div>
+            <div class="section-kicker">Peer &amp; Mentor Notes</div>
+            <h3 style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);">Endorsements</h3>
+          </div>
+          <button type="button" class="btn-editorial btn-editorial-ghost" id="openFeedbackBtn">+ Leave Feedback</button>
+        </div>
+
+        <div class="feedback-grid">
+          {% for fb in feedbacks %}
+          <div class="fb-card">
+            <p class="fb-quote">"{{ fb.comment }}"</p>
+            <div class="fb-author">{{ fb.name }} — {{ fb.role }}{% if fb.company %}, {{ fb.company }}{% endif %} · {{ fb.created_at }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 09 — CONTACT EXPERIENCE & FOOTER
+       ===================================================================== -->
+  <section class="section-band section-obsidian has-bg-art" id="contact" style="border-top: 1px solid var(--border-dark);">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="section-kicker">07 / Contact</div>
+          <h2 class="section-heading-lg">Have a challenging <em class="type-editorial-italic">problem?</em></h2>
+          <p class="section-sublead" style="margin-top:12px;">Let's build something meaningful. Open to cybersecurity analyst, network engineering, and technology development opportunities.</p>
+
+          <div class="contact-channels">
+            <a href="mailto:{{ contact.email }}" class="channel-link">
+              <span>{{ contact.email }}</span>
+              <span class="channel-tag">Email ↗</span>
+            </a>
+            <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener" class="channel-link">
+              <span>LinkedIn Profile</span>
+              <span class="channel-tag">LinkedIn ↗</span>
+            </a>
+            <a href="{{ contact.github_url }}" target="_blank" rel="noopener" class="channel-link">
+              <span>github.com/Avinashkumar-cloud</span>
+              <span class="channel-tag">GitHub ↗</span>
+            </a>
+            <a href="https://t.me/+918437237693" target="_blank" rel="noopener" class="channel-link">
+              <span>Direct Telegram ({{ contact.phone }})</span>
+              <span class="channel-tag">Telegram ↗</span>
+            </a>
+            <a href="tel:{{ contact.phone|replace(' ', '') }}" class="channel-link">
+              <span>{{ contact.phone }}</span>
+              <span class="channel-tag">Phone ↗</span>
+            </a>
+            <a href="{{ url_for('download_resume') }}" download="Avinash_Kumar_Cybersecurity_Resume.pdf" class="channel-link">
+              <span>Curriculum Vitae (PDF)</span>
+              <span class="channel-tag">Download ↓</span>
+            </a>
+          </div>
+
+          <div class="qr-mini-row">
+            <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener" class="qr-mini-card">
+              <img src="{{ url_for('static', filename='images/linkedin-qr.png') }}" alt="LinkedIn QR code" width="52" height="52">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">LinkedIn QR</div>
+                <div class="channel-tag">Scan to connect</div>
+              </div>
+            </a>
+            <a href="{{ contact.github_url }}" target="_blank" rel="noopener" class="qr-mini-card">
+              <img src="{{ url_for('static', filename='images/github-qr.png') }}" alt="GitHub QR code" width="52" height="52">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">GitHub QR</div>
+                <div class="channel-tag">Scan repositories</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-panel reveal">
+          <h3 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:6px;">Send a Direct Message</h3>
+          <p style="color:var(--ink-light-muted);font-size:0.92rem;margin-bottom:22px;">Messages are stored directly in the portfolio backend for Avinash Kumar.</p>
+
+          <form id="contactForm" autocomplete="off">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="contactName" class="field-label">Your Name *</label>
+                <input type="text" id="contactName" class="field-control" placeholder="Alex Mercer" required>
+              </div>
+              <div class="field-group">
+                <label for="contactEmail" class="field-label">Your Email *</label>
+                <input type="email" id="contactEmail" class="field-control" placeholder="alex@company.com" required>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="contactSubject" class="field-label">Subject *</label>
+              <input type="text" id="contactSubject" class="field-control" placeholder="Role Inquiry / Security Collaboration" required>
+            </div>
+            <div class="field-group">
+              <label for="contactMessage" class="field-label">Message *</label>
+              <textarea id="contactMessage" class="field-control field-textarea" placeholder="Share details about the role, system, or project..." required></textarea>
+            </div>
+            <button type="submit" id="contactSubmitBtn" class="btn-editorial btn-editorial-primary" style="width:100%;justify-content:center;">Send Message →</button>
+            <div id="contactStatus" style="display:none;margin-top:14px;font-family:var(--font-mono);font-size:0.85rem;"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 {{ about.name }} · {{ about.location }}</span>
         <div class="footer-links">
-          <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <span class="footer-sep">·</span>
-          <a href="{{ contact.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>
-          <span class="footer-sep">·</span>
-          <a href="mailto:{{ contact.email }}">Email ↗</a>
-          <span class="footer-sep">·</span>
-          <a href="{{ url_for('admin_dashboard') }}" style="color: var(--text-secondary); opacity: 0.7;">Admin ↗</a>
+          <a href="#work">Selected Work</a>
+          <a href="{{ contact.github_url }}" target="_blank" rel="noopener">GitHub</a>
+          <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="{{ url_for('admin_dashboard') }}">Admin</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Expandable Photo Lightbox Modal -->
-  <div class="photo-modal" id="photoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalCaptionTitle">
-    <div class="photo-modal-backdrop" id="modalBackdrop"></div>
-    <div class="photo-modal-dialog">
-      <button class="photo-modal-close" id="modalClose" aria-label="Close enlarged photo view">&times;</button>
-      <div class="photo-modal-card">
-        <div class="modal-corner tl"></div>
-        <div class="modal-corner tr"></div>
-        <div class="modal-corner bl"></div>
-        <div class="modal-corner br"></div>
-        <div class="photo-modal-img-wrap">
-          <img src="{{ url_for('static', filename='images/profile.jpg') }}?v=2" alt="{{ about.name }} — {{ about.role_title }}" class="photo-modal-img">
-        </div>
-        <div class="photo-modal-caption">
-          <div class="caption-title" id="modalCaptionTitle">{{ about.name }}</div>
-          <div class="caption-role">{{ about.role_title }} · {{ about.current_role }}</div>
-        </div>
+  <!-- Portrait Lightbox Modal -->
+  <div class="modal-backdrop" id="photoModal" aria-hidden="true">
+    <div class="modal-panel" style="max-width:480px;text-align:center;">
+      <button class="modal-close-btn" id="photoModalClose" aria-label="Close portrait preview">&times;</button>
+      <img src="{{ url_for('static', filename='images/profile.jpg') }}?v=3" alt="{{ about.name }}" style="width:100%;border-radius:12px;margin-top:8px;">
+      <div style="margin-top:14px;font-family:var(--font-mono);font-size:12px;color:var(--ink-light-muted);">
+        {{ about.name }} — {{ about.role_title }}
       </div>
     </div>
   </div>
 
-  <!-- Leave Feedback Lightbox Modal -->
-  <div class="photo-modal" id="feedbackModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
-    <div class="photo-modal-backdrop" id="feedbackModalBackdrop"></div>
-    <div class="photo-modal-dialog" style="max-width: 520px; width: 90%;">
-      <button class="photo-modal-close" id="feedbackModalClose" aria-label="Close feedback modal">&times;</button>
-      <div class="photo-modal-card" style="padding: 28px;">
-        <h3 id="feedbackModalTitle" style="margin-top:0; font-size: 1.35rem; color: var(--text-primary); margin-bottom: 6px;">Leave an Endorsement</h3>
-        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 20px;">Share your feedback on Avinash's cybersecurity acumen, network analysis, or collaborative work.</p>
-
-        <form id="feedbackForm" autocomplete="off">
-          <div style="margin-bottom: 14px;">
-            <label for="fbAuthorName" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR NAME *</label>
-            <input type="text" id="fbAuthorName" class="contact-input" placeholder="e.g. Dr. Rajesh Kumar" required>
+  <!-- Feedback Modal -->
+  <div class="modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close-btn" id="feedbackModalClose" aria-label="Close feedback form">&times;</button>
+      <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:16px;">Leave an Endorsement</h3>
+      <form id="feedbackForm">
+        <div class="field-group">
+          <label for="fbName" class="field-label">Your Name *</label>
+          <input type="text" id="fbName" class="field-control" required>
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="fbRole" class="field-label">Role</label>
+            <input type="text" id="fbRole" class="field-control" placeholder="Security Engineer">
           </div>
-          <div style="margin-bottom: 14px;">
-            <label for="fbAuthorRole" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR ROLE / ORGANIZATION</label>
-            <input type="text" id="fbAuthorRole" class="contact-input" placeholder="e.g. Senior Security Lead @ CyberShield">
+          <div class="field-group">
+            <label for="fbCompany" class="field-label">Organization</label>
+            <input type="text" id="fbCompany" class="field-control" placeholder="Company">
           </div>
-          <div style="margin-bottom: 14px;">
-            <label style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">RATING (1 TO 5 STARS) *</label>
-            <div class="star-rating-select" id="starRatingSelect" style="display: flex; gap: 8px; font-size: 1.7rem; cursor: pointer; color: #f59e0b;">
-              <span class="star-btn" data-val="1">★</span>
-              <span class="star-btn" data-val="2">★</span>
-              <span class="star-btn" data-val="3">★</span>
-              <span class="star-btn" data-val="4">★</span>
-              <span class="star-btn" data-val="5">★</span>
-            </div>
-            <input type="hidden" id="fbRating" value="5">
-          </div>
-          <div style="margin-bottom: 18px;">
-            <label for="fbComment" style="display:block; font-size:0.8rem; font-family:var(--font-mono); color:var(--text-secondary); margin-bottom:6px;">YOUR FEEDBACK / REVIEW *</label>
-            <textarea id="fbComment" class="contact-textarea" placeholder="Write your comments or recommendation..." rows="4" required></textarea>
-          </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-            <button type="submit" class="contact-form-submit" id="fbSubmitBtn" style="padding: 12px 24px;">Submit Review</button>
-            <div id="fbStatus" style="display:none; font-family: var(--font-mono); font-size: 0.85rem;"></div>
-          </div>
-        </form>
-      </div>
+        </div>
+        <div class="field-group">
+          <label for="fbRating" class="field-label">Rating</label>
+          <select id="fbRating" class="field-control">
+            <option value="5">5 / 5</option>
+            <option value="4">4 / 5</option>
+            <option value="3">3 / 5</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="fbComment" class="field-label">Feedback *</label>
+          <textarea id="fbComment" class="field-control field-textarea" required></textarea>
+        </div>
+        <button type="submit" class="btn-editorial btn-editorial-primary" style="width:100%;justify-content:center;">Submit Endorsement</button>
+        <div id="fbStatus" style="display:none;margin-top:12px;font-family:var(--font-mono);font-size:0.85rem;"></div>
+      </form>
     </div>
   </div>
 
-  <!-- ============================================== -->
-  <!-- 🤖 AI ASSISTANT CHATBOT FLOATING WIDGET (AVi) -->
-  <!-- ============================================== -->
-  <button class="chat-launcher-btn" id="chatLauncherBtn" aria-label="Chat with AVi AI Security Assistant" title="Open AI Assistant">
-    <span class="chat-pulse-badge"></span>
-    <svg class="launcher-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-      <circle cx="9" cy="10" r="1"></circle>
-      <circle cx="15" cy="10" r="1"></circle>
-    </svg>
+  <!-- AVi Floating AI Assistant -->
+  <button class="chat-fab" id="chatFab" aria-label="Open AVi AI Assistant" title="Ask AVi AI Assistant">
+    <span class="chat-fab-pulse"></span>
+    <span style="font-family:var(--font-mono);font-size:13px;font-weight:700;">AVi</span>
   </button>
 
-  <div class="chat-window" id="chatWindow" role="region" aria-label="AVi AI Chat Assistant">
+  <div class="chat-window" id="chatWindow" aria-hidden="true">
     <div class="chat-header">
-      <div class="chat-header-info">
-        <div class="chat-avatar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="10" rx="2"></rect>
-            <circle cx="12" cy="5" r="2"></circle>
-            <path d="M12 7v4"></path>
-            <line x1="8" y1="16" x2="8.01" y2="16"></line>
-            <line x1="16" y1="16" x2="16.01" y2="16"></line>
-          </svg>
-        </div>
-        <div class="chat-title-group">
-          <h4>AVi // AI Assistant</h4>
-          <div class="chat-status">
-            <span class="chat-status-dot"></span>
-            <span>ONLINE // GEMINI 1.5 FLASH</span>
-          </div>
-        </div>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;">AVi — Portfolio Assistant</div>
+        <div style="font-family:var(--font-mono);font-size:11px;opacity:0.75;">Ask about projects, security labs, or experience</div>
       </div>
-      <button class="chat-close-btn" id="chatCloseBtn" aria-label="Close chat window">&times;</button>
+      <button class="chat-close-btn" id="chatCloseBtn" aria-label="Close chat">&times;</button>
     </div>
-
-    <!-- Quick question suggestions -->
-    <div class="chat-suggestions">
-      <button class="chip-btn" data-query="Tell me about Avinash's cybersecurity experience.">Experience</button>
-      <button class="chip-btn" data-query="What are his core cybersecurity and networking skills?">Skills</button>
-      <button class="chip-btn" data-query="Which projects are related to network security?">Projects</button>
-      <button class="chip-btn" data-query="What certifications does Avinash hold?">Certifications</button>
-      <button class="chip-btn" data-query="What roles is Avinash open to and how can I contact him?">Contact & Roles</button>
+    <div class="chat-chips">
+      <button class="chip-btn" data-query="Tell me about Avinash's cybersecurity projects">Projects</button>
+      <button class="chip-btn" data-query="What is his experience at Sortiq Solutions?">Experience</button>
+      <button class="chip-btn" data-query="What certifications does he hold?">Certifications</button>
     </div>
-
-    <!-- Messages display area -->
     <div class="chat-messages" id="chatMessages">
-      <div class="chat-msg bot">
-        <div class="msg-bubble">
-          <p>Hello! I am <strong>AVi</strong>, Avinash Kumar's AI Portfolio Assistant.</p>
-          <p>Ask me anything about his experience in cybersecurity, VAPT projects, networking labs, or certifications!</p>
-        </div>
-        <span class="msg-time">SYSTEM ACTIVE</span>
-      </div>
+      <div class="chat-msg bot">Hello! I'm AVi. Ask me about Avinash Kumar's cybersecurity work, projects, or credentials.</div>
     </div>
-
-    <!-- Typing indicator -->
-    <div class="chat-loading" id="chatLoading">
-      <div class="typing-dot"></div>
-      <div class="typing-dot"></div>
-      <div class="typing-dot"></div>
-      <span class="loading-text">Analyzing portfolio context...</span>
-    </div>
-
-    <!-- Input form -->
+    <div class="chat-typing" id="chatTyping" style="display:none;">AVi is thinking...</div>
     <form class="chat-input-area" id="chatForm">
       <input type="text" class="chat-input-field" id="chatInput" placeholder="Ask about skills, projects, experience..." autocomplete="off" required>
-      <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send message">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="22" y1="2" x2="11" y2="13"></line>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-        </svg>
-      </button>
+      <button type="submit" class="chat-send-btn">Send</button>
     </form>
   </div>
 
-  <!-- JavaScript: Navigation, Modal, Canvas Bug Fix & Chatbot -->
-  <script>
-    // --- 0. Theme Toggle Controller (Tomasz Gajda White / Dark Cyber) ---
-    const themeToggleBtn = document.getElementById("themeToggleBtn");
-    const themeIconSun = document.getElementById("themeIconSun");
-    const themeIconMoon = document.getElementById("themeIconMoon");
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("portfolio-theme", theme);
-      if (theme === "light") {
-        if (themeIconSun) themeIconSun.style.display = "none";
-        if (themeIconMoon) themeIconMoon.style.display = "block";
-      } else {
-        if (themeIconSun) themeIconSun.style.display = "block";
-        if (themeIconMoon) themeIconMoon.style.display = "none";
-      }
-    }
-
-    const savedTheme = localStorage.getItem("portfolio-theme") || "light";
-    applyTheme(savedTheme);
-
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") || "light";
-        const next = current === "light" ? "dark" : "light";
-        applyTheme(next);
-      });
-    }
-
-    // --- 1. Mobile Menu Toggle ---
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
-
-    if (menuToggle && navLinks) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("active");
-        menuToggle.setAttribute("aria-expanded", isOpen);
-        menuToggle.textContent = isOpen ? "×" : "☰";
-      });
-
-      document.querySelectorAll(".nav-links a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("active");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.textContent = "☰";
-        });
-      });
-    }
-
-    // --- 2. Expandable Photo Lightbox Logic ---
-    const heroPhoto = document.getElementById("heroPhotoWrapper");
-    const photoModal = document.getElementById("photoModal");
-    const modalClose = document.getElementById("modalClose");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-
-    function openModal() {
-      if (!photoModal) return;
-      photoModal.classList.add("active");
-      photoModal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      if (!photoModal) return;
-      photoModal.classList.remove("active");
-      photoModal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-
-    if (heroPhoto) {
-      heroPhoto.addEventListener("click", openModal);
-      heroPhoto.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openModal();
-        }
-      });
-    }
-
-    if (modalClose) modalClose.addEventListener("click", closeModal);
-    if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
-
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && photoModal && photoModal.classList.contains("active")) {
-        closeModal();
-      }
-    });
-
-    // --- 3. Cyber Network Node Canvas Animation (Fixed Bug & Theme Aware) ---
-    (function initCyberCanvas() {
-      const canvas = document.getElementById("cyberCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let width, height;
-      let particles = [];
-      const mouse = { x: null, y: null, radius: 140 };
-
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener("resize", resize);
-
-      const count = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 18000), 70);
-
-      class Node {
-        constructor() {
-          this.x = Math.random() * width;
-          this.y = Math.random() * height;
-          this.vx = (Math.random() - 0.5) * 0.65;
-          this.vy = (Math.random() - 0.5) * 0.65;
-          this.radius = Math.random() * 1.8 + 1.2;
-          this.color = Math.random() > 0.35 ? "#22d3ee" : "#3b82f6";
-        }
-        update() {
-          this.x += this.vx;
-          this.y += this.vy;
-          if (this.x < 0 || this.x > width) this.vx *= -1;
-          if (this.y < 0 || this.y > height) this.vy *= -1;
-
-          if (mouse.x !== null) {
-            const dx = mouse.x - this.x;
-            const dy = mouse.y - this.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < mouse.radius) {
-              const force = (mouse.radius - dist) / mouse.radius;
-              this.x -= (dx / dist) * force * 2.2;
-              this.y -= (dy / dist) * force * 2.2;
-            }
-          }
-        }
-        draw() {
-          const isLight = document.documentElement.getAttribute("data-theme") === "light";
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-          ctx.fillStyle = isLight ? (this.color === "#22d3ee" ? "#0284c7" : "#1d4ed8") : this.color;
-          ctx.shadowBlur = isLight ? 4 : 8;
-          ctx.shadowColor = isLight ? "rgba(2, 132, 199, 0.4)" : this.color;
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
-      }
-
-      for (let i = 0; i < count; i++) {
-        particles.push(new Node());
-      }
-
-      window.addEventListener("mousemove", (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-      window.addEventListener("mouseleave", () => {
-        mouse.x = null;
-        mouse.y = null;
-      });
-
-      function render() {
-        ctx.clearRect(0, 0, width, height);
-        const isLight = document.documentElement.getAttribute("data-theme") === "light";
-
-        for (let i = 0; i < particles.length; i++) {
-          particles[i].update();
-          particles[i].draw();
-
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 130) {
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              const alpha = (1 - dist / 130) * 0.32;
-              ctx.strokeStyle = isLight 
-                ? "rgba(2, 132, 199, " + (alpha * 0.45) + ")"
-                : "rgba(34, 211, 238, " + alpha + ")";
-              ctx.lineWidth = 0.75;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(render);
-      }
-      render();
-    })();
-
-    // --- 4. AI Assistant Chatbot Client-Side Logic ---
-    (function initChatbot() {
-      const launcherBtn = document.getElementById("chatLauncherBtn");
-      const chatWindow = document.getElementById("chatWindow");
-      const closeBtn = document.getElementById("chatCloseBtn");
-      const chatForm = document.getElementById("chatForm");
-      const chatInput = document.getElementById("chatInput");
-      const chatMessages = document.getElementById("chatMessages");
-      const chatLoading = document.getElementById("chatLoading");
-      const sendBtn = document.getElementById("chatSendBtn");
-      const suggestionBtns = document.querySelectorAll(".chip-btn");
-
-      if (!launcherBtn || !chatWindow) return;
-
-      function toggleChat() {
-        const isActive = chatWindow.classList.toggle("active");
-        if (isActive) {
-          setTimeout(() => chatInput.focus(), 150);
-        }
-      }
-
-      launcherBtn.addEventListener("click", toggleChat);
-      closeBtn.addEventListener("click", () => chatWindow.classList.remove("active"));
-
-      function formatTime() {
-        const d = new Date();
-        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      }
-
-      function escapeHtml(text) {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
-      }
-
-      function formatReply(text) {
-        // Simple and safe markdown formatter for paragraphs, lists, bold text
-        let formatted = escapeHtml(text);
-        // Bold: **text** -> <strong>text</strong>
-        formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-        // Bullet points: lines starting with * or -
-        const lines = formatted.split("\n");
-        let inList = false;
-        let result = [];
-
-        lines.forEach(line => {
-          const trimmed = line.trim();
-          if (trimmed.startsWith("* ") || trimmed.startsWith("- ")) {
-            if (!inList) {
-              result.push("<ul>");
-              inList = true;
-            }
-            result.push("<li>" + trimmed.substring(2) + "</li>");
-          } else {
-            if (inList) {
-              result.push("</ul>");
-              inList = false;
-            }
-            if (trimmed.length > 0) {
-              result.push("<p>" + trimmed + "</p>");
-            }
-          }
-        });
-        if (inList) result.push("</ul>");
-        return result.join("");
-      }
-
-      function appendMessage(sender, text) {
-        const msgDiv = document.createElement("div");
-        msgDiv.className = "chat-msg " + sender;
-        const bubble = document.createElement("div");
-        bubble.className = "msg-bubble";
-
-        if (sender === "user") {
-          bubble.textContent = text;
-        } else {
-          bubble.innerHTML = formatReply(text);
-        }
-
-        const timeSpan = document.createElement("span");
-        timeSpan.className = "msg-time";
-        timeSpan.textContent = formatTime();
-
-        msgDiv.appendChild(bubble);
-        msgDiv.appendChild(timeSpan);
-        chatMessages.appendChild(msgDiv);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-      }
-
-      async function handleSendMessage(messageText) {
-        const query = messageText.trim();
-        if (!query) return;
-
-        appendMessage("user", query);
-        chatInput.value = "";
-        chatInput.disabled = true;
-        sendBtn.disabled = true;
-        chatLoading.classList.add("active");
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-
-        try {
-          const response = await fetch("/api/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message: query })
-          });
-
-          const data = await response.json();
-          chatLoading.classList.remove("active");
-
-          if (response.ok && data.reply) {
-            appendMessage("bot", data.reply);
-          } else {
-            appendMessage("bot", data.error || "Sorry, I ran into an issue connecting to the AI brain. Please try again.");
-          }
-        } catch (err) {
-          chatLoading.classList.remove("active");
-          appendMessage("bot", "Network error: Unable to reach the assistant server. Please check your connection.");
-        } finally {
-          chatInput.disabled = false;
-          sendBtn.disabled = false;
-          chatInput.focus();
-        }
-      }
-
-      chatForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        handleSendMessage(chatInput.value);
-      });
-
-      suggestionBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          const query = btn.getAttribute("data-query");
-          if (query) {
-            handleSendMessage(query);
-          }
-        });
-      });
-    })();
-
-    // --- 5. Interactive Contact Form Submission ---
-    (function initContactForm() {
-      const form = document.getElementById("contactForm");
-      const statusDiv = document.getElementById("contactStatus");
-      const submitBtn = document.getElementById("contactSubmitBtn");
-
-      if (!form) return;
-
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const name = document.getElementById("contactName").value.trim();
-        const email = document.getElementById("contactEmail").value.trim();
-        const subject = document.getElementById("contactSubject").value.trim();
-        const message = document.getElementById("contactMessage").value.trim();
-
-        if (!name || !email || !subject || !message) return;
-
-        submitBtn.disabled = true;
-        const originalBtnHtml = submitBtn.innerHTML;
-        submitBtn.innerHTML = `<span>Sending...</span>`;
-        statusDiv.style.display = "none";
-
-        try {
-          const res = await fetch("/api/contact", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, email, subject, message })
-          });
-          const data = await res.json();
-
-          if (res.ok && data.success) {
-            statusDiv.style.display = "block";
-            statusDiv.style.color = "#10b981";
-            statusDiv.textContent = "✓ Message sent successfully! Avinash will get back to you shortly.";
-            form.reset();
-          } else {
-            statusDiv.style.display = "block";
-            statusDiv.style.color = "#ef4444";
-            statusDiv.textContent = "Error: " + (data.error || "Failed to send message.");
-          }
-        } catch (err) {
-          statusDiv.style.display = "block";
-          statusDiv.style.color = "#ef4444";
-          statusDiv.textContent = "Network error: Unable to reach server.";
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnHtml;
-        }
-      });
-    })();
-
-    // --- 6. Feedback Modal & Interactive Submission ---
-    (function initFeedback() {
-      const openBtn = document.getElementById("openFeedbackModalBtn");
-      const modal = document.getElementById("feedbackModal");
-      const closeBtn = document.getElementById("feedbackModalClose");
-      const backdrop = document.getElementById("feedbackModalBackdrop");
-      const form = document.getElementById("feedbackForm");
-      const starRatingSelect = document.getElementById("starRatingSelect");
-      const ratingInput = document.getElementById("fbRating");
-      const statusDiv = document.getElementById("fbStatus");
-      const submitBtn = document.getElementById("fbSubmitBtn");
-      const feedbackGrid = document.getElementById("feedbackGrid");
-
-      if (!modal) return;
-
-      function openFbModal() {
-        modal.classList.add("active");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        if (statusDiv) statusDiv.style.display = "none";
-      }
-
-      function closeFbModal() {
-        modal.classList.remove("active");
-        modal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-      }
-
-      if (openBtn) openBtn.addEventListener("click", openFbModal);
-      if (closeBtn) closeBtn.addEventListener("click", closeFbModal);
-      if (backdrop) backdrop.addEventListener("click", closeFbModal);
-
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("active")) {
-          closeFbModal();
-        }
-      });
-
-      // Interactive Star Rating Selector
-      if (starRatingSelect) {
-        const starBtns = starRatingSelect.querySelectorAll(".star-btn");
-        starBtns.forEach(btn => {
-          btn.addEventListener("click", () => {
-            const val = parseInt(btn.getAttribute("data-val") || "5", 10);
-            ratingInput.value = val;
-            starBtns.forEach(s => {
-              const sVal = parseInt(s.getAttribute("data-val") || "5", 10);
-              if (sVal <= val) {
-                s.textContent = "★";
-                s.classList.remove("inactive");
-              } else {
-                s.textContent = "☆";
-                s.classList.add("inactive");
-              }
-            });
-          });
-        });
-      }
-
-      // Submit Feedback via AJAX
-      if (form) {
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const author_name = document.getElementById("fbAuthorName").value.trim();
-          const author_role = document.getElementById("fbAuthorRole").value.trim();
-          const rating = parseInt(ratingInput.value || "5", 10);
-          const comment = document.getElementById("fbComment").value.trim();
-
-          if (!author_name || !comment) return;
-
-          submitBtn.disabled = true;
-          const origText = submitBtn.innerHTML;
-          submitBtn.innerHTML = "<span>Submitting...</span>";
-          statusDiv.style.display = "none";
-
-          try {
-            const res = await fetch("/api/feedback", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ author_name, author_role, rating, comment })
-            });
-            const data = await res.json();
-
-            if (res.ok && data.success) {
-              statusDiv.style.display = "block";
-              statusDiv.style.color = "#10b981";
-              statusDiv.textContent = "✓ Thank you! Endorsement published.";
-              form.reset();
-
-              // Dynamically insert new feedback card at top of grid
-              if (feedbackGrid && data.feedback) {
-                const fb = data.feedback;
-                const stars = "★".repeat(fb.rating) + "☆".repeat(5 - fb.rating);
-                const card = document.createElement("div");
-                card.className = "card feedback-card";
-                card.innerHTML = `
-                  <div>
-                    <div class="feedback-stars" title="${fb.rating} out of 5 stars">${stars}</div>
-                    <p class="feedback-comment">“${escapeHtml(fb.comment)}”</p>
-                  </div>
-                  <div class="feedback-footer">
-                    <div>
-                      <div class="feedback-author-name">${escapeHtml(fb.author_name)}</div>
-                      ${fb.author_role ? `<div class="feedback-author-role">${escapeHtml(fb.author_role)}</div>` : ''}
-                    </div>
-                    <div class="feedback-date">Just now</div>
-                  </div>
-                `;
-                // If there's an empty placeholder, remove it
-                const emptyNotice = feedbackGrid.querySelector("div[style*='grid-column']");
-                if (emptyNotice) emptyNotice.remove();
-                feedbackGrid.prepend(card);
-              }
-
-              setTimeout(() => {
-                closeFbModal();
-              }, 1200);
-            } else {
-              statusDiv.style.display = "block";
-              statusDiv.style.color = "#ef4444";
-              statusDiv.textContent = "Error: " + (data.error || "Failed to submit feedback.");
-            }
-          } catch (err) {
-            statusDiv.style.display = "block";
-            statusDiv.style.color = "#ef4444";
-            statusDiv.textContent = "Network error: Unable to submit review.";
-          } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = origText;
-          }
-        });
-      }
-
-      function escapeHtml(text) {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
-      }
-    })();
-  </script>
-
+  <script src="{{ url_for('static', filename='js/editorial.js') }}"></script>
 </body>
-
 </html>
