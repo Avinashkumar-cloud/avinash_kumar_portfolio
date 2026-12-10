@@ -77,6 +77,20 @@ with app.app_context():
                 .replace("model training", "machine learning workflows")
             )
             db.session.commit()
+    # Ensure AWS Auto Scaling, AWS Lambda, and AWS IAM exist in Skill table
+    existing_skill_names = {s.name for s in Skill.query.all()}
+    aws_additions = [
+        ("CLOUD & SYSTEMS ADMIN", "AWS Auto Scaling", True, 25),
+        ("CLOUD & SYSTEMS ADMIN", "AWS Lambda", True, 26),
+        ("CLOUD & SYSTEMS ADMIN", "AWS IAM", True, 27),
+    ]
+    added_skill = False
+    for cat, sname, hl, ordr in aws_additions:
+        if sname not in existing_skill_names:
+            db.session.add(Skill(category=cat, name=sname, highlight_flag=hl, order=ordr))
+            added_skill = True
+    if added_skill:
+        db.session.commit()
 
 # Optional Gemini AI Setup
 GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '').strip()
@@ -599,7 +613,7 @@ def fallback_chat_response(query):
             f"**Avinash's Core Cybersecurity & Technical Skills:**\n\n"
             f"• **Security & VAPT**: {', '.join(skill_names[:4])}, Kali Linux, OWASP ZAP, Burp Suite, Cisco Packet Tracer.\n"
             f"• **Programming & AI**: Python, NumPy, Pandas, Matplotlib, Streamlit, Flask, Gemini API.\n"
-            f"• **Cloud & Systems**: AWS (EC2, S3, RDS), Linux & Windows Administration, VMware/Hyper-V.\n"
+            f"• **Cloud & Systems**: AWS (EC2, S3, RDS, Auto Scaling, Lambda, IAM), Linux & Windows Administration, VMware/Hyper-V.\n"
             f"• **Focus**: Threat monitoring, firewall hardening, network defense simulations, and automated reporting."
         )
         return reply

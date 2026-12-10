@@ -145,19 +145,22 @@ def seed_portfolio_data():
         ("CLOUD & SYSTEMS ADMIN", "Amazon EC2", True, 22),
         ("CLOUD & SYSTEMS ADMIN", "Amazon S3", True, 23),
         ("CLOUD & SYSTEMS ADMIN", "Amazon RDS", True, 24),
-        ("CLOUD & SYSTEMS ADMIN", "Linux Administration", False, 25),
-        ("CLOUD & SYSTEMS ADMIN", "Windows Administration", False, 26),
-        ("CLOUD & SYSTEMS ADMIN", "VMware / Hyper-V", False, 27),
-        ("CLOUD & SYSTEMS ADMIN", "IT Helpdesk Management", False, 28),
-        ("CLOUD & SYSTEMS ADMIN", "System Troubleshooting", False, 29),
-        ("CLOUD & SYSTEMS ADMIN", "OS Installation", False, 30),
+        ("CLOUD & SYSTEMS ADMIN", "AWS Auto Scaling", True, 25),
+        ("CLOUD & SYSTEMS ADMIN", "AWS Lambda", True, 26),
+        ("CLOUD & SYSTEMS ADMIN", "AWS IAM", True, 27),
+        ("CLOUD & SYSTEMS ADMIN", "Linux Administration", False, 28),
+        ("CLOUD & SYSTEMS ADMIN", "Windows Administration", False, 29),
+        ("CLOUD & SYSTEMS ADMIN", "VMware / Hyper-V", False, 30),
+        ("CLOUD & SYSTEMS ADMIN", "IT Helpdesk Management", False, 31),
+        ("CLOUD & SYSTEMS ADMIN", "System Troubleshooting", False, 32),
+        ("CLOUD & SYSTEMS ADMIN", "OS Installation", False, 33),
 
         # CORE COMPETENCIES
-        ("CORE COMPETENCIES", "Leadership", True, 31),
-        ("CORE COMPETENCIES", "Critical Thinking", False, 32),
-        ("CORE COMPETENCIES", "Communication", False, 33),
-        ("CORE COMPETENCIES", "Problem Solving", False, 34),
-        ("CORE COMPETENCIES", "Technical Documentation", False, 35)
+        ("CORE COMPETENCIES", "Leadership", True, 34),
+        ("CORE COMPETENCIES", "Critical Thinking", False, 35),
+        ("CORE COMPETENCIES", "Communication", False, 36),
+        ("CORE COMPETENCIES", "Problem Solving", False, 37),
+        ("CORE COMPETENCIES", "Technical Documentation", False, 38)
     ]
     for cat, name, hl, ordr in skills_data:
         db.session.add(Skill(category=cat, name=name, highlight_flag=hl, order=ordr))
