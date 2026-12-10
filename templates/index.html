@@ -41,7 +41,7 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#capabilities">Capabilities</a></li>
           <li><a href="#credentials">Credentials</a></li>
-          <li><a href="#leadership">Training</a></li>
+          <li><a href="#leadership">Leadership</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
 
@@ -68,7 +68,7 @@
       <li><a href="#experience">03 / Experience</a></li>
       <li><a href="#capabilities">04 / Capabilities</a></li>
       <li><a href="#credentials">05 / Credentials</a></li>
-      <li><a href="#leadership">06 / Leadership &amp; Training</a></li>
+      <li><a href="#leadership">06 / Leadership &amp; Community</a></li>
       <li><a href="#contact">07 / Contact</a></li>
     </ul>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
@@ -100,8 +100,8 @@
             <span class="hero-line"><span class="hero-line-inner line-muted">with AI / ML</span></span>
           </h1>
           <p class="hero-lead">
-            Cyber Security Analyst, Network Engineer, and Technology Developer.
-            Currently defending infrastructure and training future analysts at Sortiq Solutions while building security labs, data platforms, and AI tools.
+            Cyber Security Analyst, Network Engineer, and AI / ML Developer.
+            Defending live infrastructure, conducting VAPT assessments, and engineering security labs, data platforms, and AI tools at Sortiq Solutions.
           </p>
           <div class="hero-cta-row">
             <a href="#work" class="btn-editorial btn-editorial-primary">Explore My Work ↓</a>
@@ -115,7 +115,7 @@
             <img src="{{ url_for('static', filename='images/profile.webp') }}?v=4" alt="{{ about.name }} — Cyber Security Analyst &amp; Network Engineer" width="440" height="500" loading="eager" fetchpriority="high">
             <div class="portrait-caption">
               <span>AVINASH KUMAR</span>
-              <span>ANALYST · TRAINER</span>
+              <span>ANALYST · AI / ML</span>
             </div>
           </div>
         </div>
@@ -497,24 +497,17 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 08 — LEADERSHIP, TRAINING & ENDORSEMENTS
+       SECTION 08 — LEADERSHIP, COMMUNITY & ENDORSEMENTS
        ===================================================================== -->
   <section class="section-band section-obsidian" id="leadership">
     <div class="container">
       <div class="reveal">
-        <div class="section-kicker">06 / Leadership &amp; Training</div>
-        <h2 class="section-heading-lg">Teaching, Community &amp; Civic Leadership.</h2>
-        <p class="section-sublead">Delivering hands-on training in cybersecurity, AI/ML, data analytics, and cloud computing alongside verified campus and civic leadership.</p>
+        <div class="section-kicker">06 / Leadership &amp; Community</div>
+        <h2 class="section-heading-lg">Leadership, Community &amp; Civic Impact.</h2>
+        <p class="section-sublead">Verified student governance, community outreach, civic honors, and team leadership alongside technical practice.</p>
       </div>
 
       <div class="leadership-grid">
-        <div class="lead-card reveal">
-          <span class="lead-code">TECHNICAL TRAINING</span>
-          <h3 class="lead-title">Cybersecurity, AI/ML &amp; Cloud Trainer</h3>
-          <div class="lead-org">Sortiq Solutions Pvt. Ltd.</div>
-          <p class="lead-desc">Training students in cybersecurity fundamentals, data analytics, AI/ML workflows, data science, and cloud computing concepts.</p>
-        </div>
-
         {% for act in leadership_activities %}
         <div class="lead-card reveal">
           <span class="lead-code">{{ act.badge_code }}</span>

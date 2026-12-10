@@ -40,7 +40,7 @@ CASE_STUDIES = {
         ],
         "outcomes": [
             "Deployed live on Render with 6+ interactive SIEM, XDR, firewall, and attack-simulation consoles.",
-            "Used as a visual teaching and practice companion for cybersecurity students."
+            "Used as an interactive visual practice companion for cybersecurity workflows."
         ],
         "asset_note": "Displayed with a custom system-architecture schematic; live application screenshots can be captured from the deployed Render URL."
     },
@@ -57,7 +57,7 @@ CASE_STUDIES = {
             "browser-based command-line practice across data science, system administration, and security."
         ),
         "problem": (
-            "Hands-on technical training requires switching between Python notebooks, Linux shells, PowerShell, "
+            "Hands-on technical practice requires switching between Python notebooks, Linux shells, PowerShell, "
             "SQL sandboxes, and security CLIs like nmap or tshark—creating setup friction for learners."
         ),
         "objectives": [
@@ -93,7 +93,7 @@ CASE_STUDIES = {
         "tagline": "A Debian 12-based cybersecurity education OS built for scope safety and auditability.",
         "intro": (
             "Secura OS is an open-source Linux distribution project built on Debian 12 (Bookworm) and XFCE 4.18, "
-            "designed specifically for cybersecurity students, junior SOC analysts, and authorized lab environments."
+            "designed specifically for cybersecurity practitioners, junior SOC analysts, and authorized lab environments."
         ),
         "problem": (
             "Traditional offensive distributions preload thousands of unvetted tools without scope guardrails, "
@@ -241,7 +241,7 @@ CASE_STUDIES = {
         "timeline": "2025",
         "tagline": "Streamlit & Gemini-powered assistant for data analytics and network configuration automation.",
         "intro": (
-            "Built during Python Developer training at TechCadd, AVi is an AI assistant designed to automate "
+            "Built during Python Developer program at TechCadd, AVi is an AI assistant designed to automate "
             "repetitive network configuration queries and perform exploratory data analysis."
         ),
         "problem": (
@@ -251,7 +251,7 @@ CASE_STUDIES = {
         "objectives": [
             "Integrate Google Gemini API with a responsive Streamlit conversational interface.",
             "Combine NumPy, Pandas, Matplotlib, and Seaborn for inline data analysis and plotting.",
-            "Reduce manual configuration drafting time during training and lab sessions."
+            "Reduce manual configuration drafting time during engineering and lab sessions."
         ],
         "architecture_steps": [
             {"step": "01", "title": "Streamlit UI Layer", "detail": "Custom-styled conversational interface supporting multi-turn prompts."},
@@ -265,7 +265,7 @@ CASE_STUDIES = {
             {"challenge": "Keeping responses accurate and actionable for network configuration tasks.", "solution": "Structured prompt templates for network automation queries paired with deterministic Python data processing."}
         ],
         "outcomes": [
-            "Handled 50+ queries per session in testing and reduced manual configuration drafting time by ~70% in training workflows."
+            "Handled 50+ queries per session in testing and reduced manual configuration drafting time by ~70% in lab workflows."
         ],
         "asset_note": "Source repository and GitHub Pages site are published; Streamlit runtime requires local execution with a Gemini API key."
     },
@@ -339,7 +339,7 @@ CASE_STUDIES = {
             {"challenge": "Filtering false positives from automated scanner output.", "solution": "Manually verified findings in Burp Suite before including them in final remediation reports."}
         ],
         "outcomes": [
-            "Standardized technical VAPT reporting templates and hands-on training modules for students."
+            "Standardized technical VAPT reporting templates and hands-on security assessment modules."
         ],
         "asset_note": "Authorized lab and security assessment methodology showcase; specific client/target details are kept confidential."
     }

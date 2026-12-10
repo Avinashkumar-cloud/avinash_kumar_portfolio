@@ -11,17 +11,17 @@ class About(db.Model):
     tagline_main = db.Column(db.String(255), default="Securing networks.")
     tagline_accent = db.Column(db.String(120), default="threats")
     role_title = db.Column(db.String(255), default="Cyber Security Analyst & Network Engineer")
-    hero_desc = db.Column(db.Text, default="IT-trained security analyst and trainer with hands-on experience across network engineering, threat monitoring, penetration testing, and cloud security — currently training the next generation of analysts while defending live infrastructure.")
+    hero_desc = db.Column(db.Text, default="Cyber Security Analyst with hands-on experience across network engineering, threat monitoring, penetration testing, AI/ML integration, and cloud security — defending live infrastructure and building security systems.")
     bio_paragraph_1 = db.Column(db.Text)
     bio_paragraph_2 = db.Column(db.Text)
     bio_paragraph_3 = db.Column(db.Text)
     location = db.Column(db.String(120), default="Talwara, Punjab, India")
     current_role = db.Column(db.String(120), default="Cyber Security Analyst")
-    focus_areas = db.Column(db.Text, default="Threat Monitoring\nNetwork Security\nVulnerability Assessment\nSecurity Training")
+    focus_areas = db.Column(db.Text, default="Threat Monitoring\nNetwork Security\nVulnerability Assessment\nAI/ML Security")
     terminal_whoami = db.Column(db.String(255), default="avinash.kumar — cyber_security_analyst")
     terminal_role = db.Column(db.String(255), default="Sortiq Solutions Pvt. Ltd. · Mohali · Hybrid")
     terminal_tools = db.Column(db.String(255), default="AWS (EC2, S3, RDS), OWASP ZAP, Burp Suite, Kali Linux")
-    terminal_status = db.Column(db.String(255), default="monitoring · training · reporting")
+    terminal_status = db.Column(db.String(255), default="monitoring · analyzing · reporting")
 
     @property
     def focus_list(self):

@@ -48,6 +48,35 @@ with app.app_context():
                 db.session.execute(text(f"ALTER TABLE project ADD COLUMN {col_name} {col_def}"))
         db.session.commit()
     seed_portfolio_data()
+    # Keep persisted copy free of trainer/teaching phrasing on pre-existing databases
+    about_rec = About.query.first()
+    if about_rec:
+        changed = False
+        if about_rec.hero_desc and ('trainer' in about_rec.hero_desc.lower() or 'training' in about_rec.hero_desc.lower()):
+            about_rec.hero_desc = "Cyber Security Analyst with hands-on experience across network engineering, threat monitoring, penetration testing, AI/ML integration, and cloud security — defending live infrastructure and building practical security systems."
+            changed = True
+        if about_rec.bio_paragraph_1 and 'Trainer' in about_rec.bio_paragraph_1:
+            about_rec.bio_paragraph_1 = "Cybersecurity Analyst with a Diploma in Computer Science and Engineering (GPA 8.3) and hands-on experience across IT systems, network engineering, cybersecurity, data analytics, AI/ML, and technical documentation."
+            changed = True
+        if about_rec.bio_paragraph_2 and 'training' in about_rec.bio_paragraph_2.lower():
+            about_rec.bio_paragraph_2 = "Currently working at Sortiq Solutions in a hybrid Cyber Security Analyst role — monitoring live network threats with AI/ML models, running VAPT security assessments, and engineering cloud and data workflows."
+            changed = True
+        if about_rec.focus_areas and 'Training' in about_rec.focus_areas:
+            about_rec.focus_areas = about_rec.focus_areas.replace('Security Training', 'AI/ML Security')
+            changed = True
+        if about_rec.terminal_status and 'training' in about_rec.terminal_status.lower():
+            about_rec.terminal_status = "monitoring · analyzing · reporting"
+            changed = True
+        if changed:
+            db.session.commit()
+    for exp_rec in Experience.query.all():
+        if exp_rec.description and ('training' in exp_rec.description.lower() or 'students' in exp_rec.description.lower()):
+            exp_rec.description = (
+                exp_rec.description
+                .replace("Deliver training to students in data analytics, cybersecurity, AI/ML, data science, and cloud computing", "Engineer data analytics, AI/ML, and cloud security workflows across AWS (EC2, S3, RDS)")
+                .replace("model training", "machine learning workflows")
+            )
+            db.session.commit()
 
 # Optional Gemini AI Setup
 GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '').strip()
@@ -508,7 +537,7 @@ PROFILE SUMMARY:
 - Current Role: {about.current_role if about else 'Cyber Security Analyst'}
 - Headline: {about.role_title if about else 'Cyber Security Analyst & Network Engineer'}
 - Bio: {about.bio_paragraph_1 if about else ''} {about.bio_paragraph_2 if about else ''}
-- Focus Areas: {', '.join(about.focus_list) if about else 'Threat Monitoring, Network Security, VAPT, Training'}
+- Focus Areas: {', '.join(about.focus_list) if about else 'Threat Monitoring, Network Security, VAPT, AI/ML Security'}
 - Active Tools: {about.terminal_tools if about else 'AWS, OWASP ZAP, Burp Suite, Kali Linux'}
 
 EXPERIENCE:
@@ -559,7 +588,7 @@ def fallback_chat_response(query):
         reply = (
             f"**Avinash Kumar's Experience Highlights:**\n\n"
             f"• **{curr_exp.role} at {curr_exp.company}** ({curr_exp.start_date} — {curr_exp.end_date}):\n"
-            f"  Performs Vulnerability Assessment & Penetration Testing (VAPT), monitors network threats using AI/ML models, and trains students in cybersecurity, cloud computing, and data science.\n\n"
+            f"  Performs Vulnerability Assessment & Penetration Testing (VAPT), monitors network threats using AI/ML models, and builds cloud security and data analytics workflows.\n\n"
             f"• **Previous Roles**: Cybersecurity with AI/ML Intern at Sortiq Solutions (simulated 10+ network topologies, cutting attack success by 80%), and Python Developer Trainee at TechCadd (built the 'AVi' AI chatbot)."
         )
         return reply

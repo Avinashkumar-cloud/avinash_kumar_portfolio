@@ -17,17 +17,17 @@ def seed_portfolio_data():
         tagline_main="Securing networks.",
         tagline_accent="threats",
         role_title="Cyber Security Analyst & Network Engineer",
-        hero_desc="IT-trained security analyst and trainer with hands-on experience across network engineering, threat monitoring, penetration testing, and cloud security — currently training the next generation of analysts while defending live infrastructure.",
-        bio_paragraph_1="IT-trained Cybersecurity Analyst and Trainer with a Diploma in Computer Science and Engineering (GPA 8.3) and hands-on experience across IT support, network engineering, cybersecurity, data analytics, AI/ML, and technical documentation.",
-        bio_paragraph_2="Currently training students in data analytics, cybersecurity, AI/ML, data science, and cloud computing at Sortiq Solutions — while monitoring live network threats and running security assessments in a hybrid analyst role.",
+        hero_desc="Cyber Security Analyst with hands-on experience across network engineering, threat monitoring, penetration testing, AI/ML integration, and cloud security — defending live infrastructure and building practical security systems.",
+        bio_paragraph_1="Cybersecurity Analyst with a Diploma in Computer Science and Engineering (GPA 8.3) and hands-on experience across IT systems, network engineering, cybersecurity, data analytics, AI/ML, and technical documentation.",
+        bio_paragraph_2="Currently working at Sortiq Solutions in a hybrid Cyber Security Analyst role — monitoring live network threats with AI/ML models, running VAPT security assessments, and engineering cloud and data workflows.",
         bio_paragraph_3="Adaptable, detail-oriented, and quick to learn, with strong analytical, organizational, and communication skills.",
         location="Talwara, Punjab, India",
         current_role="Cyber Security Analyst",
-        focus_areas="Threat Monitoring\nNetwork Security\nVulnerability Assessment\nSecurity Training",
+        focus_areas="Threat Monitoring\nNetwork Security\nVulnerability Assessment\nAI/ML Security",
         terminal_whoami="avinash.kumar — cyber_security_analyst",
         terminal_role="Sortiq Solutions Pvt. Ltd. · Mohali · Hybrid",
         terminal_tools="AWS (EC2, S3, RDS), OWASP ZAP, Burp Suite, Kali Linux",
-        terminal_status="monitoring · training · reporting"
+        terminal_status="monitoring · analyzing · reporting"
     )
     db.session.add(about)
 
@@ -54,7 +54,7 @@ def seed_portfolio_data():
             description=(
                 "Promoted from Cybersecurity with AI & ML Intern to Cyber Security Analyst\n"
                 "Perform Vulnerability Assessment and Penetration Testing (VAPT) across web applications and network environments to identify and remediate security loopholes\n"
-                "Deliver training to students in data analytics, cybersecurity, AI/ML, data science, and cloud computing\n"
+                "Engineer data analytics, AI/ML, and cloud security workflows across AWS (EC2, S3, RDS)\n"
                 "Monitor and analyze network threats using AI/ML models integrated with computer networks\n"
                 "Conduct and document security assessments to identify and mitigate risks, producing comprehensive technical VAPT reports for review"
             ),
@@ -87,7 +87,7 @@ def seed_portfolio_data():
             end_date="Aug 2026",
             current=False,
             description=(
-                "Developed an AI chatbot using Python with model training for network automation\n"
+                "Developed an AI chatbot using Python and machine learning workflows for network automation\n"
                 "Built backend logic for data-intensive web applications using Flask\n"
                 "Built 'AVi' AI chatbot (Streamlit/Gemini) handling 50+ queries/session for network automation, cutting manual config time by 70%\n"
                 "Mastered Python fundamentals applicable to IT automation scripts"
@@ -426,7 +426,7 @@ def seed_portfolio_data():
         ),
         Feedback(
             name="Priya Patel",
-            role="Senior Tech Trainer",
+            role="Senior Python Developer",
             company="TechCadd",
             rating=5,
             comment="Trained with Avinash on Python & Network Automation modules. His technical clarity, patience, and ability to break down complex security tools are outstanding.",

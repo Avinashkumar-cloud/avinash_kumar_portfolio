@@ -50,7 +50,7 @@ BT
 60 615 Td
 (- Monitor network threats using AI/ML integrated defense models on AWS (EC2, S3, RDS).) Tj
 60 602 Td
-(- Train student cohorts in data analytics, cloud computing, and cybersecurity principles.) Tj
+(- Engineer data analytics, cloud computing, and cybersecurity security workflows.) Tj
 ET
 
 BT
