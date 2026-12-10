@@ -294,6 +294,28 @@
   font-weight: 600;
 }
 
+[data-theme="light"] .proj-card .proj-link-github {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+[data-theme="light"] .proj-card .proj-link-github:hover {
+  background: #dbeafe;
+  border-color: #3b82f6;
+}
+
+[data-theme="light"] .proj-card .proj-link-live {
+  color: #047857;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+[data-theme="light"] .proj-card .proj-link-live:hover {
+  background: #d1fae5;
+  border-color: #10b981;
+}
+
 /* Certifications */
 [data-theme="light"] .cert-title {
   color: #0f172a;

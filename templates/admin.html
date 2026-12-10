@@ -507,6 +507,13 @@
             <div class="item-info">
               <div class="item-title">{{ proj.title }}</div>
               <div class="item-meta">Tools: {{ proj.tools }} | Metric: {{ proj.metric }}</div>
+              {% if proj.github_url or proj.live_url %}
+              <div class="item-meta">
+                {% if proj.github_url %}GitHub: <a href="{{ proj.github_url }}" target="_blank" rel="noopener">{{ proj.github_url }}</a>{% endif %}
+                {% if proj.github_url and proj.live_url %} | {% endif %}
+                {% if proj.live_url %}Live: <a href="{{ proj.live_url }}" target="_blank" rel="noopener">{{ proj.live_url }}</a>{% endif %}
+              </div>
+              {% endif %}
               <div class="item-desc">{{ proj.description }}</div>
             </div>
             <div class="item-actions">
@@ -776,6 +783,14 @@
         <div class="form-group">
           <label class="form-label">KEY METRIC / RESULT</label>
           <input type="text" name="metric" class="form-input" placeholder="↓ 70% manual config time">
+        </div>
+        <div class="form-group">
+          <label class="form-label">GITHUB REPOSITORY URL</label>
+          <input type="url" name="github_url" class="form-input" placeholder="https://github.com/Avinashkumar-cloud/...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">LIVE DEMO URL (Optional)</label>
+          <input type="url" name="live_url" class="form-input" placeholder="https://...">
         </div>
         <button type="submit" class="btn-admin btn-primary-admin">ADD PROJECT</button>
       </form>

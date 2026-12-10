@@ -1262,6 +1262,48 @@
       gap: 6px;
     }
 
+    .proj-card .proj-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .proj-card .proj-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .proj-card .proj-link-github {
+      color: var(--accent-secondary);
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .proj-card .proj-link-github:hover {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--accent-secondary);
+    }
+
+    .proj-card .proj-link-live {
+      color: var(--accent-success);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .proj-card .proj-link-live:hover {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--accent-success);
+    }
+
     /* Certifications */
     .cert-grid {
       display: grid;

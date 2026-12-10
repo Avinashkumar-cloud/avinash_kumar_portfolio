@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
+from sqlalchemy import inspect, text
 from models import (
     db, About, Experience, Skill, Project, Certification,
     Education, LeadershipActivity, ContactInfo, Feedback, ContactMessage
@@ -30,6 +31,15 @@ db.init_app(app)
 # Auto-initialize database & seed data on startup
 with app.app_context():
     db.create_all()
+    # Ensure new Project columns exist on pre-existing SQLite databases
+    inspector = inspect(db.engine)
+    if 'project' in inspector.get_table_names():
+        existing_cols = {col['name'] for col in inspector.get_columns('project')}
+        if 'github_url' not in existing_cols:
+            db.session.execute(text("ALTER TABLE project ADD COLUMN github_url VARCHAR(255) DEFAULT ''"))
+        if 'live_url' not in existing_cols:
+            db.session.execute(text("ALTER TABLE project ADD COLUMN live_url VARCHAR(255) DEFAULT ''"))
+        db.session.commit()
     seed_portfolio_data()
 
 # Optional Gemini AI Setup
@@ -238,7 +248,9 @@ def admin_add_item(section):
             title=form.get('title'),
             description=form.get('description'),
             tools=form.get('tools', ''),
-            metric=form.get('metric', '')
+            metric=form.get('metric', ''),
+            github_url=form.get('github_url', '').strip(),
+            live_url=form.get('live_url', '').strip()
         )
     elif section == 'certification':
         item = Certification(
@@ -412,6 +424,8 @@ def build_portfolio_context():
 
     proj_text = "\n".join([
         f"- {p.title}: {p.description}\n  Tools: {p.tools} | Result: {p.metric}"
+        + (f" | GitHub: {p.github_url}" if p.github_url else "")
+        + (f" | Live: {p.live_url}" if p.live_url else "")
         for p in projects
     ])
 

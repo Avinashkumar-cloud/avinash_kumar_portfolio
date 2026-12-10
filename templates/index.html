@@ -279,6 +279,16 @@
           {% if proj.metric %}
           <div class="pmetric">{{ proj.metric }}</div>
           {% endif %}
+          {% if proj.github_url or proj.live_url %}
+          <div class="proj-links">
+            {% if proj.github_url %}
+            <a href="{{ proj.github_url }}" target="_blank" rel="noopener" class="proj-link proj-link-github">GitHub Repo ↗</a>
+            {% endif %}
+            {% if proj.live_url %}
+            <a href="{{ proj.live_url }}" target="_blank" rel="noopener" class="proj-link proj-link-live">Live Demo ↗</a>
+            {% endif %}
+          </div>
+          {% endif %}
         </div>
         {% endfor %}
       </div>

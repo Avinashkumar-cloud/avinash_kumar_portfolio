@@ -112,6 +112,8 @@ class Project(db.Model):
     description = db.Column(db.Text, nullable=False)
     tools = db.Column(db.String(255), default="")  # comma-separated
     metric = db.Column(db.String(200), default="")
+    github_url = db.Column(db.String(255), default="")
+    live_url = db.Column(db.String(255), default="")
     order = db.Column(db.Integer, default=0)
 
     @property
@@ -125,7 +127,9 @@ class Project(db.Model):
             "title": self.title,
             "description": self.description,
             "tools": self.tools_list,
-            "metric": self.metric
+            "metric": self.metric,
+            "github_url": self.github_url,
+            "live_url": self.live_url
         }
 
 

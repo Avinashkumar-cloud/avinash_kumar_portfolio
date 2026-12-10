@@ -165,25 +165,85 @@ def seed_portfolio_data():
     # 5. Projects
     projects = [
         Project(
+            title="Certiva Visual Labs",
+            description="Interactive cybersecurity visual labs featuring consoles for Wazuh XDR/SIEM, Splunk Enterprise SIEM, Suricata IDS/IPS, OPNsense Firewall, Cisco Packet Tracer, and dynamic attack & SOAR bots.",
+            tools="Python, Docker, HTML/CSS, Wazuh, Splunk, Suricata, OPNsense",
+            metric="6+ interactive SIEM, XDR & attack simulation labs",
+            github_url="https://github.com/Avinashkumar-cloud/certiva_visual_labs",
+            live_url="https://certiva-visual-labs.onrender.com",
+            order=1
+        ),
+        Project(
+            title="Certiva Practice Terminal",
+            description="Standalone all-in-one practice terminal & CLI microservice supporting Python/AI libraries, sandboxed Linux/Bash, PowerShell, SQLite SQL sandbox, and security CLIs (nmap, tshark, wazuh-logtest, suricata).",
+            tools="Python, FastAPI, Docker, SQLite, Bash, PowerShell, Nmap",
+            metric="5-in-1 multi-runtime security & data CLI sandbox",
+            github_url="https://github.com/Avinashkumar-cloud/certiva_terminal",
+            live_url="https://certiva-practice-terminal-production.up.railway.app/",
+            order=2
+        ),
+        Project(
+            title="Secura OS",
+            description="Curated Debian 12-based cybersecurity education and authorized-testing operating system featuring scope-validated tooling, structured JSONL audit logging, and rootless Podman isolated labs.",
+            tools="Python, Debian 12, XFCE, Podman, JSONL Audit",
+            metric="Scope-enforced & audit-logged security OS",
+            github_url="https://github.com/Avinashkumar-cloud/SecuraOs",
+            live_url="",
+            order=3
+        ),
+        Project(
+            title="HealthLake Payer ETL & Governance",
+            description="Enterprise healthcare payer data engineering & governance platform modeling Trizetto Facets workflows across Bronze, Silver (DQ & Quarantine), and Gold marts with STTM and DuckDB SQL Workbench.",
+            tools="Python, Streamlit, DuckDB, Pandas, Plotly, SQLite",
+            metric="8-rule DQ scorecard · Medallion ETL & Sankey lineage",
+            github_url="https://github.com/Avinashkumar-cloud/HealthLake-Payer-ETL-Governance",
+            live_url="",
+            order=4
+        ),
+        Project(
+            title="DataMind AI — SaaS CSV Analyzer",
+            description="Full-stack Streamlit SaaS CSV analyzer chatbot featuring user authentication, persistent SQLite analysis history, interactive Plotly visualizations, and OpenAI / local Ollama prompt understanding.",
+            tools="Python, Streamlit, Pandas, Plotly, SQLite, OpenAI, Ollama",
+            metric="End-to-end SaaS workspace with saved query history",
+            github_url="https://github.com/Avinashkumar-cloud/Data-Mind-AI",
+            live_url="https://data-mind-ai-sqj3.onrender.com",
+            order=5
+        ),
+        Project(
+            title="ISO 27001 Compliance & Audit Platform",
+            description="Web-based ISO/IEC 27001 Information Security Management System (ISMS) compliance, risk assessment, and security control audit tracking application.",
+            tools="Python, ISO/IEC 27001, Risk Assessment, GRC, Web Security",
+            metric="ISMS control mapping & compliance tracking",
+            github_url="https://github.com/Avinashkumar-cloud",
+            live_url="https://iso27001-w57o.onrender.com",
+            order=6
+        ),
+        Project(
             title="AVi — AI Chatbot",
-            description="A production-ready AI chatbot built with Streamlit and Google Gemini 1.5 Flash API, featuring PDF/video processing, custom styling, animations, and responsive UI for network config automation.",
+            description="A production-ready AI data analytics & network automation chatbot built with Streamlit and Google Gemini API, featuring custom UI, data processing, and responsive visualizations.",
             tools="Python, NumPy, Pandas, Matplotlib, Seaborn, Streamlit, Gemini API",
             metric="↓ 70% manual config time · 50+ queries/session",
-            order=1
+            github_url="https://github.com/Avinashkumar-cloud/Project_Chatbot",
+            live_url="https://avinashkumar-cloud.github.io/Project_Chatbot/",
+            order=7
         ),
         Project(
             title="Network Topology Simulation",
             description="Simulated 10+ complex network topologies in Cisco Packet Tracer to identify firewall vulnerabilities, design secure routing, and mitigate enterprise threats.",
             tools="Cisco Packet Tracer, Firewall, ACLs",
             metric="↓ 80% simulated attack success rate",
-            order=2
+            github_url="https://github.com/Avinashkumar-cloud/firewall_project",
+            live_url="",
+            order=8
         ),
         Project(
             title="Vulnerability Assessment Lab",
             description="Conducted end-to-end security audits using OWASP ZAP and Burp Suite across web applications to detect OWASP Top 10 risks and produce actionable security reports.",
             tools="OWASP ZAP, Burp Suite, Kali Linux",
             metric="Comprehensive risk reporting & remediation",
-            order=3
+            github_url="https://github.com/Avinashkumar-cloud",
+            live_url="",
+            order=9
         )
     ]
     for proj in projects:
