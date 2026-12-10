@@ -24,10 +24,10 @@
   --border-light: rgba(18, 19, 22, 0.11);
   --border-dark: rgba(245, 244, 240, 0.12);
 
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif-italic: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-italic: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Fluid Typographic Scale */
   --type-hero: clamp(2.75rem, 6.4vw, 5.75rem);
@@ -68,9 +68,9 @@ body {
 }
 
 .type-editorial-italic {
-  font-family: var(--font-serif-italic);
+  font-family: var(--font-display);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.01em;
   padding-right: 0.04em;
 }
