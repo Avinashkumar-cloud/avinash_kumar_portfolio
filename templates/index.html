@@ -112,7 +112,7 @@
 
         <div class="hero-portrait-col">
           <div class="portrait-frame" id="portraitTrigger" role="button" tabindex="0" aria-label="Expand portrait photograph">
-            <img src="{{ url_for('static', filename='images/profile.webp') }}?v=4" alt="{{ about.name }} — Cyber Security Analyst &amp; Network Engineer" width="440" height="500" loading="eager" fetchpriority="high">
+            <img src="{{ url_for('static', filename='images/profile.jpg') }}?v=5" alt="{{ about.name }} — Cyber Security Analyst &amp; Network Engineer" width="440" height="500" loading="eager" fetchpriority="high">
             <div class="portrait-caption">
               <span>AVINASH KUMAR</span>
               <span>ANALYST · AI / ML</span>
@@ -650,7 +650,7 @@
   <div class="modal-backdrop" id="photoModal" aria-hidden="true">
     <div class="modal-panel" style="max-width:480px;text-align:center;">
       <button class="modal-close-btn" id="photoModalClose" aria-label="Close portrait preview">&times;</button>
-      <img src="{{ url_for('static', filename='images/profile.webp') }}?v=4" alt="{{ about.name }}" style="width:100%;border-radius:12px;margin-top:8px;">
+      <img src="{{ url_for('static', filename='images/profile.jpg') }}?v=5" alt="{{ about.name }}" style="width:100%;border-radius:12px;margin-top:8px;">
       <div style="margin-top:14px;font-family:var(--font-mono);font-size:12px;color:var(--ink-light-muted);">
         {{ about.name }} — {{ about.role_title }}
       </div>

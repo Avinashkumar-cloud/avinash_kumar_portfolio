@@ -67,7 +67,7 @@ avinash_kumar/
 │   │   ├── style.css       # Core "Dark Cyber" aesthetic & responsive styling
 │   │   └── chat.css        # AVi AI Assistant floating widget styling
 │   └── images/
-│       ├── profile.webp    # Professional portrait photo
+│       ├── profile.jpg     # Professional portrait photo
 │       ├── linkedin-qr.png # Scannable LinkedIn QR code
 │       └── github-qr.png   # Scannable GitHub QR code
 └── templates/
