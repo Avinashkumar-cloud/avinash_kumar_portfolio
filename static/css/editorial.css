@@ -188,13 +188,6 @@ button {
   text-transform: uppercase;
 }
 
-.preloader-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-  animation: pulseGlow 1.2s infinite ease-in-out;
-}
 
 @keyframes pulseGlow {
   0%, 100% { opacity: 0.4; transform: scale(0.9); }
@@ -597,13 +590,6 @@ button {
   margin-bottom: 28px;
 }
 
-.hero-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-  box-shadow: 0 0 10px rgba(5, 150, 105, 0.75);
-}
 
 .hero-eyebrow {
   font-family: var(--font-mono);
